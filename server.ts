@@ -12,6 +12,7 @@ import {
 } from './src/lib/byokVault';
 
 dotenv.config();
+process.env.DISABLE_HMR = process.env.DISABLE_HMR ?? 'true';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
