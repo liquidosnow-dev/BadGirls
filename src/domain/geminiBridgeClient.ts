@@ -237,9 +237,9 @@ export class GeminiBridgeClient {
           signal: controller.signal,
         });
 
-        let data: { error?: string; hint?: string } & Partial<T>;
+        let data: any;
         try {
-          data = (await res.json()) as { error?: string; hint?: string } & Partial<T>;
+          data = await res.json();
         } catch {
           data = { error: `Malformed JSON response (HTTP ${res.status})` };
         }

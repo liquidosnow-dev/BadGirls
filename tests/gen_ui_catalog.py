@@ -2,7 +2,7 @@ import ipaddress
 import json
 import re
 from dataclasses import dataclass, field
-from typing import Any, Dict, List, Optional, Sequence
+from typing import Any, Dict, List, Optional, Sequence, Tuple
 from urllib.parse import unquote, urlparse
 
 GENUI_MAX_ITEMS = 32
@@ -28,6 +28,8 @@ def _is_private_or_reserved_host(hostname: str) -> bool:
     if clean in ("localhost", "localhost.localdomain", "metadata.google.internal"):
         return True
     if clean.endswith(".local") or clean.endswith(".internal"):
+        return True
+    if re.match(r"^(?:127|10|0|192\.168|169\.254)\.", clean) or re.match(r"^172\.(?:1[6-9]|2[0-9]|3[0-1])\.", clean):
         return True
     unbracketed = clean[1:-1] if clean.startswith("[") and clean.endswith("]") else clean
     try:

@@ -10,7 +10,7 @@
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit",
-    "test": "tsx --test src/domain/*.test.ts src/lib/*.test.ts",
+    "test": "tsx --test src/domain/*.test.ts src/lib/*.test.ts src/tests/*.test.ts",
     "test:parity": "python3 tests/test_parity.py && python3 tests/test_python_hardening.py",
     "test:chaos": "tsx scripts/chaos_runner.ts --seed=42 --timeout-ms=8000 --max-cases=120",
     "ci": "npm run lint && npm run build && npm run test && npm run test:parity && npm run test:chaos"

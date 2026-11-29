@@ -253,8 +253,14 @@ test('BYOK validation, secret scrubbing, CircuitBreaker, timeouts, cancellation,
   });
 
   // Two 503 failures trip the circuit breaker open
-  await assert.rejects(() => client.reasonAudit({ mode: 'fast', prompt: 'a' }), /503|failed/i);
-  await assert.rejects(() => client.reasonAudit({ mode: 'fast', prompt: 'b' }), /503|failed/i);
+  await assert.rejects(
+    () => client.reasonAudit({ mode: 'fast', prompt: 'a' }),
+    (err: unknown) => err instanceof GeminiBridgeError && err.status === 503,
+  );
+  await assert.rejects(
+    () => client.reasonAudit({ mode: 'fast', prompt: 'b' }),
+    (err: unknown) => err instanceof GeminiBridgeError && err.status === 503,
+  );
   assert.equal(breaker.snapshot().state, 'open');
 
   // Next call blocked without hitting fetchFn

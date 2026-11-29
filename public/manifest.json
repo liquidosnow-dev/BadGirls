@@ -1,0 +1,17 @@
+{
+  "name": "StoryCore Studio",
+  "short_name": "StoryCore",
+  "description": "Offline Story Architecture & Local AI Operating Studio for deterministic narrative engines, cryptographic attestation, and multimodal Gemini intelligence.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#2563eb",
+  "icons": [
+    {
+      "src": "/assets/aistudio/IMG_2362_d9cfbf9e.png",
+      "sizes": "192x192 512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

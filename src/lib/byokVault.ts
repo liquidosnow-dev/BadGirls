@@ -245,7 +245,7 @@ export function installByokFetchInterceptor(): void {
   interceptorInstalled = true;
 
   const originalFetch = window.fetch.bind(window);
-  window.fetch = async (input: RequestInfo | URL, init?: RequestInit): Promise<Response> => {
+  const patchedFetch = async (input: RequestInfo | URL, init?: RequestInit): Promise<Response> => {
     if (isSameOriginApiEndpoint(input)) {
       const headers = withByokHeaders(
         init?.headers || (typeof Request !== 'undefined' && input instanceof Request ? input.headers : undefined),
@@ -255,4 +255,18 @@ export function installByokFetchInterceptor(): void {
 
     return originalFetch(input, init);
   };
+
+  try {
+    window.fetch = patchedFetch;
+  } catch {
+    try {
+      Object.defineProperty(window, 'fetch', {
+        value: patchedFetch,
+        writable: true,
+        configurable: true,
+      });
+    } catch {
+      // Ignore if window.fetch cannot be reassigned in current environment
+    }
+  }
 }

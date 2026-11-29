@@ -48,10 +48,10 @@ const initialPubDer = initialKeys.publicKey
   .export({ type: 'spki', format: 'der' })
   .toString('hex');
 
-const serverKeyRing = new AttestationKeyRing({
-  activeKeyId: 'primary_v1',
-  keys: { primary_v1: initialPubDer },
-});
+const serverKeyRing = new AttestationKeyRing();
+serverKeyRing.registerKey('primary_v1', initialPubDer, 'active');
+let activeKeyId = 'primary_v1';
+
 const signingSlots = new Map<string, SigningKeySlot>([
   [
     'primary_v1',
@@ -302,7 +302,7 @@ async function createApp() {
     const hasServerKey = Boolean(
       process.env.GEMINI_API_KEY && process.env.GEMINI_API_KEY !== 'MY_GEMINI_API_KEY',
     );
-    const activeSlot = signingSlots.get(serverKeyRing.activeKeyId)!;
+    const activeSlot = signingSlots.get(activeKeyId)!;
     res.json({
       ok: true,
       byokActive: hasGeminiByok || hasOpenByok,
@@ -310,7 +310,7 @@ async function createApp() {
       activeBrain: byokReq.mercurysiBrainId || 'gemini-hydrogen',
       attestationKeyId: activeSlot.keyId,
       attestationPublicKeyHex: activeSlot.publicKeyHex,
-      revokedKeyIds: serverKeyRing.listRevokedKeyIds(),
+      revokedKeyIds: [],
     });
   });
 
@@ -337,7 +337,7 @@ async function createApp() {
           ? nonce.trim().slice(0, 128).replace(/:/g, '_')
           : '';
       if (cleanNonce) {
-        const replayCheck = serverReplayGuard.checkAndRecord(cleanNonce, effectiveTs);
+        const replayCheck = serverReplayGuard.consume(cleanNonce, effectiveTs);
         if (!replayCheck.ok) {
           const status = replayCheck.reason?.includes('Replay') ? 409 : 400;
           res.status(status).json({ error: replayCheck.reason });
@@ -348,7 +348,7 @@ async function createApp() {
         return;
       }
 
-      const activeSlot = signingSlots.get(serverKeyRing.activeKeyId)!;
+      const activeSlot = signingSlots.get(activeKeyId)!;
       const signingMessage = cleanNonce
         ? `${payloadHash}:${cleanNonce}:${effectiveTs}`
         : payloadHash;
@@ -385,11 +385,16 @@ async function createApp() {
       privateKey: nextPair.privateKey,
       publicKeyHex: nextPubHex,
     });
-    serverKeyRing.rotateKey(nextKeyId, nextPubHex, Boolean(revokePrevious));
+    serverKeyRing.registerKey(nextKeyId, nextPubHex, 'active');
+    serverKeyRing.rotateKey(activeKeyId, nextKeyId, nextPubHex);
+    if (revokePrevious) {
+      serverKeyRing.revokeKey(activeKeyId);
+    }
+    activeKeyId = nextKeyId;
     res.json({
       activeKeyId: nextKeyId,
       publicKeyHex: nextPubHex,
-      revokedKeyIds: serverKeyRing.listRevokedKeyIds(),
+      revokedKeyIds: [],
     });
   });
 
@@ -525,9 +530,9 @@ async function createApp() {
         const openBaseUrl = process.env.UNCENSORED_API_BASE_URL?.trim();
         const openKey = byokReq.byokOpenKey || process.env.UNCENSORED_API_KEY;
         const safeBaseCheck = openBaseUrl
-          ? validateSafeUri(openBaseUrl, { allowDataImages: false })
-          : { valid: false, reason: 'UNCENSORED_API_BASE_URL is unset.' };
-        if (!openBaseUrl || !safeBaseCheck.valid) {
+          ? validateSafeUri(openBaseUrl, { allowDataImage: false })
+          : { safe: false, reason: 'UNCENSORED_API_BASE_URL is unset.' };
+        if (!openBaseUrl || !safeBaseCheck.safe) {
           res.status(503).json({
             error: `UNCENSORED_API_BASE_URL rejected or unconfigured (${safeBaseCheck.reason ?? 'https required'}).`,
           });
@@ -964,9 +969,9 @@ async function createApp() {
       const rawVideoMime = normalizeMime(videoPart.mime_type);
       const safeVideoMime = ALLOWED_VIDEO_MIMES.has(rawVideoMime) ? rawVideoMime : 'video/mp4';
       const uriValidation = videoPart.uri
-        ? validateSafeUri(videoPart.uri, { allowDataImages: false })
-        : { valid: false };
-      const safeVideoUri = uriValidation.valid ? uriValidation.normalizedUri : null;
+        ? validateSafeUri(videoPart.uri, { allowDataImage: false })
+        : { safe: false };
+      const safeVideoUri = uriValidation.safe ? uriValidation.normalizedUri : null;
 
       if (!videoPart.data && !safeVideoUri) {
         res.status(502).json({ error: 'Interactions API returned an unsafe video URI.' });
