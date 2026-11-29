@@ -14,19 +14,78 @@
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
     <link rel="manifest" href="/manifest.json" />
     <script>
-      // Gracefully ignore benign WebSocket / Vite HMR disconnects in iFrame preview
-      window.addEventListener('unhandledrejection', function (e) {
-        var msg = e && e.reason && (e.reason.message || String(e.reason));
-        if (typeof msg === 'string' && (msg.includes('WebSocket') || msg.includes('vite:ws') || msg.includes('@vite/client'))) {
-          e.preventDefault();
+      (function () {
+        // 1. Suppress unhandled rejections and errors from Vite client HMR in iframe preview
+        function isWsError(msg) {
+          return typeof msg === 'string' && (
+            msg.indexOf('WebSocket') !== -1 ||
+            msg.indexOf('vite:ws') !== -1 ||
+            msg.indexOf('@vite/client') !== -1
+          );
         }
-      });
-      window.addEventListener('error', function (e) {
-        var msg = (e && (e.message || e.filename)) || '';
-        if (typeof msg === 'string' && (msg.includes('WebSocket') || msg.includes('@vite/client'))) {
-          e.preventDefault();
+        window.addEventListener('unhandledrejection', function (e) {
+          var reason = e && e.reason;
+          var msg = (reason && (reason.message || String(reason))) || '';
+          if (isWsError(msg) || (reason && reason.stack && isWsError(reason.stack))) {
+            e.preventDefault();
+            if (typeof e.stopImmediatePropagation === 'function') e.stopImmediatePropagation();
+          }
+        }, true);
+        window.addEventListener('error', function (e) {
+          var msg = (e && (e.message || e.filename)) || '';
+          if (isWsError(msg)) {
+            e.preventDefault();
+            if (typeof e.stopImmediatePropagation === 'function') e.stopImmediatePropagation();
+          }
+        }, true);
+
+        // 2. Shield Vite HMR from WebSocket connection failures in sandboxed iframes
+        var NativeWebSocket = window.WebSocket;
+        if (typeof NativeWebSocket === 'function') {
+          var MockHmrWebSocket = function (url, protocols) {
+            var isHmr = (protocols === 'vite-hmr') || (typeof url === 'string' && (url.indexOf('token=') !== -1 || url.indexOf('24678') !== -1));
+            if (!isHmr) {
+              return new NativeWebSocket(url, protocols);
+            }
+            var target = typeof EventTarget !== 'undefined' ? new EventTarget() : {};
+            target.url = url;
+            target.protocol = protocols || '';
+            target.readyState = 1; // WebSocket.OPEN
+            target.OPEN = 1;
+            target.CONNECTING = 0;
+            target.CLOSING = 2;
+            target.CLOSED = 3;
+            target.binaryType = 'blob';
+            target.bufferedAmount = 0;
+            target.extensions = '';
+            target.send = function () {};
+            target.close = function () {
+              target.readyState = 3;
+            };
+            if (!target.addEventListener) {
+              var listeners = {};
+              target.addEventListener = function (evt, fn) {
+                listeners[evt] = listeners[evt] || [];
+                listeners[evt].push(fn);
+              };
+              target.removeEventListener = function () {};
+              target.dispatchEvent = function (evt) {
+                var fns = listeners[evt.type] || [];
+                for (var i = 0; i < fns.length; i++) fns[i](evt);
+              };
+            }
+            return target;
+          };
+          MockHmrWebSocket.prototype = NativeWebSocket.prototype;
+          MockHmrWebSocket.CONNECTING = 0;
+          MockHmrWebSocket.OPEN = 1;
+          MockHmrWebSocket.CLOSING = 2;
+          MockHmrWebSocket.CLOSED = 3;
+          try {
+            window.WebSocket = MockHmrWebSocket;
+          } catch (_) {}
         }
-      });
+      })();
     </script>
   </head>
   <body class="bg-slate-50 text-slate-900 antialiased selection:bg-blue-600 selection:text-white">
