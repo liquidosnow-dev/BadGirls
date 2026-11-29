@@ -1,5 +1,6 @@
 import {
   type FfiNativeBridgeDescriptor,
+  type FfiRuntimeTarget,
   type LoadedModelDescriptor,
   SpscRingBuffer,
 } from './localLlmBridge';
@@ -62,6 +63,15 @@ export interface FfiWorkerBindings {
   llmFfiFreeCtx(nativeCtxPtrHex: string): Promise<void>;
 }
 
+export interface CustomHarnessConfig {
+  name: string;
+  libraryName?: string;
+  abiVersion?: string;
+  symbols?: readonly string[];
+  bindings: FfiWorkerBindings;
+  metadata?: Record<string, unknown>;
+}
+
 /**
  * Contract for non-blocking background FFI worker execution (Rust cdylib / C++ llama.cpp ABI).
  * Implementations run native inference off the UI thread and stream text tokens asynchronously.
@@ -81,8 +91,51 @@ export interface LocalLLMService {
 /**
  * Stub implementation simulating a dedicated background FFI isolate / Web Worker
  * backed by an SPSC ring buffer for non-blocking offline LLM inference.
+ * Supports any runtime harness (Rust cdylib, C++ llama.cpp, WASM worker) plus custom user harnesses.
  */
 export class LocalLLMServiceImpl implements LocalLLMService {
+  private static readonly _customHarnessRegistry = new Map<string, CustomHarnessConfig>();
+
+  /**
+   * Registers a custom harness configuration or FFI bindings for use across the application.
+   */
+  static registerHarness(name: string, harness: CustomHarnessConfig | FfiWorkerBindings): void {
+    const config: CustomHarnessConfig =
+      'bindings' in harness && typeof (harness as CustomHarnessConfig).bindings?.llmFfiInitCtx === 'function'
+        ? (harness as CustomHarnessConfig)
+        : {
+            name,
+            bindings: harness as FfiWorkerBindings,
+            libraryName: `lib${name}.so`,
+            abiVersion: '1.0.0',
+            symbols: [
+              'llm_ffi_init_ctx',
+              'llm_ffi_submit_prompt',
+              'llm_ffi_poll_ring',
+              'llm_ffi_abort',
+              'llm_ffi_free_ctx',
+            ],
+          };
+    LocalLLMServiceImpl._customHarnessRegistry.set(name, config);
+  }
+
+  static unregisterHarness(name: string): boolean {
+    return LocalLLMServiceImpl._customHarnessRegistry.delete(name);
+  }
+
+  static getRegisteredHarness(name: string): CustomHarnessConfig | undefined {
+    return LocalLLMServiceImpl._customHarnessRegistry.get(name);
+  }
+
+  static getAvailableHarnesses(): string[] {
+    return [
+      'rust_cdylib',
+      'cpp_llama_abi',
+      'wasm_worker',
+      ...Array.from(LocalLLMServiceImpl._customHarnessRegistry.keys()),
+    ];
+  }
+
   private _status: LocalLlmWorkerStatus = 'unloaded';
   private _loadedModel: LocalLlmModelHandle | null = null;
   private _activeRequestId: string | null = null;
@@ -94,16 +147,32 @@ export class LocalLLMServiceImpl implements LocalLLMService {
 
   constructor(
     ringCapacity = 16,
-    runtimeTarget: 'rust_cdylib' | 'cpp_llama_abi' = 'rust_cdylib',
+    runtimeTarget: FfiRuntimeTarget = 'rust_cdylib',
     ffiBindings?: FfiWorkerBindings,
+    options?: {
+      libraryName?: string;
+      abiVersion?: string;
+      customHarness?: CustomHarnessConfig;
+    },
   ) {
     this._ring = new SpscRingBuffer(ringCapacity);
-    this._ffiBindings = ffiBindings;
+    const registered = LocalLLMServiceImpl.getRegisteredHarness(runtimeTarget);
+    const activeBindings = ffiBindings ?? options?.customHarness?.bindings ?? registered?.bindings;
+    this._ffiBindings = activeBindings;
+
+    let libraryName = options?.libraryName ?? registered?.libraryName;
+    if (!libraryName) {
+      if (runtimeTarget === 'rust_cdylib') libraryName = 'libmercurysi_llm.so';
+      else if (runtimeTarget === 'cpp_llama_abi') libraryName = 'libllama_ffi.so';
+      else if (runtimeTarget === 'wasm_worker') libraryName = 'mercurysi_llm_worker.wasm';
+      else libraryName = `lib${String(runtimeTarget)}.so`;
+    }
+
     this._ffiBridge = {
       runtimeTarget,
-      libraryName: runtimeTarget === 'rust_cdylib' ? 'libmercurysi_llm.so' : 'libllama_ffi.so',
-      abiVersion: '1.0.0',
-      symbols: [
+      libraryName,
+      abiVersion: options?.abiVersion ?? registered?.abiVersion ?? '1.0.0',
+      symbols: registered?.symbols ?? [
         'llm_ffi_init_ctx',
         'llm_ffi_submit_prompt',
         'llm_ffi_poll_ring',
@@ -111,6 +180,7 @@ export class LocalLLMServiceImpl implements LocalLLMService {
         'llm_ffi_free_ctx',
       ],
       sharedRingBytes: ringCapacity * 64,
+      customMetadata: options?.customHarness?.metadata ?? registered?.metadata,
     };
   }
 

@@ -78,3 +78,71 @@ test('LocalLLMServiceImpl delegates to injected FfiWorkerBindings when provided'
   await service.dispose();
   assert.deepEqual(calls, ['init:/weights/llama.gguf', 'submit:req_1:2048', 'free:0x0000deadbeef0001']);
 });
+
+test('LocalLLMServiceImpl supports any standard harness (rust_cdylib, cpp_llama_abi, wasm_worker) plus custom harnesses', async () => {
+  // 1. Standard harnesses
+  const rustService = new LocalLLMServiceImpl(8, 'rust_cdylib');
+  assert.equal(rustService.getTelemetry().ffiBridge.runtimeTarget, 'rust_cdylib');
+  assert.equal(rustService.getTelemetry().ffiBridge.libraryName, 'libmercurysi_llm.so');
+
+  const cppService = new LocalLLMServiceImpl(8, 'cpp_llama_abi');
+  assert.equal(cppService.getTelemetry().ffiBridge.runtimeTarget, 'cpp_llama_abi');
+  assert.equal(cppService.getTelemetry().ffiBridge.libraryName, 'libllama_ffi.so');
+
+  const wasmService = new LocalLLMServiceImpl(8, 'wasm_worker');
+  assert.equal(wasmService.getTelemetry().ffiBridge.runtimeTarget, 'wasm_worker');
+  assert.equal(wasmService.getTelemetry().ffiBridge.libraryName, 'mercurysi_llm_worker.wasm');
+
+  // 2. Custom Harness registration & execution
+  const customEvents: string[] = [];
+  LocalLLMServiceImpl.registerHarness('custom_enterprise_vllm', {
+    name: 'custom_enterprise_vllm',
+    libraryName: 'libvllm_engine.so',
+    abiVersion: '2.4.0',
+    metadata: { provider: 'CustomEnterpriseVLLM', numaNodes: 2 },
+    bindings: {
+      async llmFfiInitCtx(modelPath, ctx, threads) {
+        customEvents.push(`custom_init:${modelPath}:${ctx}:${threads}`);
+        return '0x0000cafebabe0042';
+      },
+      async llmFfiSubmitPrompt(ptr, reqId, prompt, nCtx) {
+        customEvents.push(`custom_submit:${reqId}:${nCtx}:${prompt}`);
+      },
+      async llmFfiPollRing() {
+        return { token: 'Enterprise-Custom-OK', done: true };
+      },
+      llmFfiAbort(_ptr, reqId) {
+        customEvents.push(`custom_abort:${reqId}`);
+      },
+      async llmFfiFreeCtx(ptr) {
+        customEvents.push(`custom_free:${ptr}`);
+      },
+    },
+  });
+
+  assert.ok(LocalLLMServiceImpl.getAvailableHarnesses().includes('custom_enterprise_vllm'));
+
+  const customService = new LocalLLMServiceImpl(8, 'custom_enterprise_vllm');
+  const customTelemetry = customService.getTelemetry();
+  assert.equal(customTelemetry.ffiBridge.runtimeTarget, 'custom_enterprise_vllm');
+  assert.equal(customTelemetry.ffiBridge.libraryName, 'libvllm_engine.so');
+  assert.equal(customTelemetry.ffiBridge.abiVersion, '2.4.0');
+  assert.equal(customTelemetry.ffiBridge.customMetadata?.provider, 'CustomEnterpriseVLLM');
+
+  await customService.loadModel('/models/enterprise.gguf', { contextWindow: 8192, threads: 8 });
+  assert.deepEqual(customEvents, ['custom_init:/models/enterprise.gguf:8192:8']);
+
+  const streamOutput: string[] = [];
+  for await (const chunk of customService.streamInference('test custom prompt', { nCtx: 8192, requestId: 'req_custom_1' })) {
+    streamOutput.push(chunk);
+  }
+  assert.deepEqual(streamOutput, ['Enterprise-Custom-OK']);
+  assert.ok(customEvents.includes('custom_submit:req_custom_1:8192:test custom prompt'));
+
+  await customService.dispose();
+  assert.ok(customEvents.includes('custom_free:0x0000cafebabe0042'));
+
+  // Cleanup harness
+  assert.equal(LocalLLMServiceImpl.unregisterHarness('custom_enterprise_vllm'), true);
+});
+

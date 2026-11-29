@@ -148,6 +148,10 @@ export function MultimodalLabView({ onSendTranscriptToChat }: MultimodalLabViewP
   const [nCtxValue, setNCtxValue] = useState<number>(4096);
   const [quantization, setQuantization] =
     useState<NonNullable<LocalLlmLoadOptions['quantization']>>('Q4_K_M');
+  const [harnessTarget, setHarnessTarget] = useState<
+    'rust_cdylib' | 'cpp_llama_abi' | 'wasm_worker' | 'custom'
+  >('rust_cdylib');
+  const [customHarnessName, setCustomHarnessName] = useState('vllm_isolate_ffi');
   const [workerThreads, setWorkerThreads] = useState<number>(4);
   const [modelLoading, setModelLoading] = useState(false);
   const [modelSettingsError, setModelSettingsError] = useState<string | null>(null);
@@ -172,6 +176,11 @@ export function MultimodalLabView({ onSendTranscriptToChat }: MultimodalLabViewP
   }, [settingsOpen]);
 
   async function handleApplyModelSettings() {
+    const effectiveTarget =
+      harnessTarget === 'custom' ? customHarnessName.trim() || 'custom_harness' : harnessTarget;
+    if (localLlmRef.current?.getTelemetry().ffiBridge.runtimeTarget !== effectiveTarget) {
+      localLlmRef.current = new LocalLLMServiceImpl(16, effectiveTarget);
+    }
     const service = localLlmRef.current!;
     setModelSettingsError(null);
     setModelLoading(true);
@@ -1031,6 +1040,58 @@ export function MultimodalLabView({ onSendTranscriptToChat }: MultimodalLabViewP
                     );
                   })}
                 </div>
+              </div>
+
+              {/* Execution Harness Selection */}
+              <div className="space-y-2">
+                <span className="text-xs font-semibold text-slate-700 block">
+                  FFI Execution Harness &amp; Target (Any Standard + Custom)
+                </span>
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                  {(
+                    [
+                      { id: 'rust_cdylib', label: 'Rust FFI', detail: 'libmercurysi_llm.so' },
+                      { id: 'cpp_llama_abi', label: 'C++ llama.cpp', detail: 'libllama_ffi.so' },
+                      { id: 'wasm_worker', label: 'WASM Worker', detail: 'mercurysi_worker.wasm' },
+                      { id: 'custom', label: 'Custom Harness', detail: 'User-defined FFI' },
+                    ] as const
+                  ).map((h) => {
+                    const active = harnessTarget === h.id;
+                    return (
+                      <button
+                        key={h.id}
+                        type="button"
+                        onClick={() => setHarnessTarget(h.id)}
+                        className={`p-2.5 rounded-lg border text-left transition-colors ${
+                          active
+                            ? 'bg-blue-600 text-white border-blue-600'
+                            : 'bg-white text-slate-800 border-slate-200 hover:bg-slate-50'
+                        }`}
+                      >
+                        <div className="text-xs font-semibold">{h.label}</div>
+                        <div className="text-[10px] font-mono opacity-80 truncate">{h.detail}</div>
+                      </button>
+                    );
+                  })}
+                </div>
+                {harnessTarget === 'custom' && (
+                  <div className="pt-1">
+                    <label
+                      htmlFor="custom-harness-input"
+                      className="text-[11px] font-semibold text-slate-600 block mb-1"
+                    >
+                      Custom Harness Name / Identifier
+                    </label>
+                    <input
+                      id="custom-harness-input"
+                      type="text"
+                      value={customHarnessName}
+                      onChange={(e) => setCustomHarnessName(e.target.value)}
+                      placeholder="e.g. vllm_isolate_ffi or custom_cdylib"
+                      className="w-full px-3 py-1.5 text-xs font-mono bg-slate-50 border border-slate-200 rounded-lg focus:outline-2 focus:outline-blue-600"
+                    />
+                  </div>
+                )}
               </div>
 
               {/* Custom Path & Quantization */}

@@ -1,17 +1,19 @@
 export type IsolateLifecycleState = 'Uninitialized' | 'Ready' | 'Streaming' | 'Recovering' | 'Disposed';
 
+export type FfiRuntimeTarget =
+  | 'rust_cdylib'
+  | 'cpp_llama_abi'
+  | 'wasm_worker'
+  | 'custom'
+  | (string & {});
+
 export interface FfiNativeBridgeDescriptor {
-  runtimeTarget: 'rust_cdylib' | 'cpp_llama_abi';
+  runtimeTarget: FfiRuntimeTarget;
   libraryName: string;
   abiVersion: string;
-  symbols: readonly [
-    'llm_ffi_init_ctx',
-    'llm_ffi_submit_prompt',
-    'llm_ffi_poll_ring',
-    'llm_ffi_abort',
-    'llm_ffi_free_ctx',
-  ];
+  symbols: readonly string[];
   sharedRingBytes: number;
+  customMetadata?: Record<string, unknown>;
 }
 
 export interface LoadedModelDescriptor {
