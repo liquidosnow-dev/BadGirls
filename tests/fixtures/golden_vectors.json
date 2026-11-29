@@ -1,0 +1,167 @@
+{
+  "jcs_vectors": [
+    {
+      "name": "nested_key_ordering",
+      "input": { "z": 1, "a": { "d": true, "b": "ok" } },
+      "expected_jcs": "{\"a\":{\"b\":\"ok\",\"d\":true},\"z\":1}"
+    },
+    {
+      "name": "story_choice_audit_event",
+      "input": {
+        "unlockedClueId": "clue_brass_cipher",
+        "caseId": "case_001",
+        "eventType": "CHOICE_APPLIED",
+        "choiceId": "ch_inspect_desk"
+      },
+      "expected_jcs": "{\"caseId\":\"case_001\",\"choiceId\":\"ch_inspect_desk\",\"eventType\":\"CHOICE_APPLIED\",\"unlockedClueId\":\"clue_brass_cipher\"}"
+    },
+    {
+      "name": "array_order_preserved_objects_sorted",
+      "input": { "items": [{ "y": 2, "x": 1 }, { "b": "two", "a": "one" }], "active": true },
+      "expected_jcs": "{\"active\":true,\"items\":[{\"x\":1,\"y\":2},{\"a\":\"one\",\"b\":\"two\"}]}"
+    },
+    {
+      "name": "empty_collections_and_null",
+      "input": { "obj": {}, "arr": [], "nil": null, "flag": false },
+      "expected_jcs": "{\"arr\":[],\"flag\":false,\"nil\":null,\"obj\":{}}"
+    },
+    {
+      "name": "deeply_nested_canonical",
+      "input": {
+        "l1": { "b": 2, "l2": { "z": { "inner": [3, 1, 2], "a": "" }, "a": 0 } }
+      },
+      "expected_jcs": "{\"l1\":{\"b\":2,\"l2\":{\"a\":0,\"z\":{\"a\":\"\",\"inner\":[3,1,2]}}}}"
+    },
+    {
+      "name": "unicode_utf16_code_unit_ordering",
+      "input": {
+        "\ue000": "pua_bmp_e000",
+        "😀": "surrogate_d83d_de00",
+        "é_nfd": "e\u0301",
+        "é_nfc": "\u00e9",
+        "ascii": "plain"
+      },
+      "expected_jcs": "{\"ascii\":\"plain\",\"é_nfd\":\"é\",\"é_nfc\":\"é\",\"😀\":\"surrogate_d83d_de00\",\"\":\"pua_bmp_e000\"}"
+    },
+    {
+      "name": "integer_boundaries_and_negative_zero",
+      "input": {
+        "maxSafe": 9007199254740991,
+        "minSafe": -9007199254740991,
+        "negZero": -0.0,
+        "wholeFloat": 42.0
+      },
+      "expected_jcs": "{\"maxSafe\":9007199254740991,\"minSafe\":-9007199254740991,\"negZero\":0,\"wholeFloat\":42}"
+    }
+  ],
+  "merkle_vectors": [
+    {
+      "name": "empty_tree",
+      "leaves": []
+    },
+    {
+      "name": "single_leaf_rollup",
+      "leaves": [
+        "{\"event\":\"SOLO_LEAF\",\"seq\":1}"
+      ]
+    },
+    {
+      "name": "three_leaf_rollup",
+      "leaves": [
+        "{\"event\":\"CASE_START\",\"seq\":1}",
+        "{\"clue\":\"clue_brass_cipher\",\"event\":\"CLUE_UNLOCKED\",\"seq\":2}",
+        "{\"ending\":\"ending_audit_exposed\",\"event\":\"ENDING_REACHED\",\"seq\":3}"
+      ]
+    },
+    {
+      "name": "four_leaf_balanced_rollup",
+      "leaves": [
+        "{\"seq\":1}",
+        "{\"seq\":2}",
+        "{\"seq\":3}",
+        "{\"seq\":4}"
+      ]
+    },
+    {
+      "name": "five_leaf_odd_rollup",
+      "leaves": [
+        "{\"seq\":1}",
+        "{\"seq\":2}",
+        "{\"seq\":3}",
+        "{\"seq\":4}",
+        "{\"seq\":5}"
+      ]
+    }
+  ],
+  "genui_vectors": [
+    {
+      "name": "mixed_trusted_and_untrusted",
+      "input": [
+        {
+          "type": "CaseSummaryCard",
+          "title": "Archive Breach <script>",
+          "subtitle": "Leaf #14 mismatch detected",
+          "riskLevel": "Critical",
+          "recommendedAction": "Audit Soren Kael"
+        },
+        {
+          "type": "ArbitraryHtmlWidget",
+          "html": "<img src=x onerror=alert(1)>"
+        }
+      ],
+      "expected_trusted_count": 1,
+      "expected_rejected_count": 1
+    },
+    {
+      "name": "all_trusted_pair",
+      "input": [
+        {
+          "type": "EvidenceSpotlight",
+          "clueTitle": "Brass Key",
+          "category": "Physical",
+          "cryptographicNote": "Matches annex lock 0x01"
+        },
+        {
+          "type": "TimelineBeat",
+          "timestamp": "23:55",
+          "actor": "Elena Rostova",
+          "eventSummary": "Flagged mismatched JCS checksum."
+        }
+      ],
+      "expected_trusted_count": 2,
+      "expected_rejected_count": 0
+    },
+    {
+      "name": "unsafe_uri_blocked_on_widget",
+      "input": [
+        {
+          "type": "EvidenceSpotlight",
+          "clueTitle": "Metadata SSRF Link",
+          "category": "Cryptographic",
+          "cryptographicNote": "Embedded external probe",
+          "referenceUrl": "http://169.254.169.254/latest/meta-data/"
+        },
+        {
+          "type": "ScriptBridge",
+          "payload": "javascript:alert(1)"
+        }
+      ],
+      "expected_trusted_count": 0,
+      "expected_rejected_count": 2
+    }
+  ],
+  "uri_safety_vectors": [
+    { "uri": "https://mercurysi.example/docs/audit", "allowed": true },
+    { "uri": "javascript:alert(1)", "allowed": false },
+    { "uri": "java%73cript:alert(1)", "allowed": false },
+    { "uri": "  java\tscript:alert(1)  ", "allowed": false },
+    { "uri": "data:text/html,<script>alert(1)</script>", "allowed": false },
+    { "uri": "file:///etc/passwd", "allowed": false },
+    { "uri": "http://127.0.0.1:8080/admin", "allowed": false },
+    { "uri": "http://localhost:3000/api/health", "allowed": false },
+    { "uri": "http://169.254.169.254/latest/meta-data/", "allowed": false },
+    { "uri": "https://user:secret@mercurysi.example/path", "allowed": false },
+    { "uri": "https://[::1]/internal", "allowed": false },
+    { "uri": "https://10.0.0.5/internal", "allowed": false }
+  ]
+}

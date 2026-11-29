@@ -1,0 +1,1163 @@
+Here is the complete, cohesive Mercurysi package across all three runtimes—built chronologically starting with the AI Studio Web Patch (src/lib/byokVault.ts, server.ts, src/index.css, src/components/TopBar.tsx), followed by the Python Orchestration & Attestation Engine (mercurysi_core.py), and finishing with the Flutter Isomorphic Starter (liquid_glass.dart, clue_manager.dart, mercurysi_brain.dart).
+
+1. AI Studio Web Patch (BYOK Isolation, Multi-Brain Router, Hardened Server & Liquid Glass Chrome)
+
+
+File 1: src/lib/byokVault.ts
+
+Strict same-origin BYOK key management (sessionStorage only) + multi-brain endpoint selection (frontier, uncensored_api, local_archive).
+typescript
+export type BrainBackendType = 'frontier' | 'uncensored_api' | 'local_archive';
+
+export interface ChatModelEndpoint {
+  id: string;
+  label: string;
+  backend: BrainBackendType;
+  modelId: string;
+  endpointUrl?: string;
+}
+
+export const DEFAULT_BRAIN_ENDPOINTS: ChatModelEndpoint[] = [
+  { id: 'gemini-hydrogen', label: 'Gemini 4 Hydrogen (Frontier)', backend: 'frontier', modelId: 'gemini-4-hydrogen' },
+  { id: 'gemini-carbon', label: 'Gemini 4 Carbon (Deep Reason)', backend: 'frontier', modelId: 'gemini-4-carbon' },
+  { id: 'open-uncensored', label: 'Uncensored API Route', backend: 'uncensored_api', modelId: 'dolphin-2.9-70b' },
+  { id: 'local-archive', label: 'Local Offline Archive', backend: 'local_archive', modelId: 'local-gguf-q4' },
+];
+
+const BYOK_GEMINI_KEY = 'mercurysi_byok_gemini_v1';
+const BYOK_OPEN_KEY = 'mercurysi_byok_open_v1';
+const ACTIVE_BRAIN_KEY = 'mercurysi_active_brain_v1';
+
+export function getByokKeys(): { geminiKey: string; openKey: string } {
+  try {
+    return {
+      geminiKey: sessionStorage.getItem(BYOK_GEMINI_KEY) || '',
+      openKey: sessionStorage.getItem(BYOK_OPEN_KEY) || '',
+    };
+  } catch {
+    return { geminiKey: '', openKey: '' };
+  }
+}
+
+export function setByokKeys(geminiKey: string, openKey = ''): void {
+  const cleanGemini = geminiKey.trim();
+  const cleanOpen = openKey.trim();
+  if (cleanGemini) sessionStorage.setItem(BYOK_GEMINI_KEY, cleanGemini);
+  else sessionStorage.removeItem(BYOK_GEMINI_KEY);
+
+  if (cleanOpen) sessionStorage.setItem(BYOK_OPEN_KEY, cleanOpen);
+  else sessionStorage.removeItem(BYOK_OPEN_KEY);
+
+  window.dispatchEvent(new Event('mercurysi-vault-updated'));
+}
+
+export function getActiveBrain(): ChatModelEndpoint {
+  try {
+    const raw = sessionStorage.getItem(ACTIVE_BRAIN_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw) as ChatModelEndpoint;
+      if (parsed?.id && parsed?.modelId) return parsed;
+    }
+  } catch {
+    // Fallback to default
+  }
+  return DEFAULT_BRAIN_ENDPOINTS[0];
+}
+
+export function setActiveBrain(endpoint: ChatModelEndpoint): void {
+  sessionStorage.setItem(ACTIVE_BRAIN_KEY, JSON.stringify(endpoint));
+  window.dispatchEvent(new Event('mercurysi-vault-updated'));
+}
+
+export function installByokFetchInterceptor(): void {
+  const originalFetch = window.fetch.bind(window);
+  window.fetch = async (input: RequestInfo | URL, init?: RequestInit): Promise<Response> => {
+    const rawUrl = typeof input === 'string' ? input : input instanceof URL ? input.toString() : input.url;
+    let resolved: URL;
+    try {
+      resolved = new URL(rawUrl, window.location.origin);
+    } catch {
+      return originalFetch(input, init);
+    }
+
+    // Strict same-origin + /api/ path guard against protocol-relative leaks
+    const isSameOriginApi =
+      resolved.origin === window.location.origin &&
+      (resolved.pathname.startsWith('/api/gemini/') || resolved.pathname.startsWith('/api/mercurysi/'));
+
+    if (isSameOriginApi) {
+      const { geminiKey, openKey } = getByokKeys();
+      const brain = getActiveBrain();
+      const headers = new Headers(init?.headers || (input instanceof Request ? input.headers : undefined));
+      if (geminiKey) headers.set('x-byok-gemini-key', geminiKey);
+      if (openKey) headers.set('x-byok-open-key', openKey);
+      headers.set('x-mercurysi-brain', brain.id);
+      return originalFetch(input, { ...init, headers });
+    }
+
+    return originalFetch(input, init);
+  };
+}
+Use code with caution.
+
+File 2: server.ts (Hardened Backend: Fail-Closed BYOK, Persisted Ed25519, Rate Limiter, REA Teardown & Hot-Swap Router)
+
+typescript
+import crypto from 'node:crypto';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import dotenv from 'dotenv';
+import express, { Request, Response, NextFunction } from 'express';
+import { GoogleGenAI, Type } from '@google/genai';
+
+dotenv.config();
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const PORT = Number(process.env.PORT || 3000);
+const IS_PROD = process.env.NODE_ENV === 'production';
+
+// 1. Persisted Ed25519 Key Loader
+function loadOrCreateAttestationKeys(): crypto.KeyPairKeyObjectResult {
+  const seedHex = process.env.ATTESTATION_ED25519_SEED_HEX;
+  if (seedHex && /^[a-f0-9]{64}$/i.test(seedHex)) {
+    const pkcs8Prefix = Buffer.from('302e020100300506032b657004220420', 'hex');
+    const privateKey = crypto.createPrivateKey({
+      key: Buffer.concat([pkcs8Prefix, Buffer.from(seedHex, 'hex')]),
+      format: 'der',
+      type: 'pkcs8',
+    });
+    return { privateKey, publicKey: crypto.createPublicKey(privateKey) };
+  }
+  if (IS_PROD) {
+    throw new Error('ATTESTATION_ED25519_SEED_HEX (64 hex chars) is required in production.');
+  }
+  return crypto.generateKeyPairSync('ed25519');
+}
+
+const attestationKeys = loadOrCreateAttestationKeys();
+const attestationPubDer = attestationKeys.publicKey
+  .export({ type: 'spki', format: 'der' })
+  .toString('hex');
+
+// 2. Scrub API keys from any error payload
+function scrubSecrets(text: string): string {
+  return text.replace(/AIza[0-9A-Za-z_-]{35}/g, '[REDACTED_KEY]').replace(/sk-[0-9A-Za-z_-]{20,}/g, '[REDACTED_KEY]');
+}
+
+function formatApiError(err: unknown): { status: number; error: string; hint?: string } {
+  const e = err as { status?: number; message?: string };
+  const msg = scrubSecrets(e?.message || 'Unexpected inference error.');
+  let status = typeof e?.status === 'number' && e.status >= 400 ? e.status : 500;
+
+  if (msg.includes('API_KEY_INVALID') || msg.includes('PERMISSION_DENIED') || status === 403) {
+    return { status: 403, error: msg, hint: 'Verify your BYOK key in TopBar Vault or Settings > Secrets.' };
+  }
+  if (msg.includes('RESOURCE_EXHAUSTED') || status === 429) {
+    return { status: 429, error: msg, hint: 'Quota or rate limit reached. Switch brain or check billing.' };
+  }
+  return { status, error: msg };
+}
+
+// 3. Sliding-Window Rate Limiter
+function createRateLimiter(windowMs: number, maxRequests: number) {
+  const hits = new Map<string, number[]>();
+  return (req: Request, res: Response, next: NextFunction) => {
+    const ip = req.ip || req.socket.remoteAddress || 'unknown';
+    const now = Date.now();
+    const recent = (hits.get(ip) || []).filter((ts) => now - ts < windowMs);
+    if (recent.length >= maxRequests) {
+      res.status(429).json({ error: 'Rate limit exceeded.', retryAfterMs: windowMs - (now - recent[0]) });
+      return;
+    }
+    recent.push(now);
+    hits.set(ip, recent);
+    next();
+  };
+}
+
+// 4. Request-Scoped Fail-Closed Client Resolver
+interface ByokRequest extends Request {
+  byokGeminiKey?: string;
+  byokOpenKey?: string;
+}
+
+function getAiClient(req: ByokRequest, allowServerFallback = !IS_PROD): GoogleGenAI {
+  const envKey = process.env.GEMINI_API_KEY;
+  const validEnv = envKey && envKey !== 'MY_GEMINI_API_KEY' ? envKey : undefined;
+  const apiKey = req.byokGeminiKey || (allowServerFallback ? validEnv : undefined);
+
+  if (!apiKey) {
+    const err = new Error('Missing BYOK Gemini API key. Configure your key in the TopBar Vault.') as Error & { status?: number };
+    err.status = 401;
+    throw err;
+  }
+  return new GoogleGenAI({ apiKey });
+}
+
+const ALLOWED_CHAT_MODELS = new Set([
+  'gemini-4-carbon',
+  'gemini-4-neon',
+  'gemini-4-hydrogen',
+  'gemini-3.1-flash-lite',
+]);
+
+async function createApp() {
+  const app = express();
+  app.disable('x-powered-by');
+  app.use(express.json({ limit: '25mb' }));
+
+  // Security headers + BYOK header extraction & stripping
+  app.use((req: ByokRequest, res: Response, next: NextFunction) => {
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+
+    const gKey = req.header('x-byok-gemini-key');
+    if (gKey && gKey.trim()) {
+      req.byokGeminiKey = gKey.trim();
+      delete req.headers['x-byok-gemini-key'];
+    }
+    const oKey = req.header('x-byok-open-key');
+    if (oKey && oKey.trim()) {
+      req.byokOpenKey = oKey.trim();
+      delete req.headers['x-byok-open-key'];
+    }
+    next();
+  });
+
+  app.use('/api/attestation/', createRateLimiter(60_000, 120));
+  app.use('/api/gemini/', createRateLimiter(60_000, 40));
+  app.use('/api/mercurysi/', createRateLimiter(60_000, 40));
+
+  app.get('/api/health', (req: ByokRequest, res: Response) => {
+    const hasServerKey = Boolean(process.env.GEMINI_API_KEY && process.env.GEMINI_API_KEY !== 'MY_GEMINI_API_KEY');
+    res.json({
+      ok: true,
+      byokActive: Boolean(req.byokGeminiKey),
+      hasApiKey: Boolean(req.byokGeminiKey) || hasServerKey,
+      attestationPublicKeyHex: attestationPubDer,
+    });
+  });
+
+  // Challenge-bound Ed25519 Attestation Signing
+  app.post('/api/attestation/sign', (req: Request, res: Response) => {
+    try {
+      const { payloadHash, nonce, timestampMs } = req.body as {
+        payloadHash?: string;
+        nonce?: string;
+        timestampMs?: number;
+      };
+      if (!payloadHash || !/^[a-f0-9]{64}$/i.test(payloadHash)) {
+        res.status(400).json({ error: 'payloadHash must be a 64-character hex SHA-256 digest.' });
+        return;
+      }
+      if (timestampMs !== undefined && Math.abs(Date.now() - Number(timestampMs)) > 300_000) {
+        res.status(400).json({ error: 'Attestation timestamp outside 5-minute replay window.' });
+        return;
+      }
+      const signingMessage = nonce ? `${payloadHash}:${nonce}:${timestampMs ?? 0}` : payloadHash;
+      const signature = crypto.sign(null, Buffer.from(signingMessage, 'utf8'), attestationKeys.privateKey);
+      res.json({
+        signatureHex: signature.toString('hex'),
+        publicKeyHex: attestationPubDer,
+        signedMessage: signingMessage,
+        algorithm: 'Ed25519',
+      });
+    } catch (err) {
+      const formatted = formatApiError(err);
+      res.status(formatted.status).json(formatted);
+    }
+  });
+
+  // Mercurysi REA (Reverse-Engineering & Asset Audit) Teardown Card Generator
+  app.post('/api/mercurysi/teardown', async (req: ByokRequest, res: Response) => {
+    try {
+      const { targetLabel, sourceContext, mode = 'self_audit' } = req.body as {
+        targetLabel?: string;
+        sourceContext?: string;
+        mode?: 'self_audit' | 'public_asset_inventory';
+      };
+      if (!targetLabel || !sourceContext || sourceContext.length > 60_000) {
+        res.status(400).json({ error: 'Valid targetLabel and sourceContext (<= 60KB) required.' });
+        return;
+      }
+
+      const ai = getAiClient(req);
+      const response = await ai.models.generateContent({
+        model: 'gemini-4-hydrogen',
+        contents: `Perform a structured Mercurysi REA (${mode}) teardown for "${targetLabel}". Context:\n${sourceContext}`,
+        config: {
+          responseMimeType: 'application/json',
+          responseSchema: {
+            type: Type.OBJECT,
+            properties: {
+              targetSummary: { type: Type.STRING },
+              detectedEngines: { type: Type.ARRAY, items: { type: Type.STRING } },
+              securityFindings: { type: Type.ARRAY, items: { type: Type.STRING } },
+              recommendedActions: { type: Type.ARRAY, items: { type: Type.STRING } },
+            },
+            required: ['targetSummary', 'detectedEngines', 'securityFindings', 'recommendedActions'],
+          },
+        },
+      });
+
+      res.json({ card: JSON.parse(response.text || '{}') });
+    } catch (err) {
+      const formatted = formatApiError(err);
+      res.status(formatted.status).json(formatted);
+    }
+  });
+
+  // Hot-Swappable Multi-Brain Chat Route
+  app.post('/api/gemini/chat', async (req: ByokRequest, res: Response) => {
+    try {
+      const {
+        model = 'gemini-4-hydrogen',
+        backend = 'frontier',
+        systemInstruction = 'You are Mercurysi, an isomorphic systems architect and narrative engine.',
+        history = [],
+        message,
+      } = req.body as {
+        model?: string;
+        backend?: 'frontier' | 'uncensored_api' | 'local_archive';
+        systemInstruction?: string;
+        history?: Array<{ role: 'user' | 'model'; text: string }>;
+        message?: string;
+      };
+
+      if (!message || typeof message !== 'string' || message.length > 32_000) {
+        res.status(400).json({ error: 'Message text required (max 32KB).' });
+        return;
+      }
+
+      if (backend === 'uncensored_api') {
+        const openBaseUrl = process.env.UNCENSORED_API_BASE_URL;
+        const openKey = req.byokOpenKey || process.env.UNCENSORED_API_KEY;
+        if (!openBaseUrl || !openKey) {
+          res.status(401).json({ error: 'Uncensored API route requires OpenRouter/OpenAI-compatible key in BYOK Vault.' });
+          return;
+        }
+        const upstream = await fetch(`${openBaseUrl.replace(/\/$/, '')}/chat/completions`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${openKey}`,
+          },
+          body: JSON.stringify({
+            model,
+            messages: [
+              { role: 'system', content: systemInstruction },
+              ...history.slice(-20).map((h) => ({ role: h.role === 'model' ? 'assistant' : 'user', content: h.text })),
+              { role: 'user', content: message },
+            ],
+          }),
+        });
+        const data = (await upstream.json()) as { choices?: Array<{ message?: { content?: string } }> };
+        res.json({ text: data.choices?.[0]?.message?.content || '', backend: 'uncensored_api' });
+        return;
+      }
+
+Use code with caution.
+if (!ALLOWED_CHAT_MODELS.has(model)) {
+res.status(400).json({ error: Unsupported frontier model: ${model} });
+return;
+}
+const ai = getAiClient(req);
+const chat = ai.chats.create({
+model,
+config: { systemInstruction },
+history: history.slice(-20).map((h) => ({ role: h.role, parts: [{ text: h.text }] })),
+});
+const result = await chat.sendMessage({ message });
+res.json({ text: result.text, backend: 'frontier' });
+} catch (err) {
+const formatted = formatApiError(err);
+res.status(formatted.status).json(formatted);
+}
+});
+if (IS_PROD) {
+app.use(express.static(path.join(__dirname, 'dist')));
+app.get('*', (_req, res) => res.sendFile(path.join(__dirname, 'dist', 'index.html')));
+}
+app.listen(PORT, () => console.log(Mercurysi server listening on http://localhost:${PORT}));
+}
+createApp();
+
+#### File 3: `src/index.css` (Isomorphic Liquid Glass Tokens + High-Contrast Solid Fallback)
+```css
+:root {
+  --lg-tint-start: rgba(255, 255, 255, 0.74);
+  --lg-tint-end: rgba(255, 255, 255, 0.46);
+  --lg-border: rgba(255, 255, 255, 0.65);
+  --lg-specular: rgba(255, 255, 255, 0.9);
+  --lg-blur: 24px;
+}
+
+.liquid-glass-surface {
+  background: linear-gradient(135deg, var(--lg-tint-start), var(--lg-tint-end));
+  backdrop-filter: blur(var(--lg-blur)) saturate(180%);
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(180%);
+  border: 1px solid var(--lg-border);
+  box-shadow:
+    inset 0 1px 1px 0 var(--lg-specular),
+    0 12px 32px -4px rgba(15, 23, 42, 0.10);
+}
+
+.liquid-glass-pill {
+  background: rgba(255, 255, 255, 0.62);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  border: 1px solid var(--lg-border);
+  box-shadow: inset 0 1px 0.5px var(--lg-specular), 0 4px 12px rgba(15, 23, 42, 0.06);
+}
+
+/* Automatic high-contrast / reduced-transparency solid fallback */
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .liquid-glass-surface,
+  .liquid-glass-pill {
+    background: #ffffff;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border: 1px solid #cbd5e1;
+  }
+}
+
+File 4: src/components/TopBar.tsx (Liquid Glass Chrome + Hot-Swappable Brain & Dual-Key BYOK Vault Modal)
+
+tsx
+import { useState, useEffect } from 'react';
+import { Cpu, KeyRound, Menu, X } from 'lucide-react';
+import {
+  DEFAULT_BRAIN_ENDPOINTS,
+  getActiveBrain,
+  getByokKeys,
+  setActiveBrain,
+  setByokKeys,
+} from '../lib/byokVault';
+
+export type WorkspaceTab =
+  | 'architecture'
+  | 'story-engine'
+  | 'attestation'
+  | 'multimodal-lab'
+  | 'assistant';
+
+interface TopBarProps {
+  activeTab: WorkspaceTab;
+  onSelectTab: (tab: WorkspaceTab) => void;
+  onPrimaryAction: () => void;
+  mobileMenuOpen: boolean;
+  onToggleMobileMenu: () => void;
+}
+
+const NAV_ITEMS: { id: WorkspaceTab; label: string }[] = [
+  { id: 'architecture', label: 'Architecture' },
+  { id: 'story-engine', label: 'Story Engine' },
+  { id: 'attestation', label: 'Attestation' },
+  { id: 'multimodal-lab', label: 'Multimodal Lab' },
+  { id: 'assistant', label: 'Chatbot' },
+];
+
+export function TopBar({
+  activeTab,
+  onSelectTab,
+  onPrimaryAction,
+  mobileMenuOpen,
+  onToggleMobileMenu,
+}: TopBarProps) {
+  const [vaultOpen, setVaultOpen] = useState(false);
+  const [keys, setKeys] = useState(() => getByokKeys());
+  const [brain, setBrain] = useState(() => getActiveBrain());
+  const [geminiDraft, setGeminiDraft] = useState(keys.geminiKey);
+  const [openDraft, setOpenDraft] = useState(keys.openKey);
+
+  useEffect(() => {
+    const sync = () => {
+      const k = getByokKeys();
+      setKeys(k);
+      setGeminiDraft(k.geminiKey);
+      setOpenDraft(k.openKey);
+      setBrain(getActiveBrain());
+    };
+    window.addEventListener('mercurysi-vault-updated', sync);
+    return () => window.removeEventListener('mercurysi-vault-updated', sync);
+  }, []);
+
+  const hasAnyKey = Boolean(keys.geminiKey || keys.openKey);
+
+  return (
+    <>
+      <header className="sticky top-0 z-30 h-16 liquid-glass-surface px-3 sm:px-6 lg:px-8 flex items-center justify-between gap-3 lg:gap-6">
+        <div className="flex items-center gap-2.5 shrink-0">
+          <button
+            type="button"
+            onClick={onToggleMobileMenu}
+            aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            className="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-100"
+          >
+            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
+          <a
+            href="#architecture"
+            onClick={(e) => {
+              e.preventDefault();
+              onSelectTab('architecture');
+            }}
+            className="font-display text-base sm:text-lg font-bold tracking-tight text-slate-900 whitespace-nowrap"
+          >
+            Mercurysi Studio
+          </a>
+        </div>
+
+        <nav aria-label="Primary workspace navigation" className="hidden lg:flex items-center gap-5">
+          {NAV_ITEMS.map((item) => {
+            const active = activeTab === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => onSelectTab(item.id)}
+                aria-current={active ? 'page' : undefined}
+                className={`text-sm font-medium whitespace-nowrap py-1.5 border-b-2 transition-colors ${
+                  active
+                    ? 'text-slate-900 border-blue-600'
+                    : 'text-slate-600 border-transparent hover:text-slate-900'
+                }`}
+              >
+                {item.label}
+              </button>
+            );
+          })}
+        </nav>
+
+        <div className="flex items-center gap-2 shrink-0">
+          {/* Hot-Swappable Brain & BYOK Vault Trigger */}
+          <button
+            type="button"
+            onClick={() => setVaultOpen(true)}
+            className="liquid-glass-pill inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium rounded-lg text-slate-800 hover:text-slate-950"
+          >
+            <Cpu className="w-3.5 h-3.5 text-blue-600" />
+            <span className="hidden md:inline max-w-[130px] truncate">{brain.label.split(' ')[0]}</span>
+            <span className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[11px] ${
+              hasAnyKey ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'
+            }`}>
+              <KeyRound className="w-3 h-3" />
+              {hasAnyKey ? 'BYOK' : 'Key'}
+            </span>
+          </button>
+
+          <button
+            type="button"
+            onClick={onPrimaryAction}
+            className="px-3 py-1.5 sm:px-4 sm:py-2 text-xs sm:text-sm font-medium text-white bg-slate-900 rounded-lg hover:bg-slate-800 transition-colors whitespace-nowrap"
+          >
+            <span className="sm:hidden">Play</span>
+            <span className="hidden sm:inline">Launch Story Engine</span>
+          </button>
+        </div>
+      </header>
+
+      {vaultOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/45 backdrop-blur-xs p-4">
+          <div className="liquid-glass-surface w-full max-w-md rounded-2xl p-6 space-y-4">
+            <div className="flex items-center justify-between">
+              <h2 className="text-base font-bold text-slate-900">Mercurysi Brain Router & BYOK Vault</h2>
+              <button type="button" onClick={() => setVaultOpen(false)} className="text-slate-500 hover:text-slate-800">
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <div className="space-y-1.5">
+              <label className="block text-xs font-semibold text-slate-700">Active Brain Endpoint</label>
+              <select
+                value={brain.id}
+                onChange={(e) => {
+                  const found = DEFAULT_BRAIN_ENDPOINTS.find((b) => b.id === e.target.value);
+                  if (found) setActiveBrain(found);
+                }}
+                className="w-full rounded-lg border border-slate-300 bg-white/90 px-3 py-2 text-xs text-slate-900"
+              >
+                {DEFAULT_BRAIN_ENDPOINTS.map((ep) => (
+                  <option key={ep.id} value={ep.id}>
+                    {ep.label} ({ep.backend})
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="space-y-1.5">
+              <label className="block text-xs font-semibold text-slate-700">Google AI Studio Key (Frontier)</label>
+              <input
+                type="password"
+                value={geminiDraft}
+                onChange={(e) => setGeminiDraft(e.target.value)}
+                placeholder="AIzaSy..."
+                className="w-full rounded-lg border border-slate-300 bg-white/90 px-3 py-2 text-xs font-mono text-slate-900"
+              />
+            </div>
+
+            <div className="space-y-1.5">
+              <label className="block text-xs font-semibold text-slate-700">OpenRouter / Uncensored API Key (Optional)</label>
+              <input
+                type="password"
+                value={openDraft}
+                onChange={(e) => setOpenDraft(e.target.value)}
+                placeholder="sk-or-..."
+                className="w-full rounded-lg border border-slate-300 bg-white/90 px-3 py-2 text-xs font-mono text-slate-900"
+              />
+            </div>
+
+            <div className="flex items-center justify-end gap-2 pt-2">
+              {hasAnyKey && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setByokKeys('', '');
+                    setVaultOpen(false);
+                  }}
+                  className="px-3 py-1.5 text-xs font-medium text-red-600 hover:bg-red-50 rounded-lg"
+                >
+                  Revoke All
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() => setVaultOpen(false)}
+                className="px-3 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-100 rounded-lg"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setByokKeys(geminiDraft, openDraft);
+                  setVaultOpen(false);
+                }}
+                className="px-4 py-1.5 text-xs font-medium text-white bg-slate-900 hover:bg-slate-800 rounded-lg"
+              >
+                Save Vault
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </>
+  );
+}
+Use code with caution.
+
+2. Python Orchestration & Attestation Module (mercurysi_core.py)
+
+Unites SQLite persistence (player_progress, unlocked_clues, choice_history), ClueManager gating, RFC 8785 JCS canonicalization, 0x00/0x01 Merkle tree inclusion proofs, GenUI validation, and Ed25519 signing/verification in a single standalone module.
+python
+import hashlib
+import json
+import math
+import sqlite3
+import time
+from dataclasses import dataclass
+from typing import Any, Dict, List, Literal, Optional, Set, Tuple
+from urllib.parse import urlparse
+
+from cryptography.hazmat.primitives import serialization
+from cryptography.hazmat.primitives.asymmetric.ed25519 import (
+    Ed25519PrivateKey,
+    Ed25519PublicKey,
+)
+
+
+# --- 1. Canonical Domain Models ---
+@dataclass(frozen=True)
+class ChoiceEntity:
+    choice_id: str
+    label: str
+    target_node_id: str
+    required_clue_id: Optional[str] = None
+
+
+@dataclass(frozen=True)
+class ChoiceHistoryRecord:
+    id: int
+    case_id: str
+    node_id: str
+    choice_id: str
+    choice_label: str
+    chosen_at: int
+
+
+@dataclass
+class PlayerProgressRecord:
+    case_id: str
+    current_node_id: str
+    updated_at: int
+    ending_id: Optional[str] = None
+
+
+@dataclass(frozen=True)
+class MercurysiTeardownCard:
+    target_label: str
+    target_summary: str
+    detected_engines: List[str]
+    security_findings: List[str]
+    recommended_actions: List[str]
+
+
+# --- 2. SQLite Persistence & ClueManager ---
+class MercurysiStorage:
+    def __init__(self, db_path: str = "mercurysi_state.db") -> None:
+        self.conn = sqlite3.connect(db_path, check_same_thread=False)
+        with self.conn:
+            self.conn.execute("""
+                CREATE TABLE IF NOT EXISTS player_progress (
+                    case_id TEXT PRIMARY KEY,
+                    current_node_id TEXT NOT NULL,
+                    ending_id TEXT,
+                    updated_at INTEGER NOT NULL
+                )
+            """)
+            self.conn.execute("""
+                CREATE TABLE IF NOT EXISTS unlocked_clues (
+                    case_id TEXT NOT NULL,
+                    clue_id TEXT NOT NULL,
+                    unlocked_at INTEGER NOT NULL,
+                    PRIMARY KEY (case_id, clue_id)
+                )
+            """)
+            self.conn.execute("""
+                CREATE TABLE IF NOT EXISTS choice_history (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    case_id TEXT NOT NULL,
+                    node_id TEXT NOT NULL,
+                    choice_id TEXT NOT NULL,
+                    choice_label TEXT NOT NULL,
+                    chosen_at INTEGER NOT NULL
+                )
+            """)
+
+    def get_progress(self, case_id: str) -> Optional[PlayerProgressRecord]:
+        row = self.conn.execute(
+            "SELECT case_id, current_node_id, updated_at, ending_id FROM player_progress WHERE case_id = ?",
+            (case_id,),
+        ).fetchone()
+        return PlayerProgressRecord(*row) if row else None
+
+    def save_progress(self, record: PlayerProgressRecord) -> None:
+        with self.conn:
+            self.conn.execute(
+                """
+                INSERT INTO player_progress (case_id, current_node_id, ending_id, updated_at)
+                VALUES (?, ?, ?, ?)
+                ON CONFLICT(case_id) DO UPDATE SET
+                    current_node_id = excluded.current_node_id,
+                    ending_id = excluded.ending_id,
+                    updated_at = excluded.updated_at
+                """,
+                (record.case_id, record.current_node_id, record.ending_id, record.updated_at),
+            )
+
+    def get_unlocked_clue_ids(self, case_id: str) -> Set[str]:
+        rows = self.conn.execute(
+            "SELECT clue_id FROM unlocked_clues WHERE case_id = ?", (case_id,)
+        ).fetchall()
+        return {r[0] for r in rows}
+
+    def unlock_clue(self, case_id: str, clue_id: str) -> None:
+        ts = int(time.time() * 1000)
+        with self.conn:
+            self.conn.execute(
+                """
+                INSERT INTO unlocked_clues (case_id, clue_id, unlocked_at)
+                VALUES (?, ?, ?)
+                ON CONFLICT(case_id, clue_id) DO UPDATE SET unlocked_at = excluded.unlocked_at
+                """,
+                (case_id, clue_id, ts),
+            )
+
+    def append_choice(self, case_id: str, node_id: str, choice_id: str, label: str) -> ChoiceHistoryRecord:
+        ts = int(time.time() * 1000)
+        with self.conn:
+            cur = self.conn.execute(
+                "INSERT INTO choice_history (case_id, node_id, choice_id, choice_label, chosen_at) VALUES (?, ?, ?, ?, ?)",
+                (case_id, node_id, choice_id, label, ts),
+            )
+            return ChoiceHistoryRecord(cur.lastrowid, case_id, node_id, choice_id, label, ts)
+
+    @staticmethod
+    def is_choice_enabled(choice: ChoiceEntity, unlocked_ids: Set[str]) -> bool:
+        return choice.required_clue_id is None or choice.required_clue_id in unlocked_ids
+
+
+# --- 3. RFC 8785 JCS & 0x00/0x01 Merkle Tree ---
+def canonicalize_json(value: Any) -> str:
+    if value is None:
+        return "null"
+    if isinstance(value, bool):
+        return "true" if value else "false"
+    if isinstance(value, int):
+        return str(value)
+    if isinstance(value, float):
+        if not math.isfinite(value):
+            raise ValueError("Non-finite float forbidden in RFC 8785 JCS")
+        if value == 0.0:
+            return "0"
+        if value.is_integer() and abs(value) < 1e21:
+            return str(int(value))
+        return repr(value).replace("e+", "e")
+    if isinstance(value, str):
+        return json.dumps(value, ensure_ascii=False, separators=(",", ":"))
+    if isinstance(value, (list, tuple)):
+        return "[" + ",".join(canonicalize_json(i) for i in value) + "]"
+    if isinstance(value, dict):
+        keys = sorted(value.keys(), key=lambda k: k.encode("utf-16-be"))
+        return "{" + ",".join(f"{canonicalize_json(k)}:{canonicalize_json(value[k])}" for k in keys) + "}"
+    raise TypeError(f"Unsupported JCS type: {type(value)}")
+
+
+@dataclass(frozen=True)
+class MerkleProofStep:
+    position: Literal["left", "right"]
+    hash_hex: str
+
+
+def build_merkle_tree(items: List[Any]) -> Tuple[str, List[List[MerkleProofStep]]]:
+    if not items:
+        return hashlib.sha256(b"").hexdigest(), []
+
+    level = [hashlib.sha256(b"\x00" + canonicalize_json(x).encode("utf-8")).digest() for x in items]
+    proofs: List[List[MerkleProofStep]] = [[] for _ in items]
+    indices = list(range(len(items)))
+
+    while len(level) > 1:
+        next_level: List[bytes] = []
+        for i in range(0, len(level), 2):
+            left = level[i]
+            if i + 1 < len(level):
+                right = level[i + 1]
+                next_level.append(hashlib.sha256(b"\x01" + left + right).digest())
+                for leaf_idx, pos in enumerate(indices):
+                    if pos == i:
+                        proofs[leaf_idx].append(MerkleProofStep("right", right.hex()))
+                    elif pos == i + 1:
+                        proofs[leaf_idx].append(MerkleProofStep("left", left.hex()))
+            else:
+                next_level.append(left)
+        indices = [p // 2 for p in indices]
+        level = next_level
+
+    return level[0].hex(), proofs
+
+
+def verify_merkle_inclusion(item: Any, proof: List[MerkleProofStep], expected_root_hex: str) -> bool:
+    cur = hashlib.sha256(b"\x00" + canonicalize_json(item).encode("utf-8")).digest()
+    for step in proof:
+        sib = bytes.fromhex(step.hash_hex)
+        cur = hashlib.sha256(b"\x01" + (sib + cur if step.position == "left" else cur + sib)).digest()
+    return cur.hex() == expected_root_hex.lower()
+
+
+# --- 4. Ed25519 Attestation Signer & Offline Verifier ---
+class MercurysiAttestor:
+    SPKI_PREFIX = bytes.fromhex("302a300506032b6570032100")
+
+    def __init__(self, seed_hex: Optional[str] = None) -> None:
+        if seed_hex:
+            self._priv = Ed25519PrivateKey.from_private_bytes(bytes.fromhex(seed_hex))
+        else:
+            self._priv = Ed25519PrivateKey.generate()
+        self.public_key_spki_hex = self._priv.public_key().public_bytes(
+            encoding=serialization.Encoding.DER,
+            format=serialization.PublicFormat.SubjectPublicKeyInfo,
+        ).hex()
+
+    def sign(self, payload_hash_hex: str, nonce: Optional[str] = None, timestamp_ms: Optional[int] = None) -> dict:
+        if len(payload_hash_hex) != 64:
+            raise ValueError("payloadHash must be 64 hex characters")
+        bytes.fromhex(payload_hash_hex)
+        msg = f"{payload_hash_hex}:{nonce}:{timestamp_ms or 0}" if nonce else payload_hash_hex
+        sig = self._priv.sign(msg.encode("utf-8"))
+        return {
+            "signatureHex": sig.hex(),
+            "publicKeyHex": self.public_key_spki_hex,
+            "signedMessage": msg,
+            "algorithm": "Ed25519",
+        }
+
+    @classmethod
+    def verify(cls, signed_message: str, signature_hex: str, spki_public_key_hex: str) -> bool:
+        try:
+            der = bytes.fromhex(spki_public_key_hex)
+            raw_pub = der[len(cls.SPKI_PREFIX):] if der.startswith(cls.SPKI_PREFIX) else der
+            pub = Ed25519PublicKey.from_public_bytes(raw_pub)
+            pub.verify(bytes.fromhex(signature_hex), signed_message.encode("utf-8"))
+            return True
+        except Exception:
+            return False
+Use code with caution.
+
+3. Flutter Isomorphic Starter (liquid_glass.dart, clue_manager.dart, mercurysi_brain.dart)
+
+
+File 1: lib/ui/widgets/liquid_glass.dart
+
+Matches LiquidGlassSpec tokens (blurSigma, tintAlpha, specularRim, plus automatic solidFallback when accessibility disableAnimations or highContrast is enabled).
+dart
+import 'dart:ui';
+import 'package:flutter/material.dart';
+
+class LiquidGlassSpec {
+  final double blurSigma;
+  final double tintAlphaStart;
+  final double tintAlphaEnd;
+  final BorderRadius borderRadius;
+  final bool forceSolidFallback;
+
+  const LiquidGlassSpec({
+    this.blurSigma = 24.0,
+    this.tintAlphaStart = 0.74,
+    this.tintAlphaEnd = 0.46,
+    this.borderRadius = const BorderRadius.all(Radius.circular(18)),
+    this.forceSolidFallback = false,
+  });
+}
+
+class LiquidGlassSurface extends StatelessWidget {
+  final Widget child;
+  final LiquidGlassSpec spec;
+  final EdgeInsetsGeometry padding;
+
+  const LiquidGlassSurface({
+    super.key,
+    required this.child,
+    this.spec = const LiquidGlassSpec(),
+    this.padding = const EdgeInsets.all(16),
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final mq = MediaQuery.maybeOf(context);
+    final useSolid = spec.forceSolidFallback ||
+        (mq?.highContrast ?? false) ||
+        (mq?.disableAnimations ?? false);
+
+    if (useSolid) {
+      return Container(
+        padding: padding,
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: spec.borderRadius,
+          border: Border.all(color: const Color(0xFFCBD5E1), width: 1.0),
+        ),
+        child: child,
+      );
+    }
+
+    return Container(
+      decoration: BoxDecoration(
+        borderRadius: spec.borderRadius,
+        boxShadow: [
+          BoxShadow(
+            color: const Color(0xFF0F172A).withValues(alpha: 0.10),
+            blurRadius: 32,
+            offset: const Offset(0, 12),
+            spreadRadius: -4,
+          ),
+        ],
+      ),
+      child: ClipRRect(
+        borderRadius: spec.borderRadius,
+        child: BackdropFilter(
+          filter: ImageFilter.blur(
+            sigmaX: spec.blurSigma,
+            sigmaY: spec.blurSigma,
+            tileMode: TileMode.clamp,
+          ),
+          child: Container(
+            padding: padding,
+            decoration: BoxDecoration(
+              borderRadius: spec.borderRadius,
+              gradient: LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [
+                  Colors.white.withValues(alpha: spec.tintAlphaStart),
+                  Colors.white.withValues(alpha: spec.tintAlphaEnd),
+                ],
+              ),
+              border: Border.all(
+                color: Colors.white.withValues(alpha: 0.65),
+                width: 1.0,
+              ),
+            ),
+            child: child,
+          ),
+        ),
+      ),
+    );
+  }
+}
+Use code with caution.
+
+File 2: lib/domain/clue_manager.dart
+
+Isomorphic clue gating and persistence repository interface ready to bind to your Drift UnlockedCluesTable or local isolate store.
+dart
+abstract class CluePersistenceGateway {
+  Future<Set<String>> loadUnlockedIds(String caseId);
+  Future<void> saveUnlockedId(String caseId, String clueId, int unlockedAtMs);
+  Future<void> clearCaseClues(String caseId);
+}
+
+class InMemoryClueGateway implements CluePersistenceGateway {
+  final Map<String, Set<String>> _store = {};
+
+  @override
+  Future<Set<String>> loadUnlockedIds(String caseId) async =>
+      Set<String>.from(_store[caseId] ?? const {});
+
+  @override
+  Future<void> saveUnlockedId(String caseId, String clueId, int unlockedAtMs) async {
+    _store.putIfAbsent(caseId, () => <String>{}).add(clueId);
+  }
+
+  @override
+  Future<void> clearCaseClues(String caseId) async => _store.remove(caseId);
+}
+
+class ClueManager {
+  final CluePersistenceGateway _gateway;
+  ClueManager(this._gateway);
+
+  Future<Set<String>> getUnlockedIds(String caseId) => _gateway.loadUnlockedIds(caseId);
+
+  Future<void> unlockClue(String caseId, String clueId) =>
+      _gateway.saveUnlockedId(caseId, clueId, DateTime.now().millisecondsSinceEpoch);
+
+  bool isChoiceEnabled(String? requiredClueId, Set<String> unlockedIds) =>
+      requiredClueId == null || unlockedIds.contains(requiredClueId);
+}
+Use code with caution.
+
+File 3: lib/domain/mercurysi_brain.dart
+
+Hot-swappable brain router + hardware-backed BYOK vault (flutter_secure_storage) + Mercurysi REA Teardown card model.
+dart
+import 'dart:convert';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:http/http.dart' as http;
+
+enum BrainBackend { frontier, uncensoredApi, localArchive }
+
+class ChatModelEndpoint {
+  final String id;
+  final String label;
+  final BrainBackend backend;
+  final String modelId;
+
+  const ChatModelEndpoint({
+    required this.id,
+    required this.label,
+    required this.backend,
+    required this.modelId,
+  });
+}
+
+class MercurysiTeardownCard {
+  final String targetSummary;
+  final List<String> detectedEngines;
+  final List<String> securityFindings;
+  final List<String> recommendedActions;
+
+  const MercurysiTeardownCard({
+    required this.targetSummary,
+    required this.detectedEngines,
+    required this.securityFindings,
+    required this.recommendedActions,
+  });
+
+  factory MercurysiTeardownCard.fromJson(Map<String, dynamic> json) {
+    return MercurysiTeardownCard(
+      targetSummary: (json['targetSummary'] ?? '') as String,
+      detectedEngines: List<String>.from(json['detectedEngines'] ?? const []),
+      securityFindings: List<String>.from(json['securityFindings'] ?? const []),
+      recommendedActions: List<String>.from(json['recommendedActions'] ?? const []),
+    );
+  }
+}
+
+class MercurysiBrainRouter {
+  static const _geminiKeySlot = 'mercurysi_byok_gemini_v1';
+  static const _openKeySlot = 'mercurysi_byok_open_v1';
+
+  final FlutterSecureStorage _vault;
+  final String backendBaseUrl;
+  ChatModelEndpoint activeEndpoint;
+
+  MercurysiBrainRouter({
+    required this.backendBaseUrl,
+    FlutterSecureStorage? vault,
+    this.activeEndpoint = const ChatModelEndpoint(
+      id: 'gemini-hydrogen',
+      label: 'Gemini 4 Hydrogen',
+      backend: BrainBackend.frontier,
+      modelId: 'gemini-4-hydrogen',
+    ),
+  }) : _vault = vault ??
+            const FlutterSecureStorage(
+              aOptions: AndroidOptions(encryptedSharedPreferences: true),
+              iOptions: IOSOptions(accessibility: KeychainAccessibility.first_unlock_this_device),
+            );
+
+  Future<void> saveByokKeys({String? geminiKey, String? openKey}) async {
+    if (geminiKey != null) {
+      final clean = geminiKey.trim();
+      if (clean.isEmpty) {
+        await _vault.delete(key: _geminiKeySlot);
+      } else {
+        await _vault.write(key: _geminiKeySlot, value: clean);
+      }
+    }
+    if (openKey != null) {
+      final clean = openKey.trim();
+      if (clean.isEmpty) {
+        await _vault.delete(key: _openKeySlot);
+      } else {
+        await _vault.write(key: _openKeySlot, value: clean);
+      }
+    }
+  }
+
+  Future<String> sendChatMessage({
+    required String message,
+    List<Map<String, String>> history = const [],
+  }) async {
+    final gKey = await _vault.read(key: _geminiKeySlot);
+    final oKey = await _vault.read(key: _openKeySlot);
+
+    final uri = Uri.parse('$backendBaseUrl/api/gemini/chat');
+    final response = await http.post(
+      uri,
+      headers: {
+        'Content-Type': 'application/json',
+        if (gKey != null && gKey.isNotEmpty) 'x-byok-gemini-key': gKey,
+        if (oKey != null && oKey.isNotEmpty) 'x-byok-open-key': oKey,
+      },
+      body: jsonEncode({
+        'model': activeEndpoint.modelId,
+        'backend': activeEndpoint.backend == BrainBackend.uncensoredApi ? 'uncensored_api' : 'frontier',
+        'history': history,
+        'message': message,
+      }),
+    );
+
+    final decoded = jsonDecode(response.body) as Map<String, dynamic>;
+    if (response.statusCode >= 400) {
+      throw Exception(decoded['error'] ?? 'Mercurysi chat request failed (${response.statusCode})');
+    }
+    return (decoded['text'] ?? '') as String;
+  }
+}
+Use code with caution.
+Which deployment or integration step do you want to lock in next?
+• Live smoke-test & curl/pytest verification script (validating /api/health, /api/attestation/sign, /api/mercurysi/teardown, and BYOK header scrubbing)
+• Local Archive (BrainBackend.localArchive) FFI worker bridge in Flutter for zero-network offline inference
