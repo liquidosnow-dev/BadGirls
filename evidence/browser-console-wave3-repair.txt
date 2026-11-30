@@ -1,0 +1,22 @@
+Wave 3 repaired-branch browser verification
+Recorded: 2026-11-30T21:23:09Z–2026-11-30T21:23:11Z
+Route: http://127.0.0.1:3001/
+Execution commit: 503aa4c01ed0cf0d59f23ab6d78bfffd11d0ce6d
+Package baseline: 10d08ce92c4245a2f5a4971f3100f8d68086e42f
+
+Observed in Chromium sandbox browser:
+- Material Lab mounted at the live application route.
+- HTML canvas: 536 x 334.
+- WebGL2: available.
+- Shader compilation: passed.
+- Program link: passed.
+- Renderer string: WebKit WebGL.
+- Source commit displayed by UI: 503aa4c01ed0.
+- Initial IOR: 1.18.
+- Real browser slider interaction changed IOR to 2.1 and the displayed value updated.
+- PointerMove was dispatched on the live canvas at a non-central coordinate.
+- Frame telemetry observed: 67.2 ms.
+- Diagnostics: none visible.
+- Context-loss/restoration: NOT RUN; no resilience pass is claimed.
+
+This is desktop Chromium sandbox evidence only. It is not mobile GPU, physical-device, production, or signed cryptographic attestation evidence.

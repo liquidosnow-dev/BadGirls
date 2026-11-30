@@ -1,7 +1,7 @@
 {
   "scope": {
     "project": "liquidosnow-dev/BadGirls",
-    "checkout": "/tmp/BadGirls-independent",
+    "checkout": "/tmp/BadGirls-wave3-repair",
     "baseline_commit": "4c2b42dffaf915479208077cc4db29e99831e676",
     "accessible_attachment_count": 6,
     "pagination": "not available in this sandbox continuation; attachment and inherited summary scope only",
@@ -9,7 +9,10 @@
       "complete prior conversation history",
       "any external DeepSeek project history not present in this task",
       "Protocol 600 source corpus beyond Pasted_content_03.txt"
-    ]
+    ],
+    "repair_commit": "503aa4c01ed0cf0d59f23ab6d78bfffd11d0ce6d",
+    "package_commit": "10d08ce92c4245a2f5a4971f3100f8d68086e42f",
+    "evidence_status": "fresh repaired-branch evidence supersedes stale 4c2b42d runtime record"
   },
   "counts": {
     "checkout_files": 79,
@@ -646,7 +649,11 @@
     "mobile/physical-device runtime evidence absent",
     "historical source bytes and CI artifacts not fully recoverable from this continuation",
     "Wave 2 seven-workstream reports and acceptance matrix were not present before this update; newly added reports classify their status without fabricating missing evidence",
-    "Supplied Dart artifact has a pubspec and seven embedded file sections but remains a pasted, unbuilt artifact with simulated/fallback paths and no lockfile, native build, or test output"
+    "Supplied Dart artifact has a pubspec and seven embedded file sections but remains a pasted, unbuilt artifact with simulated/fallback paths and no lockfile, native build, or test output",
+    "Wave 3 repair branch is committed locally but not yet pushed; main remains inspection-only",
+    "Fresh browser record captures source commit and live controls, but extensions/capability limits remain unknown",
+    "Context-loss/restoration reconstruction and scene-texture re-upload remain NOT RUN and unproven",
+    "Prior 4c2b42d runtime evidence is retained as superseded historical evidence"
   ],
-  "recovery_verdict": "partial-evidence-backed-recovery-not-complete"
+  "recovery_verdict": "partial-evidence-backed-recovery-not-complete-wave3-repair-verified-locally"
 }

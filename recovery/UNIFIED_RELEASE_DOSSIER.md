@@ -24,3 +24,11 @@ This dossier consolidates the Wave 2 evidence package without declaring Protocol
 ## Recommendation
 
 Recommend only the local desktop Chromium Liquid Glass evidence lane for Founder review. Mark Protocol 600 taxonomy recovery, Flutter/mobile/native release, context-loss resilience, public-key registry anchoring, and enterprise release readiness as BLOCKED, NOT RUN, or UNKNOWN as shown in the matrix. No deployment, publication, credential change, or release authorization has occurred.
+
+## Wave 3 repair addendum — 2026-11-30
+
+The isolated repair branch `wave3/evidence-provenance-repair` is committed at `503aa4c01ed0cf0d59f23ab6d78bfffd11d0ce6d`, based on pushed package commit `10d08ce92c4245a2f5a4971f3100f8d68086e42f`. The repair binds runtime source provenance to the exact build commit and downgrades unsigned offline audit entries to `L2_SANDBOX_MUTATED`; they cannot reach `L5_VERIFIED` without successful server signing.
+
+Fresh Chromium sandbox evidence was collected from `http://127.0.0.1:3001/` against the isolated repair worktree. It observed WebGL2 availability, shader compilation, program linking, a live 536 × 334 canvas, renderer `WebKit WebGL`, source commit `503aa4c01ed0`, a real IOR interaction from `1.18` to `2.1`, pointer dispatch, and 67.2 ms frame telemetry. See [the repaired runtime record](../evidence/runtime-evidence.json), [the acceptance report](../evidence/ACCEPTANCE_REPORT.md), and [the browser capture](../evidence/material-lab-wave3-repair.webp).
+
+The prior evidence record bound to `4c2b42d` is superseded, not silently rewritten as historical proof. Extensions and capability limits remain `unknown`; context-loss/restoration remains `NOT RUN`; mobile/native, Protocol 600, Firecrawl, enterprise signing, and production readiness remain blocked or unverified per the Wave 3 reports. This addendum does not declare Wave 3 complete.
