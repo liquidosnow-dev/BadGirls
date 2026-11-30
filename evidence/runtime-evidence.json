@@ -1,24 +1,28 @@
 {
-  "recordedAt": "2026-11-30T20:28:04Z",
+  "recordedAt": "2026-11-30T21:23:11Z",
   "permission": "local-browser-canvas",
   "browser": "Chromium sandbox browser",
   "environment": "Manus sandbox",
-  "route": "http://127.0.0.1:3000/?tab=material-lab&final=1",
-  "sourceCommit": "4c2b42dffaf915479208077cc4db29e99831e676",
-  "workingTree": "local uncommitted implementation; no push or publish",
+  "route": "http://127.0.0.1:3001/",
+  "sourceCommit": "503aa4c01ed0cf0d59f23ab6d78bfffd11d0ce6d",
+  "workingTree": "clean isolated repair branch after committing this evidence package",
   "shaderSourceSha256": "7d6fe3cf4ff9066e0602e0029384a38b2fbef73b36f7ad36d9513e817e2c52f2",
   "webgl2Available": true,
   "renderer": "WebKit WebGL",
   "shaderCompile": "passed",
   "programLink": "passed",
-  "canvas": { "present": true, "width": 536, "height": 334 },
+  "canvas": {
+    "present": true,
+    "width": 536,
+    "height": 334
+  },
   "sceneTexture": "generated locally and explicitly uploaded to the renderer",
-  "frameTimeMsObserved": 50.4,
+  "frameTimeMsObserved": 67.2,
   "controls": {
     "sliderCount": 6,
     "iorBefore": 1.18,
-    "iorAfter": 1.9,
-    "displayedIorAfter": 1.9,
+    "iorAfter": 2.1,
+    "displayedIorAfter": 2.1,
     "pointerEventDispatched": true
   },
   "contextEvents": [],
@@ -27,16 +31,32 @@
   "tests": {
     "typescriptLint": "passed",
     "productionBuild": "passed",
-    "unitTests": { "passed": 33, "failed": 0 },
+    "unitTests": {
+      "passed": 33,
+      "failed": 0
+    },
     "crossRuntimeParity": "passed",
     "pythonHardening": "passed",
-    "chaosScenarios": { "passed": 8, "failed": 0 }
+    "chaosScenarios": {
+      "passed": 8,
+      "failed": 0
+    }
   },
   "limitations": [
     "This is desktop Chromium sandbox evidence only.",
     "No physical mobile GPU, Android, iOS, Firefox, Safari, or WebKit device validation was performed.",
-    "No induced context-loss/restoration event was claimed as passed; the event history was empty during this run.",
+    "Context-loss/restoration was NOT RUN; the renderer lacks demonstrated resource reconstruction and scene-texture re-upload.",
     "The browser probe observed the WebGL renderer string exposed by the sandbox; it is not a hardware identity claim.",
-    "The shader digest is an independently computed digest of the committed shader source file; it is not a repository signature."
+    "Extensions and capability limits were not captured in this record and remain unknown.",
+    "The shader digest is an independently computed digest of the committed shader source file; it is not a repository signature.",
+    "The runtime commit display is provenance binding, not cryptographic attestation."
+  ],
+  "executionCommit": "503aa4c01ed0cf0d59f23ab6d78bfffd11d0ce6d",
+  "packageCommit": "10d08ce92c4245a2f5a4971f3100f8d68086e42f",
+  "extensions": "unknown (not captured in this browser record)",
+  "capabilityLimits": "unknown (not captured in this browser record)",
+  "resilience": "NOT RUN",
+  "supersedes": [
+    "prior evidence/runtime-evidence.json record bound to 4c2b42dffaf915479208077cc4db29e99831e676"
   ]
 }

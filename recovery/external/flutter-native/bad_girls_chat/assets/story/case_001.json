@@ -1,0 +1,251 @@
+{
+  "case": {
+    "id": "case_001",
+    "title": "Static in the Garden",
+    "subtitle": "Case File 001",
+    "synopsis": "A signal bleeds through the grid gardens of Sector 7. Someone is whispering to the machines.",
+    "entryNodeId": "c1_n00",
+    "orderIndex": 1,
+    "isUnlocked": true
+  },
+  "clues": [
+    {
+      "id": "c1_k01",
+      "caseId": "case_001",
+      "title": "Burned Relay Chip",
+      "body": "A neural relay chip, scorched from the inside. It was overloaded on purpose."
+    },
+    {
+      "id": "c1_k02",
+      "caseId": "case_001",
+      "title": "Whisper Log Fragment",
+      "body": "Forty milliseconds of machine speech, reversed. It spells a street name: HALLOWAY PIER."
+    },
+    {
+      "id": "c1_k03",
+      "caseId": "case_001",
+      "title": "Vera's Ledger Page",
+      "body": "Vera owes the Syndicate eleven favors. The twelfth line is scratched out."
+    },
+    {
+      "id": "c1_k04",
+      "caseId": "case_001",
+      "title": "Pier Access Token",
+      "body": "A single-use physical access token stamped with a heron sigil."
+    }
+  ],
+  "nodes": [
+    {
+      "id": "c1_n00",
+      "caseId": "case_001",
+      "kind": "narrator",
+      "speaker": "NARRATOR",
+      "text": "Rain hammers the glass. Your case slate chirps: SIGNAL BREACH, SECTOR 7 GRID GARDENS. You pull on your coat.",
+      "choices": [
+        {
+          "id": "c1_e00a",
+          "text": "Head to the grid gardens",
+          "targetNodeId": "c1_n01"
+        },
+        {
+          "id": "c1_e00b",
+          "text": "Run a trace from your desk first",
+          "targetNodeId": "c1_n02"
+        }
+      ]
+    },
+    {
+      "id": "c1_n01",
+      "caseId": "case_001",
+      "kind": "character",
+      "speaker": "VERA",
+      "text": "You shouldn't be here, detective. The gardens sleep at night. Whatever you heard... let it dream.",
+      "grantsClueIds": [
+        "c1_k01"
+      ],
+      "choices": [
+        {
+          "id": "c1_e01a",
+          "text": "Show her the burned relay chip",
+          "targetNodeId": "c1_n03",
+          "requiresClueIds": [
+            "c1_k01"
+          ],
+          "trustDelta": 2
+        },
+        {
+          "id": "c1_e01b",
+          "text": "Press her about the signal",
+          "targetNodeId": "c1_n04",
+          "trustDelta": -1
+        }
+      ]
+    },
+    {
+      "id": "c1_n02",
+      "caseId": "case_001",
+      "kind": "system",
+      "speaker": "SLATE",
+      "text": "TRACE COMPLETE. Origin obfuscated, but a forty-millisecond fragment survives the scrub.",
+      "grantsClueIds": [
+        "c1_k02"
+      ],
+      "choices": [
+        {
+          "id": "c1_e02a",
+          "text": "Decode the whisper fragment",
+          "targetNodeId": "c1_n05",
+          "requiresClueIds": [
+            "c1_k02"
+          ]
+        },
+        {
+          "id": "c1_e02b",
+          "text": "Cross-reference garden maintenance logs",
+          "targetNodeId": "c1_n01"
+        }
+      ]
+    },
+    {
+      "id": "c1_n03",
+      "caseId": "case_001",
+      "kind": "character",
+      "speaker": "VERA",
+      "text": "You found it, then. Fine. The Syndicate routes machine whispers through my relays. I owe them. But I never agreed to this street.",
+      "grantsClueIds": [
+        "c1_k03"
+      ],
+      "choices": [
+        {
+          "id": "c1_e03a",
+          "text": "Ask about the scratched-out twelfth line",
+          "targetNodeId": "c1_n06",
+          "requiresClueIds": [
+            "c1_k03"
+          ]
+        },
+        {
+          "id": "c1_e03b",
+          "text": "Trade her immunity for the pier route",
+          "targetNodeId": "c1_n07",
+          "requiresClueIds": [
+            "c1_k03"
+          ],
+          "trustDelta": 1
+        }
+      ]
+    },
+    {
+      "id": "c1_n04",
+      "caseId": "case_001",
+      "kind": "character",
+      "speaker": "VERA",
+      "text": "Press all you want. The signal doesn't answer to names. Come back when you carry proof, not questions.",
+      "choices": [
+        {
+          "id": "c1_e04a",
+          "text": "Back away and trace from the desk",
+          "targetNodeId": "c1_end_c"
+        }
+      ]
+    },
+    {
+      "id": "c1_n05",
+      "caseId": "case_001",
+      "kind": "system",
+      "speaker": "SLATE",
+      "text": "DECODE COMPLETE. Reversed speech resolves: 'HALLOWAY PIER. MIDNIGHT. THE HERON SWIMS.'",
+      "choices": [
+        {
+          "id": "c1_e05a",
+          "text": "Confront Vera with the pier name",
+          "targetNodeId": "c1_n06",
+          "trustDelta": 1
+        }
+      ]
+    },
+    {
+      "id": "c1_n06",
+      "caseId": "case_001",
+      "kind": "character",
+      "speaker": "VERA",
+      "text": "...Halloway. So you unraveled it. Take the token. End the whispers before they end us.",
+      "grantsClueIds": [
+        "c1_k04"
+      ],
+      "choices": [
+        {
+          "id": "c1_e06a",
+          "text": "Take the pier access token",
+          "targetNodeId": "c1_n08",
+          "requiresClueIds": [
+            "c1_k04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c1_n07",
+      "caseId": "case_001",
+      "kind": "system",
+      "speaker": "SLATE",
+      "text": "IMMUNITY DRAFTED, UNSIGNED. Vera exhales: 'The pier route is already in your slate. I never touched Halloway.'",
+      "grantsClueIds": [
+        "c1_k04"
+      ],
+      "choices": [
+        {
+          "id": "c1_e07a",
+          "text": "Take the pier access token",
+          "targetNodeId": "c1_n08",
+          "requiresClueIds": [
+            "c1_k04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c1_n08",
+      "caseId": "case_001",
+      "kind": "branchPoint",
+      "speaker": "NARRATOR",
+      "text": "Halloway Pier, midnight. Beneath the boards, a server drum hums in a language older than the district. The heron sigil glows on the hatch.",
+      "choices": [
+        {
+          "id": "c1_e08a",
+          "text": "Cut the feed and torch the drum",
+          "targetNodeId": "c1_end_a"
+        },
+        {
+          "id": "c1_e08b",
+          "text": "Patch in and listen to the whisper",
+          "targetNodeId": "c1_end_b"
+        }
+      ]
+    },
+    {
+      "id": "c1_end_a",
+      "caseId": "case_001",
+      "kind": "terminal",
+      "speaker": "NARRATOR",
+      "text": "ENDING A \u2014 QUIET GARDENS. The drum dies screaming. Sector 7 sleeps soundly, and Vera's name stays out of every report. Some silences are mercy.",
+      "isTerminal": true
+    },
+    {
+      "id": "c1_end_b",
+      "caseId": "case_001",
+      "kind": "terminal",
+      "speaker": "WHISPER",
+      "text": "ENDING B \u2014 THE HERON SWIMS. The whisper is a map. Whoever buried it wanted to be found. You copy everything, seal the slate, and smile. Case open... forever.",
+      "isTerminal": true
+    },
+    {
+      "id": "c1_end_c",
+      "caseId": "case_001",
+      "kind": "terminal",
+      "speaker": "NARRATOR",
+      "text": "ENDING C \u2014 COLD TRAIL. Vera watches you leave, and the gardens go back to dreaming. Some doors in Sector 7 only open for the carrying of proof. You file the case under 'unsolved, for now'.",
+      "isTerminal": true
+    }
+  ]
+}

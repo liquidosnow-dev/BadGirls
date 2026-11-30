@@ -1,11 +1,16 @@
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
+import {execFileSync} from 'child_process';
 import fs from 'fs';
 import path from 'path';
 import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
+  const sourceCommit = process.env.VITE_SOURCE_COMMIT?.trim() || execFileSync('git', ['rev-parse', 'HEAD'], {encoding: 'utf8'}).trim();
   return {
+    define: {
+      'import.meta.env.VITE_SOURCE_COMMIT': JSON.stringify(sourceCommit || 'unknown'),
+    },
     plugins: [
       react(),
       tailwindcss(),

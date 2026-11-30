@@ -1,0 +1,211 @@
+{
+  "schemaVersion": "1.0.0",
+  "sourceRoot": "/tmp/bad_girls_archive/bad_girls_chat",
+  "destinationRoot": "recovery/external/flutter-native/bad_girls_chat",
+  "fileCount": 29,
+  "records": [
+    {
+      "relative_path": "README.md",
+      "size": 1900,
+      "sha256": "71d4825c20185fc01bdf09a809ebe6062d790b260afc6fbce3c0442d81f5f12d",
+      "provenance": "external-copied-from-/tmp/bad_girls_archive/bad_girls_chat",
+      "status": "external-copied-not-integrated"
+    },
+    {
+      "relative_path": "analysis_options.yaml",
+      "size": 131,
+      "sha256": "ad60a6719b04bfb93cd009a68ac84d29dee65a273cbb88be2a7736b88416f07d",
+      "provenance": "external-copied-from-/tmp/bad_girls_archive/bad_girls_chat",
+      "status": "external-copied-not-integrated"
+    },
+    {
+      "relative_path": "assets/story/case_001.json",
+      "size": 7131,
+      "sha256": "7c9e5eca9b090776ddab000657f0daa34989342d2a1819b30c03bbee66f004a3",
+      "provenance": "external-copied-from-/tmp/bad_girls_archive/bad_girls_chat",
+      "status": "external-copied-not-integrated"
+    },
+    {
+      "relative_path": "assets/story/case_002.json",
+      "size": 4897,
+      "sha256": "f79161db46a63af50a64557f5ea47882acff21b0d3ac3864d2240672f840471e",
+      "provenance": "external-copied-from-/tmp/bad_girls_archive/bad_girls_chat",
+      "status": "external-copied-not-integrated"
+    },
+    {
+      "relative_path": "attestation_manifest.json",
+      "size": 101,
+      "sha256": "b281c964bb47351102c5542a3e506250c617d8ce8cf8cf18bb0c4588c93ad575",
+      "provenance": "external-copied-from-/tmp/bad_girls_archive/bad_girls_chat",
+      "status": "external-copied-not-integrated"
+    },
+    {
+      "relative_path": "lib/core/security/attestation_logger.dart",
+      "size": 4567,
+      "sha256": "12f150807d67b4f90011ef83f2bd148ce307db680da5b478420157996c213d53",
+      "provenance": "external-copied-from-/tmp/bad_girls_archive/bad_girls_chat",
+      "status": "external-copied-not-integrated"
+    },
+    {
+      "relative_path": "lib/core/security/ed25519_signer.dart",
+      "size": 1108,
+      "sha256": "c267a44100bfb9aea976ea53cf53d744b3f9adb598b72f46a2fedbe4aa6d2892",
+      "provenance": "external-copied-from-/tmp/bad_girls_archive/bad_girls_chat",
+      "status": "external-copied-not-integrated"
+    },
+    {
+      "relative_path": "lib/core/security/jcs_canonicalizer.dart",
+      "size": 2688,
+      "sha256": "66b3837a95c69333e80bbcf44a2419f85a9fe48396632fb22c9a59e3d2d6f25c",
+      "provenance": "external-copied-from-/tmp/bad_girls_archive/bad_girls_chat",
+      "status": "external-copied-not-integrated"
+    },
+    {
+      "relative_path": "lib/core/security/merkle_rollup.dart",
+      "size": 1696,
+      "sha256": "1b354ad3299fac4abb5c4af203e041fe4a20e6f931b835aefa2b8b884c28bbc6",
+      "provenance": "external-copied-from-/tmp/bad_girls_archive/bad_girls_chat",
+      "status": "external-copied-not-integrated"
+    },
+    {
+      "relative_path": "lib/core/storage/storage_adapter_interface.dart",
+      "size": 1113,
+      "sha256": "b89b51ac242f5bcb956cb3b5e3743e40e06e200cd3fb77a206e560cc7caaf398",
+      "provenance": "external-copied-from-/tmp/bad_girls_archive/bad_girls_chat",
+      "status": "external-copied-not-integrated"
+    },
+    {
+      "relative_path": "lib/features/dialogue/application/dialogue_engine.dart",
+      "size": 5633,
+      "sha256": "a9695f1a0d53f5f2687bb2fc58047cf5d2c1b323990dcf4b9edea3c64ae42155",
+      "provenance": "external-copied-from-/tmp/bad_girls_archive/bad_girls_chat",
+      "status": "external-copied-not-integrated"
+    },
+    {
+      "relative_path": "lib/features/dialogue/data/adapters/memory_storage_adapter.dart",
+      "size": 4808,
+      "sha256": "1b3955d1adac107af04b2b5946e02659c5e4d527d03a85cf85c777183b51c116",
+      "provenance": "external-copied-from-/tmp/bad_girls_archive/bad_girls_chat",
+      "status": "external-copied-not-integrated"
+    },
+    {
+      "relative_path": "lib/features/dialogue/data/drift/drift_offline_storage.dart",
+      "size": 3372,
+      "sha256": "a3bf44815d653a76f0fecec8cef879cd9e58ab22ed846f01900343ecff3fab3a",
+      "provenance": "external-copied-from-/tmp/bad_girls_archive/bad_girls_chat",
+      "status": "external-copied-not-integrated"
+    },
+    {
+      "relative_path": "lib/features/dialogue/domain/contracts/dialogue_domain_contracts_v2.dart",
+      "size": 2053,
+      "sha256": "76f06f739dfae23792499c34e066b19bc631b7ac6bf54a2bd5df000ed549e8fb",
+      "provenance": "external-copied-from-/tmp/bad_girls_archive/bad_girls_chat",
+      "status": "external-copied-not-integrated"
+    },
+    {
+      "relative_path": "lib/features/dialogue/domain/entities/case_entity.dart",
+      "size": 1320,
+      "sha256": "1fd4b66ed4309468b0ada8fdc19eeb954cf18f1bc04769a6ed17edfbb4abcb73",
+      "provenance": "external-copied-from-/tmp/bad_girls_archive/bad_girls_chat",
+      "status": "external-copied-not-integrated"
+    },
+    {
+      "relative_path": "lib/features/dialogue/domain/entities/choice_entity.dart",
+      "size": 1477,
+      "sha256": "667617cb23ac87574d5ff392a7b9cec102c32eea690ea0ec907fe5bd8907f2c5",
+      "provenance": "external-copied-from-/tmp/bad_girls_archive/bad_girls_chat",
+      "status": "external-copied-not-integrated"
+    },
+    {
+      "relative_path": "lib/features/dialogue/domain/entities/clue_entity.dart",
+      "size": 1401,
+      "sha256": "47c10c538ea5baae6d2f937c9484019fe0c1cb7cbf8b905b457704fc6f53b02f",
+      "provenance": "external-copied-from-/tmp/bad_girls_archive/bad_girls_chat",
+      "status": "external-copied-not-integrated"
+    },
+    {
+      "relative_path": "lib/features/dialogue/domain/entities/dialogue_node_entity.dart",
+      "size": 2064,
+      "sha256": "8b2a660b0566d6e4db4567fb0d575a312f6c3fd57cfb72c2d1e25f3bd71146f5",
+      "provenance": "external-copied-from-/tmp/bad_girls_archive/bad_girls_chat",
+      "status": "external-copied-not-integrated"
+    },
+    {
+      "relative_path": "lib/features/dialogue/presentation/bloc/dialogue_cubit.dart",
+      "size": 3239,
+      "sha256": "0bc54bd2d6e0730b09c0fab69d94fd5f4440a1760c89fd899a01f439dcf21da5",
+      "provenance": "external-copied-from-/tmp/bad_girls_archive/bad_girls_chat",
+      "status": "external-copied-not-integrated"
+    },
+    {
+      "relative_path": "lib/features/dialogue/presentation/screens/cases_screen.dart",
+      "size": 1891,
+      "sha256": "03efb68af3591da13d3366e034c549b3be73964bab2ef1bcbd423f2095297ec0",
+      "provenance": "external-copied-from-/tmp/bad_girls_archive/bad_girls_chat",
+      "status": "external-copied-not-integrated"
+    },
+    {
+      "relative_path": "lib/features/dialogue/presentation/screens/chat_screen.dart",
+      "size": 2685,
+      "sha256": "d750ff28b8073a4ca028de93f2954cfed31b6f690f34848dcaa41f4c9120ef69",
+      "provenance": "external-copied-from-/tmp/bad_girls_archive/bad_girls_chat",
+      "status": "external-copied-not-integrated"
+    },
+    {
+      "relative_path": "lib/features/dialogue/presentation/screens/choice_bar.dart",
+      "size": 1675,
+      "sha256": "9f8e35bec1fb5539651500420db0d941ce6e85cd00cb00b50e1ff91ed62f6324",
+      "provenance": "external-copied-from-/tmp/bad_girls_archive/bad_girls_chat",
+      "status": "external-copied-not-integrated"
+    },
+    {
+      "relative_path": "lib/features/narrative/services/local_llm_service.dart",
+      "size": 4652,
+      "sha256": "f203be91a598c09d5464b1e9d8414873d9b34883a66694aff31829c7b72e831f",
+      "provenance": "external-copied-from-/tmp/bad_girls_archive/bad_girls_chat",
+      "status": "external-copied-not-integrated"
+    },
+    {
+      "relative_path": "lib/main.dart",
+      "size": 3082,
+      "sha256": "8a29806e4e7624d5382d60e0da3e887ef240893d78d75a7162d539b267ae975d",
+      "provenance": "external-copied-from-/tmp/bad_girls_archive/bad_girls_chat",
+      "status": "external-copied-not-integrated"
+    },
+    {
+      "relative_path": "pubspec.yaml",
+      "size": 636,
+      "sha256": "ba527708fc5fc6e8517e7f821573d2858a75d005a0418d2a5308a4b6cd41b046",
+      "provenance": "external-copied-from-/tmp/bad_girls_archive/bad_girls_chat",
+      "status": "external-copied-not-integrated"
+    },
+    {
+      "relative_path": "scripts/step-gate.sh",
+      "size": 1562,
+      "sha256": "06a6658b73b2d9ae36af5e4fae6387096fcc16f80c1240a3cb9d825334926ac4",
+      "provenance": "external-copied-from-/tmp/bad_girls_archive/bad_girls_chat",
+      "status": "external-copied-not-integrated"
+    },
+    {
+      "relative_path": "scripts/verify-v2.sh",
+      "size": 352,
+      "sha256": "678e24e62c76956b5766348c5ea0970f682830bf86d2170bf958af6317bed283",
+      "provenance": "external-copied-from-/tmp/bad_girls_archive/bad_girls_chat",
+      "status": "external-copied-not-integrated"
+    },
+    {
+      "relative_path": "test/dialogue_engine_test.dart",
+      "size": 3298,
+      "sha256": "2020e762322940e784846f500a66ac8ed1d61f55b39ea233e4a1f8bf4977776b",
+      "provenance": "external-copied-from-/tmp/bad_girls_archive/bad_girls_chat",
+      "status": "external-copied-not-integrated"
+    },
+    {
+      "relative_path": "tools/verify_v2.py",
+      "size": 10549,
+      "sha256": "f611d559aa54f8bcb7a2bb7e1173239424c3cacda74432c61edcf05685cb74c7",
+      "provenance": "external-copied-from-/tmp/bad_girls_archive/bad_girls_chat",
+      "status": "external-copied-not-integrated"
+    }
+  ]
+}
