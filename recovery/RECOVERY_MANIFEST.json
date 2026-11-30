@@ -12,7 +12,9 @@
     ],
     "repair_commit": "ec18007dbff55cbba483aeab766299da07c57b4d",
     "package_commit": "10d08ce92c4245a2f5a4971f3100f8d68086e42f",
-    "evidence_status": "Wave 4 committed WebGL resilience evidence supersedes prior NOT RUN resilience status for Chromium sandbox only"
+    "evidence_status": "Wave 4 committed WebGL resilience evidence supersedes prior NOT RUN resilience status for Chromium sandbox only",
+    "execution_commit": "ec18007dbff55cbba483aeab766299da07c57b4d",
+    "package_head": "documentation updates pending commit"
   },
   "counts": {
     "checkout_files": 79,
@@ -665,7 +667,7 @@
     "Hosted CI repair-branch run 46516517776 failed with zero jobs and unavailable logs; local CI pass is not hosted CI acceptance",
     "Wave 4 independent worker delegation is BLOCKED by session creditNotEnough; no worker reports or independent worker commits exist",
     "WebGL resilience is PASS only for three Chromium sandbox cycles; cross-browser/device, memory-pressure, and mount/unmount cleanup remain unverified",
-    "Hosted CI workflow trigger repaired on the isolated branch but hosted execution after the repair remains pending"
+    "Hosted CI run 46520759798 still failed with zero jobs after trigger repair; hosted acceptance remains FAIL"
   ],
   "recovery_verdict": "partial-evidence-backed-recovery-not-complete-wave4-webgl-resilience-verified-locally"
 }
