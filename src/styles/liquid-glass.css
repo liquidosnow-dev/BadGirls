@@ -1,0 +1,122 @@
+/* LiquidOS Liquid Glass tokens and progressive CSS fallback. */
+@layer base {
+  :root {
+    color-scheme: dark;
+    --los-obsidian-950: #050910;
+    --los-obsidian-900: #08111d;
+    --los-midnight-800: #0b1b2d;
+    --los-cyan-400: #54e7ff;
+    --los-cyan-300: #8bf1ff;
+    --los-emerald-400: #42e6a4;
+    --los-amber-400: #f6c56b;
+    --los-crimson-400: #ff667c;
+    --los-violet-400: #c18cff;
+    --los-glass-fill: rgb(10 25 42 / 68%);
+    --los-glass-fill-strong: rgb(8 19 34 / 86%);
+    --los-glass-border: rgb(139 241 255 / 28%);
+    --los-glass-specular: rgb(255 255 255 / 38%);
+    --los-glass-shadow: 0 22px 60px rgb(0 0 0 / 42%);
+    --los-glass-blur: 22px;
+    --los-glass-saturation: 155%;
+    --los-glass-radius-sm: 12px;
+    --los-glass-radius-md: 20px;
+    --los-glass-radius-lg: 30px;
+    --los-glass-focus: 0 0 0 2px var(--los-obsidian-950), 0 0 0 4px var(--los-cyan-300);
+    --los-motion-fast: 140ms;
+    --los-motion-standard: 240ms;
+    --los-motion-slow: 420ms;
+    --los-ease-liquid: cubic-bezier(.2, .75, .2, 1);
+  }
+}
+
+.los-glass {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: #effaff;
+  background: linear-gradient(145deg, rgb(255 255 255 / 8%), transparent 42%), var(--los-glass-fill);
+  border: 1px solid var(--los-glass-border);
+  border-radius: var(--los-glass-radius-md);
+  box-shadow: inset 0 1px 0 var(--los-glass-specular), inset 0 -1px 0 rgb(84 231 255 / 8%), var(--los-glass-shadow);
+}
+
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .los-glass {
+    background-color: var(--los-glass-fill);
+    -webkit-backdrop-filter: blur(var(--los-glass-blur)) saturate(var(--los-glass-saturation));
+    backdrop-filter: blur(var(--los-glass-blur)) saturate(var(--los-glass-saturation));
+  }
+}
+
+.los-glass::before,
+.los-glass::after {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  content: "";
+}
+
+.los-glass::before {
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgb(255 255 255 / 42%), rgb(84 231 255 / 22%) 32%, transparent 62%, rgb(66 230 164 / 18%));
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+
+.los-glass::after {
+  top: -65%;
+  left: -25%;
+  width: 70%;
+  height: 130%;
+  transform: rotate(18deg);
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 7%), transparent);
+  opacity: .7;
+}
+
+.los-glass--panel { border-radius: var(--los-glass-radius-lg); }
+.los-glass--card { border-radius: var(--los-glass-radius-md); }
+.los-glass--control {
+  border-radius: var(--los-glass-radius-sm);
+  background-color: var(--los-glass-fill-strong);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 16%);
+}
+.los-glass--hud {
+  background: rgb(4 14 25 / 88%);
+  border-color: rgb(84 231 255 / 38%);
+  font-variant-numeric: tabular-nums;
+}
+.los-glass__content { position: relative; z-index: 1; min-width: 0; }
+.los-glass :is(button, a, input, select, textarea, [tabindex]):focus-visible {
+  outline: none;
+  box-shadow: var(--los-glass-focus);
+}
+
+/* Status is text-first; color is only a redundant visual cue. */
+.los-evidence { display: inline-flex; align-items: center; gap: .5rem; min-width: 0; font-variant-numeric: tabular-nums; }
+.los-evidence__marker { width: .55rem; height: .55rem; flex: 0 0 auto; border-radius: 50%; background: currentColor; box-shadow: 0 0 12px currentColor; }
+.los-evidence--verified { color: var(--los-emerald-400); }
+.los-evidence--active { color: var(--los-cyan-300); }
+.los-evidence--stale { color: var(--los-amber-400); }
+.los-evidence--failed { color: var(--los-crimson-400); }
+.los-evidence--unverified { color: #c4d0df; }
+.los-evidence__label { color: #f2f8ff; }
+.los-evidence__reference { color: #a9c1d2; font-family: ui-monospace, monospace; }
+
+.los-glass-enhancement {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .los-glass { background: #0a1726; -webkit-backdrop-filter: none; backdrop-filter: none; border-color: #b7d3e6; box-shadow: none; }
+  .los-glass::after { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .los-glass, .los-glass::before, .los-glass::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
