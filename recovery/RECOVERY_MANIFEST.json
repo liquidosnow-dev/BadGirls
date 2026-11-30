@@ -1,0 +1,652 @@
+{
+  "scope": {
+    "project": "liquidosnow-dev/BadGirls",
+    "checkout": "/tmp/BadGirls-independent",
+    "baseline_commit": "4c2b42dffaf915479208077cc4db29e99831e676",
+    "accessible_attachment_count": 6,
+    "pagination": "not available in this sandbox continuation; attachment and inherited summary scope only",
+    "inaccessible_sources": [
+      "complete prior conversation history",
+      "any external DeepSeek project history not present in this task",
+      "Protocol 600 source corpus beyond Pasted_content_03.txt"
+    ]
+  },
+  "counts": {
+    "checkout_files": 79,
+    "typescript_files": 41,
+    "python_files": 5,
+    "dart_files": 10,
+    "tests": 15,
+    "specifications": 4,
+    "configs": 6,
+    "interfaces": 0,
+    "dependencies_declared": 0,
+    "attachment_unique_paths": 6,
+    "attachment_occurrences": 6
+  },
+  "attachment_records": [
+    {
+      "original_path": "/home/ubuntu/upload/Pasted_content_02.txt",
+      "packaged_reference": "attachments/Pasted_content_02.txt",
+      "occurrence_count": 1,
+      "provenance": "external copied",
+      "status": "copied and byte-hashed",
+      "size": 9433,
+      "sha256": "427e925554cfbfdefe41f638b498e800df4a9b39feb90c144003506035c88493"
+    },
+    {
+      "original_path": "/home/ubuntu/upload/Pasted_content_03.txt",
+      "packaged_reference": "attachments/Pasted_content_03.txt",
+      "occurrence_count": 1,
+      "provenance": "external copied",
+      "status": "copied and byte-hashed",
+      "size": 13269,
+      "sha256": "8fee0dfdc0dd9397e4d891561ec072f43c15b3d84fd1d58ead0a0ba44116d34f"
+    },
+    {
+      "original_path": "/home/ubuntu/LiquidOS_Liquid_Glass_Independent_Audit.md",
+      "packaged_reference": "attachments/LiquidOS_Liquid_Glass_Independent_Audit.md",
+      "occurrence_count": 1,
+      "provenance": "external copied",
+      "status": "copied and byte-hashed",
+      "size": 4596,
+      "sha256": "c22223436796af3a95545f582b0e140b2d7041da095b3f55a124158b74fbdab4"
+    },
+    {
+      "original_path": "/home/ubuntu/upload/Pasted_content_04.txt",
+      "packaged_reference": "attachments/Pasted_content_04.txt",
+      "occurrence_count": 1,
+      "provenance": "external copied",
+      "status": "copied and byte-hashed",
+      "size": 4235,
+      "sha256": "117d6ea04154c2676a081f59172e90c98d721832cef07483f37ac96c1fbba623"
+    },
+    {
+      "original_path": "/home/ubuntu/upload/Pasted_content_05.txt",
+      "packaged_reference": "attachments/Pasted_content_05.txt",
+      "occurrence_count": 1,
+      "provenance": "external copied",
+      "status": "copied and byte-hashed",
+      "size": 4316,
+      "sha256": "6d50e35f1607771b0b7ffe84d1f6e77e69f6321afa58d87b74ac0b82040a0d2f"
+    },
+    {
+      "original_path": "/home/ubuntu/upload/liquid_os_dart_flutter_codebase.txt",
+      "packaged_reference": "attachments/liquid_os_dart_flutter_codebase.txt",
+      "occurrence_count": 1,
+      "provenance": "external copied",
+      "status": "copied and content-audited; not imported into checkout",
+      "size": 21138,
+      "sha256": "aff1b28b4d23dc3c581c83f542b6237198c510ce6f454bb907826ebcbca12918"
+    }
+  ],
+  "current_source_files": [
+    {
+      "path": ".env.example",
+      "size": 762,
+      "sha256": "41dd9fcef01dad10311c5f2beabc4a177235b3e8e3a5b7988ab82920cf032733",
+      "provenance": "checkout-current",
+      "status": "path-backed current checkout"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "size": 2532,
+      "sha256": "d1d344a8eda9bc5c86c0f89f959b9950ed176b2c97e6b58407d0d3cc7f7e92a8",
+      "provenance": "checkout-current",
+      "status": "path-backed current checkout"
+    },
+    {
+      "path": ".gitignore",
+      "size": 73,
+      "sha256": "db691f14fcf678985362a42c6aedb581e42cd6bb99962ce1b44aea460fb2a4df",
+      "provenance": "checkout-current",
+      "status": "path-backed current checkout"
+    },
+    {
+      "path": "SKILL.md",
+      "size": 4640,
+      "sha256": "0cfc6caf5301c83bcb86d0916b65c23fec951a8ad2b9fbe33b4d28a3008f63d1",
+      "provenance": "checkout-current",
+      "status": "path-backed current checkout"
+    },
+    {
+      "path": "bun.lock",
+      "size": 83000,
+      "sha256": "9c8c2419b98c5628a2511df9dea4855d9bf8df89ba0974db292ca7e55b599116",
+      "provenance": "checkout-current",
+      "status": "path-backed current checkout"
+    },
+    {
+      "path": "docs/design/LiquidOS_LIQUID_GLASS_SHADER_ARCHITECTURE.md",
+      "size": 14306,
+      "sha256": "75d8737b7c524ae275549b0156584549bf77ad19c79126abb7f7570404fb63ec",
+      "provenance": "checkout-current",
+      "status": "path-backed current checkout"
+    },
+    {
+      "path": "docs/engineering/ENTERPRISE_HARDENING_BASELINE.md",
+      "size": 4628,
+      "sha256": "3720a6382a513d6bf2efd76beb8a0643e54b98b57617f882e3616a8346859b16",
+      "provenance": "checkout-current",
+      "status": "path-backed current checkout"
+    },
+    {
+      "path": "index.html",
+      "size": 4585,
+      "sha256": "78ffb5b9e8177eb7f92e3f3cd2c635f9fbbf7835a5d05a1d2e438f36ac121de2",
+      "provenance": "checkout-current",
+      "status": "path-backed current checkout"
+    },
+    {
+      "path": "lib/data/gemini_byok_client.dart",
+      "size": 3978,
+      "sha256": "50cd47f08fca33fbaeb693c5d699eb216b6dd448184db1ba0d7ea89d0a8c5529",
+      "provenance": "checkout-current",
+      "status": "path-backed current checkout"
+    },
+    {
+      "path": "lib/data/local_llm_service_impl.dart",
+      "size": 7704,
+      "sha256": "dce5018e9ea4afd30e402a6498416a793368506c69a81c9c0277e5db69e79585",
+      "provenance": "checkout-current",
+      "status": "path-backed current checkout"
+    },
+    {
+      "path": "lib/domain/attestation.dart",
+      "size": 11613,
+      "sha256": "63dfa434da608951db215d000248e64a3ec2425ebff616b14d25cf166aebfd5d",
+      "provenance": "checkout-current",
+      "status": "path-backed current checkout"
+    },
+    {
+      "path": "lib/domain/clue_manager.dart",
+      "size": 4145,
+      "sha256": "dcf8750aea22490856df303c08705a64c89f352dc6a4e25b22b000f432a717ed",
+      "provenance": "checkout-current",
+      "status": "path-backed current checkout"
+    },
+    {
+      "path": "lib/domain/ed25519_verifier.dart",
+      "size": 5440,
+      "sha256": "528b057f4db86479cd1dddf6ddd401ab4ff02aa52c45097df0f3556185dd0802",
+      "provenance": "checkout-current",
+      "status": "path-backed current checkout"
+    },
+    {
+      "path": "lib/domain/gen_ui_catalog.dart",
+      "size": 9685,
+      "sha256": "73517f59363cd1c6b206e95713ebecfcd2d1e7d2dadeb6e7a762da5d94e2cea2",
+      "provenance": "checkout-current",
+      "status": "path-backed current checkout"
+    },
+    {
+      "path": "lib/domain/mercurysi_brain.dart",
+      "size": 7146,
+      "sha256": "8d9d4aa77c7a0858283582f1ac845403d8fdb326fe1ee8e066840d539fc95954",
+      "provenance": "checkout-current",
+      "status": "path-backed current checkout"
+    },
+    {
+      "path": "lib/features/chat/dialogue_cubit.dart",
+      "size": 4141,
+      "sha256": "2879488a8acdbb5ab52a8ba8c974a4b452ec4b635e5133ef1066acd52a30d2ad",
+      "provenance": "checkout-current",
+      "status": "path-backed current checkout"
+    },
+    {
+      "path": "lib/ui/widgets/liquid_glass.dart",
+      "size": 2867,
+      "sha256": "e9eb91a69c65f7bd0aad366a1b39a25cfdef49a68a460a3f9138ed19ebdd6764",
+      "provenance": "checkout-current",
+      "status": "path-backed current checkout"
+    },
+    {
+      "path": "mercurysi_core.py",
+      "size": 16630,
+      "sha256": "70dc033dbd3c5a8efec85418e2de7034f753b093a25228935cdcec6d06ea522b",
+      "provenance": "checkout-current",
+      "status": "path-backed current checkout"
+    },
+    {
+      "path": "metadata.json",
+      "size": 321,
+      "sha256": "4e49b5723a83af369a08d740ae4486bfee2bc97bd473d6e377ba9bb7666931af",
+      "provenance": "checkout-current",
+      "status": "path-backed current checkout"
+    },
+    {
+      "path": "package.json",
+      "size": 1342,
+      "sha256": "66f739ff0452546e0f265a2ae93e65136490f01450ce8c38ccd38150451bfc5a",
+      "provenance": "checkout-current",
+      "status": "path-backed current checkout"
+    },
+    {
+      "path": "public/assets/aistudio/IMG_2362_d9cfbf9e.png",
+      "size": 105730,
+      "sha256": "d9cfbf9e5b34a904d69e2c821ef46ac81548464fa772cbe764f39b6810b356bf",
+      "provenance": "checkout-current",
+      "status": "path-backed current checkout"
+    },
+    {
+      "path": "public/assets/aistudio/Paste_November_29__2026_-_2_13AM_0c6817eb",
+      "size": 42683,
+      "sha256": "0c6817eb69625fa497690c72e53b01b27b3b80bbadc30c0ecfa72765656fdd98",
+      "provenance": "checkout-current",
+      "status": "path-backed current checkout"
+    },
+    {
+      "path": "public/manifest.json",
+      "size": 523,
+      "sha256": "713e2e12ef046c793d9f44eb9bdb45ea1446a8bacc670973c6d7cf71441a6b17",
+      "provenance": "checkout-current",
+      "status": "path-backed current checkout"
+    },
+    {
+      "path": "scripts/chaos_runner.ts",
+      "size": 12008,
+      "sha256": "1eea8f4a3ded65e84fc6cb230aaa958689500ceb829b2679a91879805ed38093",
+      "provenance": "checkout-current",
+      "status": "path-backed current checkout"
+    },
+    {
+      "path": "server.ts",
+      "size": 36838,
+      "sha256": "a0cadda76c98d51b94f32712936c6a46ddbc5a32c774b935f93dfd08ab1f1e21",
+      "provenance": "checkout-current",
+      "status": "path-backed current checkout"
+    },
+    {
+      "path": "src/App.tsx",
+      "size": 10213,
+      "sha256": "9070bbb00bb97f57f9e62d0fc556f0f571dcc03e8bd30f994c1886d6e43a1a23",
+      "provenance": "checkout-current",
+      "status": "path-backed current checkout"
+    },
+    {
+      "path": "src/assets/images/avatar_elena_rostova_1795942490112.jpg",
+      "size": 708417,
+      "sha256": "036214e2b4718163fa4c2bf80708af95f1e5749a510cd1edb51a73874de66903",
+      "provenance": "checkout-current",
+      "status": "path-backed current checkout"
+    },
+    {
+      "path": "src/assets/images/avatar_mara_vance_1795942489199.jpg",
+      "size": 529776,
+      "sha256": "04f73fed02b3a7972ef0264c83318c14ec836ff2fa972b368539f1a22c247630",
+      "provenance": "checkout-current",
+      "status": "path-backed current checkout"
+    },
+    {
+      "path": "src/assets/images/avatar_soren_kael_1795942491449.jpg",
+      "size": 670588,
+      "sha256": "a73a49b71b4b376f0403df226cbe7f191b1e9cb0ec4c797de9d9b9572a2da446",
+      "provenance": "checkout-current",
+      "status": "path-backed current checkout"
+    },
+    {
+      "path": "src/assets/images/case_harbor_vault_1795942489749.jpg",
+      "size": 882171,
+      "sha256": "53a9116313390b6469a420d7cec94a2dd8f5b6ed7a47b5c69db6097eeaf7e91a",
+      "provenance": "checkout-current",
+      "status": "path-backed current checkout"
+    },
+    {
+      "path": "src/assets/images/case_midnight_ledger_1795942489660.jpg",
+      "size": 855618,
+      "sha256": "18b9bf2dbd35e200604ef4e1087d336c6bd11bebe0f4fff217414ff3dee6c9d8",
+      "provenance": "checkout-current",
+      "status": "path-backed current checkout"
+    },
+    {
+      "path": "src/components/ArchitectureView.tsx",
+      "size": 25722,
+      "sha256": "0e9c52ff754b19eca29a18cafa1b4fec173d4a136887f315663e797f37ee0619",
+      "provenance": "checkout-current",
+      "status": "path-backed current checkout"
+    },
+    {
+      "path": "src/components/AttestationView.tsx",
+      "size": 18511,
+      "sha256": "fa2b26246b57bffa81d6edfac2db8221b809fe9549025c9165744653e04a5fcf",
+      "provenance": "checkout-current",
+      "status": "path-backed current checkout"
+    },
+    {
+      "path": "src/components/ChatbotView.tsx",
+      "size": 16053,
+      "sha256": "01f39d26c11201f74a092e815e8b36863be01539769a89ad6ae66f913247232d",
+      "provenance": "checkout-current",
+      "status": "path-backed current checkout"
+    },
+    {
+      "path": "src/components/ClueSheet.tsx",
+      "size": 18560,
+      "sha256": "7227f4195cbbefcc87403c8a287a7ac56e5f435e7bf068bd732ae884ad0b95e6",
+      "provenance": "checkout-current",
+      "status": "path-backed current checkout"
+    },
+    {
+      "path": "src/components/ClueTimelineViz.tsx",
+      "size": 9483,
+      "sha256": "e1d51c56b6a7e2cc1a348aeba85bbf7abb050c2985bbb4123b60e5bd939d43e5",
+      "provenance": "checkout-current",
+      "status": "path-backed current checkout"
+    },
+    {
+      "path": "src/components/LiquidGlassLabView.tsx",
+      "size": 10514,
+      "sha256": "cb9fec6ceafe49fedc3b72496bb70b610e55950449c4cd4b900a05485f112269",
+      "provenance": "checkout-current",
+      "status": "path-backed current checkout"
+    },
+    {
+      "path": "src/components/MultimodalLabView.tsx",
+      "size": 52935,
+      "sha256": "8046db29f820e783c29ad1348ade59341c65c95767a769a8d9c2aa943da26a0c",
+      "provenance": "checkout-current",
+      "status": "path-backed current checkout"
+    },
+    {
+      "path": "src/components/Sidebar.tsx",
+      "size": 6851,
+      "sha256": "19ff0004be8a23d99cc4936c417a66e831a8603f84d40bd794ca425b8c48b712",
+      "provenance": "checkout-current",
+      "status": "path-backed current checkout"
+    },
+    {
+      "path": "src/components/StoryEngineView.tsx",
+      "size": 22495,
+      "sha256": "7de3e9dc8935611459cc3c2a9a9483bc7b86ecd94eb107c0ddb154eb2739f34f",
+      "provenance": "checkout-current",
+      "status": "path-backed current checkout"
+    },
+    {
+      "path": "src/components/TopBar.tsx",
+      "size": 10819,
+      "sha256": "3b88ae7f92312ac4ce71df347cb9efbd2af5ae256d63f18512c299351a51b94e",
+      "provenance": "checkout-current",
+      "status": "path-backed current checkout"
+    },
+    {
+      "path": "src/design-system/liquid-glass/LiquidGlassRenderer.ts",
+      "size": 8243,
+      "sha256": "88a809b20c191b667dda9ff52ee6a613f3836bff04929e74d2eaa66da0f397a8",
+      "provenance": "checkout-current",
+      "status": "path-backed current checkout"
+    },
+    {
+      "path": "src/design-system/liquid-glass/evidenceVisualModel.ts",
+      "size": 2076,
+      "sha256": "34d5ae4256e33008ff57ac05a10ba57b7b52b8380831e160620dd5bb9c858cc2",
+      "provenance": "checkout-current",
+      "status": "path-backed current checkout"
+    },
+    {
+      "path": "src/design-system/liquid-glass/runtimeEvidence.ts",
+      "size": 4440,
+      "sha256": "42ee204cc0a5a211fe854e64dd8a0ec67b481d2536ee2a0e4dd6f7b7849e24a6",
+      "provenance": "checkout-current",
+      "status": "path-backed current checkout"
+    },
+    {
+      "path": "src/design-system/liquid-glass/shaders.ts",
+      "size": 3602,
+      "sha256": "7d6fe3cf4ff9066e0602e0029384a38b2fbef73b36f7ad36d9513e817e2c52f2",
+      "provenance": "checkout-current",
+      "status": "path-backed current checkout"
+    },
+    {
+      "path": "src/domain/attestation.test.ts",
+      "size": 2345,
+      "sha256": "e50e5a46aea27fcbb5ab83b8c634aad928a0eb868cc4a9b54876c45e405d14e9",
+      "provenance": "checkout-current",
+      "status": "path-backed current checkout"
+    },
+    {
+      "path": "src/domain/attestation.ts",
+      "size": 18737,
+      "sha256": "00b591fbade09713700ef7bf06ceeacfeafa65460a72aa93888ddd55cf094f3e",
+      "provenance": "checkout-current",
+      "status": "path-backed current checkout"
+    },
+    {
+      "path": "src/domain/blueprintData.ts",
+      "size": 21532,
+      "sha256": "c49054c97ac919a27f0e2f35cfeee922e74c237f187498aba0b15ca2548482b5",
+      "provenance": "checkout-current",
+      "status": "path-backed current checkout"
+    },
+    {
+      "path": "src/domain/chaosAndAdversarial.test.ts",
+      "size": 11739,
+      "sha256": "ab6fdcbc978595bc8bb12911dbe0005e6ad33b4121bc0949f79506cc875c5472",
+      "provenance": "checkout-current",
+      "status": "path-backed current checkout"
+    },
+    {
+      "path": "src/domain/clueManager.test.ts",
+      "size": 4750,
+      "sha256": "9aadc93dd5b0a7c28bd95b3d00381f66ff40b6b26ca148192e8a2e6fef5040fa",
+      "provenance": "checkout-current",
+      "status": "path-backed current checkout"
+    },
+    {
+      "path": "src/domain/clueManager.ts",
+      "size": 338,
+      "sha256": "11b0f75b262ba9b7358a2dda3d13d7478240e2e4542a5e6743cc0bac3591c763",
+      "provenance": "checkout-current",
+      "status": "path-backed current checkout"
+    },
+    {
+      "path": "src/domain/geminiBridgeClient.test.ts",
+      "size": 3245,
+      "sha256": "0e8e4da48a64aa911041ed75433c63f012cb9cbc67077c1c959ffac93858488c",
+      "provenance": "checkout-current",
+      "status": "path-backed current checkout"
+    },
+    {
+      "path": "src/domain/geminiBridgeClient.ts",
+      "size": 13224,
+      "sha256": "edc6266d524e4d056f4c53528db40516e894551dfbb8912ee196b697c60de8d6",
+      "provenance": "checkout-current",
+      "status": "path-backed current checkout"
+    },
+    {
+      "path": "src/domain/genUiCatalog.test.ts",
+      "size": 1491,
+      "sha256": "5f8970cbf2f4180140bf3cf0cc6392ffa05bea2765a7ecf69f8b3a2ca8491729",
+      "provenance": "checkout-current",
+      "status": "path-backed current checkout"
+    },
+    {
+      "path": "src/domain/genUiCatalog.ts",
+      "size": 10503,
+      "sha256": "2bb928e5feff5b5304c1e86c16a6d584e1398712d897786c6ee77872808eaa01",
+      "provenance": "checkout-current",
+      "status": "path-backed current checkout"
+    },
+    {
+      "path": "src/domain/liquidGlassEvidence.test.ts",
+      "size": 1963,
+      "sha256": "c6feede96a83aea8de69ea6dd30b55a358b038d441cd491b9c33d343caa07c43",
+      "provenance": "checkout-current",
+      "status": "path-backed current checkout"
+    },
+    {
+      "path": "src/domain/localLlmBridge.test.ts",
+      "size": 2300,
+      "sha256": "7d0883271aecd426c57b7565e995f5ad555a2d58325218e1d03e939ce03d636a",
+      "provenance": "checkout-current",
+      "status": "path-backed current checkout"
+    },
+    {
+      "path": "src/domain/localLlmBridge.ts",
+      "size": 8640,
+      "sha256": "00dd9fc74d00d81951075110cded9b5eb828bd51602e743b8816f994976b2c4e",
+      "provenance": "checkout-current",
+      "status": "path-backed current checkout"
+    },
+    {
+      "path": "src/domain/localLlmService.test.ts",
+      "size": 5802,
+      "sha256": "b9ef855432d8d2dfc71ae52c802e28c0981d3b833e06b4bd39ae4268fc8c520a",
+      "provenance": "checkout-current",
+      "status": "path-backed current checkout"
+    },
+    {
+      "path": "src/domain/localLlmService.ts",
+      "size": 12518,
+      "sha256": "808b04a8f1211e2913b7171cbd099c8b9e03aea97e0306a1c0fed6f110e942ad",
+      "provenance": "checkout-current",
+      "status": "path-backed current checkout"
+    },
+    {
+      "path": "src/domain/parity.test.ts",
+      "size": 5288,
+      "sha256": "eb956264bdb9596d4464ace061129c4ec1c2f59e065776f1775e6b81e46b7c85",
+      "provenance": "checkout-current",
+      "status": "path-backed current checkout"
+    },
+    {
+      "path": "src/domain/storyEngine.test.ts",
+      "size": 3679,
+      "sha256": "16cb51e5debbab1ab124014e900f40b8594d7558698b16afcda395718b4ed6a8",
+      "provenance": "checkout-current",
+      "status": "path-backed current checkout"
+    },
+    {
+      "path": "src/domain/storyEngine.ts",
+      "size": 45306,
+      "sha256": "6b49b4949916ef9a643b4b33f1784ed5973064d1e9da34244078d4296b9bfd9b",
+      "provenance": "checkout-current",
+      "status": "path-backed current checkout"
+    },
+    {
+      "path": "src/index.css",
+      "size": 2412,
+      "sha256": "45a6a9479503cf57d97f157f2a241d2ab994c6e4bdea2483534e3f662457650d",
+      "provenance": "checkout-current",
+      "status": "path-backed current checkout"
+    },
+    {
+      "path": "src/lib/byokVault.test.ts",
+      "size": 3362,
+      "sha256": "4d40b254e36a1c9d79d1090212990bf103ba416dba75498017ee1e336a64984a",
+      "provenance": "checkout-current",
+      "status": "path-backed current checkout"
+    },
+    {
+      "path": "src/lib/byokVault.ts",
+      "size": 8979,
+      "sha256": "7d7ebe9055f20863aa0ef1ece09f7f5fb30950503cf10f9d5029318236423caa",
+      "provenance": "checkout-current",
+      "status": "path-backed current checkout"
+    },
+    {
+      "path": "src/main.tsx",
+      "size": 291,
+      "sha256": "ff9abe45805ec2b585f5cd612153961cd2a937a36a3c42f5843e7721cf2e513c",
+      "provenance": "checkout-current",
+      "status": "path-backed current checkout"
+    },
+    {
+      "path": "src/styles/liquid-glass.css",
+      "size": 4392,
+      "sha256": "f4da6515f4c3163c9d3d8b905c80f93b8b0e953df7b7b947d9a8ee8c30b8c96d",
+      "provenance": "checkout-current",
+      "status": "path-backed current checkout"
+    },
+    {
+      "path": "src/tests/chaos_test.ts",
+      "size": 6913,
+      "sha256": "6a7863d0bf18c252182267d41cb80a0a786777741d0dff3179c400f88c40b395",
+      "provenance": "checkout-current",
+      "status": "path-backed current checkout"
+    },
+    {
+      "path": "src/tests/runtimeEvidence.test.ts",
+      "size": 750,
+      "sha256": "38dc8f0bdda6fc35230f58cd954c3759a532656a66c1610f6ad079dfb3c6a91f",
+      "provenance": "checkout-current",
+      "status": "path-backed current checkout"
+    },
+    {
+      "path": "test/parity_test.dart",
+      "size": 2683,
+      "sha256": "ef45d5b9a6755915b480165563de1a9c31feecc9a64d2f4ee2171707a2571198",
+      "provenance": "checkout-current",
+      "status": "path-backed current checkout"
+    },
+    {
+      "path": "tests/attestation.py",
+      "size": 4331,
+      "sha256": "b8bbbe24e3c65fbe76b698093179cf6dc7e51b8ffa43f78ba2c28505b7403fca",
+      "provenance": "checkout-current",
+      "status": "path-backed current checkout"
+    },
+    {
+      "path": "tests/fixtures/golden_vectors.json",
+      "size": 5287,
+      "sha256": "70938a076f802e73ffef3be6e4e5a36c881bdcbd8faae02d6f6da4c7121537b0",
+      "provenance": "checkout-current",
+      "status": "path-backed current checkout"
+    },
+    {
+      "path": "tests/gen_ui_catalog.py",
+      "size": 9354,
+      "sha256": "38e677fc00c3c087441253f4d65d99f5254fe06de2dc1296c4c8948cebe01cd4",
+      "provenance": "checkout-current",
+      "status": "path-backed current checkout"
+    },
+    {
+      "path": "tests/test_parity.py",
+      "size": 3848,
+      "sha256": "9ab76272e900ac4f012915f14aec599bd0ae5991463ad720cc62e2d1c2777528",
+      "provenance": "checkout-current",
+      "status": "path-backed current checkout"
+    },
+    {
+      "path": "tests/test_python_hardening.py",
+      "size": 6275,
+      "sha256": "72b50c4e6bec65fab166132f3db4547266be47eb0ac72877fa9d0012a983d1aa",
+      "provenance": "checkout-current",
+      "status": "path-backed current checkout"
+    },
+    {
+      "path": "tsconfig.json",
+      "size": 561,
+      "sha256": "cbc914147cc208c35cb5f6d405f0f0bc3c1c76ae76bf45bbc4f588b924492d2a",
+      "provenance": "checkout-current",
+      "status": "path-backed current checkout"
+    },
+    {
+      "path": "vite.config.ts",
+      "size": 1476,
+      "sha256": "5c317b39e41ca016ab32286f970e72d6a20a8df2f7db81ac61e661a7d3e4760d",
+      "provenance": "checkout-current",
+      "status": "path-backed current checkout"
+    },
+    {
+      "path": "walkthrough.md",
+      "size": 4722,
+      "sha256": "5b11f592cdb74cef7a20b567734f3485ba2deac45e1885ad926ffe211e9353d5",
+      "provenance": "checkout-current",
+      "status": "path-backed current checkout"
+    }
+  ],
+  "unresolved_gaps": [
+    "Protocol 600 600-node dataset and AST schemas absent",
+    "Firecrawl compaction engine source and benchmark logs absent",
+    "Flutter pubspec and package boundaries absent",
+    "Drift schema/DAO implementation and encrypted persistence evidence absent",
+    "C++/llama.cpp/LiteRT-LM build and FFI contracts absent",
+    "step-gate.sh and verify-v2.sh absent",
+    "physical 24-file Merkle audit inputs/root unavailable",
+    "mobile/physical-device runtime evidence absent",
+    "historical source bytes and CI artifacts not fully recoverable from this continuation",
+    "Wave 2 seven-workstream reports and acceptance matrix were not present before this update; newly added reports classify their status without fabricating missing evidence",
+    "Supplied Dart artifact has a pubspec and seven embedded file sections but remains a pasted, unbuilt artifact with simulated/fallback paths and no lockfile, native build, or test output"
+  ],
+  "recovery_verdict": "partial-evidence-backed-recovery-not-complete"
+}

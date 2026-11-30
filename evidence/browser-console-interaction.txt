@@ -1,0 +1,1 @@
+{"activeEvidence":true,"canvasPresent":true,"displayedIor":"1.9","link":"passed","newIor":"1.9","oldIor":"1.18","pointerEventDispatched":true,"shader":"passed","sliderCount":6,"webgl2":true}

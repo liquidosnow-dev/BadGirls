@@ -13,6 +13,7 @@ export type WorkspaceTab =
   | 'story-engine'
   | 'attestation'
   | 'multimodal-lab'
+  | 'material-lab'
   | 'assistant';
 
 interface TopBarProps {
@@ -28,6 +29,7 @@ const NAV_ITEMS: { id: WorkspaceTab; label: string }[] = [
   { id: 'story-engine', label: 'Story Engine' },
   { id: 'attestation', label: 'Attestation' },
   { id: 'multimodal-lab', label: 'Multimodal Lab' },
+  { id: 'material-lab', label: 'Material Lab' },
   { id: 'assistant', label: 'Chatbot' },
 ];
 

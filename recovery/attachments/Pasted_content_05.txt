@@ -1,0 +1,63 @@
+MANUS DIRECTIVE — PROTOCOL 600 RECOVERY AND IMPLEMENTATION WAVE 2
+
+Authority: Founder
+Repository: /tmp/BadGirls-independent
+Baseline: 4c2b42dffaf915479208077cc4db29e99831e676
+Objective: Convert the current partial recovery into an evidence-backed implementation and release-readiness plan.
+
+EXECUTION RULES
+
+1. Inspect the working tree and preserve all existing changes before any modification.
+2. Discover available Manus agents, parallel execution, browser, terminal, file, and testing capabilities. Use suitable capabilities; report unavailable capabilities honestly.
+3. Run independent read-only investigations in parallel. Assign one integration owner.
+4. Do not overwrite, reset, clean, rebase, publish, deploy, or change credentials.
+5. Keep recovered source, reconstructed code, and new implementation in separate provenance categories.
+6. Every claim must include an artifact, command output, source reference, or explicit NOT VERIFIED status.
+7. Do not spend execution budget recreating missing historical files from summaries.
+
+SIX REQUIRED TASKS
+
+TASK 1 — REPOSITORY AND PROVENANCE FREEZE
+Produce baseline and working-tree manifests, full diffs, SHA-256 hashes, dependency inventories, and a file-level classification of original, modified, reconstructed, copied, generated, and missing artifacts. Identify all uncommitted Founder work. Do not modify it.
+
+TASK 2 — PROTOCOL 600 MACHINE-READABLE RECOVERY
+Extract every available node, pillar, cycle, formula, interface, benchmark, and requirement from the preserved attachment. Produce a structured taxonomy with stable IDs. Validate the 600-node arithmetic only where actual node records exist. Mark missing nodes and axiality formulas UNKNOWN. Do not fabricate content to complete the matrix.
+
+TASK 3 — MOBILE/NATIVE IMPLEMENTATION GAP
+Inspect the actual Dart sources and identify what is implemented versus absent. Produce an implementation dependency graph covering Flutter packages, persistence, encryption, isolates, FFI, model runtime, grammar constraints, native build configuration, and mobile rendering. Determine whether a coherent Flutter build can be established from the available source. Do not add dependencies or generate replacement modules until the architecture proposal is reviewed.
+
+TASK 4 — SECURITY AND ATTESTATION
+Audit the existing cryptographic implementation against the claimed Protocol 600 lifecycle. Identify exact implementations of canonicalization, Ed25519, key custody, domain separation, Merkle construction, verification, and failure transitions. Produce reproducible adversarial tests for existing functionality. Mark absent public-key registry and telemetry components as missing, not passed.
+
+TASK 5 — WEBGL RUNTIME RESILIENCE
+Preserve the existing Material Lab milestone. Design and execute context-loss/restoration tests where supported, renderer reconstruction, shader recompilation, texture re-upload, and state preservation. Collect repeated-cycle evidence. Do not claim mobile or 120 FPS qualification from desktop results.
+
+TASK 6 — RELEASE CANDIDATE AND ACCEPTANCE MATRIX
+Produce one consolidated matrix mapping every requirement to:
+
+* Source location
+* Implementation status
+* Test command
+* Execution result
+* Evidence artifact
+* Provenance classification
+* Remaining blocker
+* Acceptance authority
+
+Separate the current desktop web release lane from the Flutter/mobile/native lane. Recommend the smallest defensible release candidate without silently excluding missing requirements.
+
+REQUIRED DELIVERABLES
+
+1. Repository provenance manifest.
+2. Protocol 600 structured taxonomy and missing-source register.
+3. Mobile/native architecture and dependency gap report.
+4. Cryptographic implementation and adversarial test report.
+5. WebGL resilience evidence package.
+6. Requirement-to-evidence acceptance matrix.
+7. Prioritized release roadmap with effort, dependencies, blockers, and explicit stop conditions.
+
+COMPLETION STANDARD
+
+Return PASS, FAIL, BLOCKED, or NOT RUN for every task. Distinguish implementation from specification, execution from assertion, and evidence from inference.
+
+Do not declare Protocol 600 complete. Do not declare production readiness. Do not publish or deploy. The deliverable is a reproducible, provenance-preserving release decision package for Founder review.

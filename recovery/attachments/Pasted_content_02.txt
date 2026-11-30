@@ -1,0 +1,310 @@
+LIQUIDOS MATERIAL LABORATORY
+
+ENTERPRISE EXECUTION DIRECTIVE — MILESTONE 02
+
+Authority: Founder / Single Origin Authority
+Repository: liquidosnow-dev/BadGirls
+Target branch: main
+Baseline commit: 4c2b42d
+Mission: Implement and independently verify the first operational LiquidOS 3D Liquid Glass Material Laboratory.
+
+1. OPERATING MANDATE
+
+You are the principal engineering orchestrator responsible for taking the existing LiquidOS Liquid Glass foundation from committed source code to independently reproducible browser execution.
+
+This is an implementation and verification assignment, not a design exercise.
+
+Preserve existing architecture, source provenance, repository conventions, security boundaries and backward compatibility.
+
+First inspect the founder’s independent audit document if available:
+
+/home/ubuntu/LiquidOS/Liquid_Glass_Independent_Audit.md
+
+If unavailable, report that explicitly. Do not fabricate its contents.
+
+2. ACTIVATE THE AVAILABLE MANUS CAPABILITIES
+
+Before implementation:
+
+1. Select the highest-capability engineering mode available, preferably Manus 2.0 Max.
+2. Establish the persistent Manus Project context for this milestone.
+3. Inspect available GitHub, Context7, browser, local execution and MCP integrations.
+4. Identify which capabilities are actually connected, authorized, unavailable or require setup.
+5. Use Manus Studio with Work locally when the actual repository and target hardware are accessible.
+6. Use the authorized GitHub integration for repository inspection and source provenance.
+7. Use Context7 to retrieve current, version-specific documentation for WebGL2, GLSL ES 3.00, TypeScript, browser APIs and any testing libraries.
+8. Use Browser Operator and Computer Use for actual browser interaction where supported.
+9. Use Parallel Tasks for independent investigations, with one main task retaining architectural authority.
+10. Use Wide Research for cross-browser compatibility, graphics implementation research and known WebGL2 failure modes.
+11. Use Agent Skills for repeatable verification workflows.
+12. Identify relevant MCP integrations and activate only those necessary and authorized.
+
+Do not claim a capability was used merely because it exists in the Manus product.
+
+3. FIVE ENGINEERING WORKSTREAMS
+
+WORKSTREAM A — Runtime Instrumentation
+
+Implement a real browser-based WebGL2 execution harness.
+
+Requirements:
+
+* Create an actual HTML canvas.
+* Acquire a WebGL2 context.
+* Compile and link the committed shaders.
+* Capture shader compiler and program linker diagnostics.
+* Record browser and environment metadata.
+* Record WebGL extensions and capability limits.
+* Capture context-lost and context-restored events.
+* Produce machine-readable runtime evidence.
+
+WORKSTREAM B — Optical Material Engine
+
+Implement the actual Liquid Glass rendering pipeline.
+
+One scene texture. One glass surface. One real WebGL2 draw pipeline.
+
+Expose:
+
+* IOR.
+* Optical thickness.
+* Roughness.
+* Chromatic dispersion.
+* Fresnel intensity.
+* Edge curvature and radius.
+* Specular reflection.
+* Motion intensity.
+* Pointer response.
+
+Each parameter must affect the rendered output.
+
+Provide deterministic presets and parameter boundaries.
+
+Do not use static screenshots as substitutes for live rendering.
+
+WORKSTREAM C — Evidence and Telemetry
+
+Implement an independent runtime evidence model.
+
+Record:
+
+* Shader compilation status.
+* Shader program linking status.
+* WebGL2 context availability.
+* Renderer capability.
+* Frame-time measurements.
+* GPU timing where supported.
+* Context-loss events.
+* Resource creation and disposal.
+* Observation timestamps.
+* Source commit and shader digest.
+* Evidence provenance.
+
+Expand the evidence model to include:
+
+verified | active | stale | failed | unverified | unknown
+
+Add permission and freshness fields.
+
+A missing measurement must produce unknown, not success.
+
+Separate:
+
+1. Material configuration.
+2. Renderer capability.
+3. Runtime execution evidence.
+4. Verification outcome.
+5. User-facing presentation state.
+
+Never let visual rendering determine evidence state.
+
+WORKSTREAM D — Cross-Device Resilience
+
+Test:
+
+* Chromium.
+* Firefox.
+* WebKit.
+* Mobile Safari.
+* Android browser environments.
+
+Where physical devices are unavailable, explicitly distinguish emulation from physical-device testing.
+
+Validate:
+
+* Device-pixel-ratio scaling.
+* Texture allocation.
+* Resource cleanup.
+* Context loss and recovery.
+* Reduced motion.
+* Reduced transparency.
+* High-contrast behavior.
+* Frame-time distributions.
+* GPU resource limits.
+
+Do not claim mobile GPU validation based solely on desktop emulation.
+
+WORKSTREAM E — Independent Acceptance
+
+Produce a reproducible acceptance package containing:
+
+* Exact source commit.
+* Repository working-tree state.
+* Build and test logs.
+* Shader source digest.
+* Actual browser execution report.
+* Compilation and linking results.
+* Rendered-output capture.
+* Runtime telemetry.
+* Context-loss test results.
+* Performance measurements.
+* Device/browser matrix.
+* Known limitations.
+* Independent reproduction instructions.
+
+Separate test execution from test-result interpretation.
+
+4. PARALLEL ORCHESTRATION
+
+Use Parallel Tasks to assign independent investigations:
+
+1. WebGL2 and GLSL correctness.
+2. Browser and device compatibility.
+3. Runtime telemetry and evidence architecture.
+4. Performance and graphics optimization.
+5. Security, accessibility and acceptance methodology.
+
+The main Manus task owns integration and architectural decisions.
+
+Do not allow parallel agents to make conflicting edits to the same working tree. Assign read-only investigations first and designate one integration owner.
+
+Use Wide Research where broad source comparison adds value. Require source URLs and version information.
+
+5. SOURCE PROVENANCE AND CHANGE CONTROL
+
+Before writing:
+
+* Confirm repository identity.
+* Confirm baseline commit.
+* Inspect working-tree cleanliness.
+* Inspect existing renderer and shader source.
+* Inspect package scripts and test conventions.
+* Identify generated files and existing build pipelines.
+* Establish a baseline test report.
+
+Preserve the original source.
+
+Record every modification with its path, reason and associated evidence.
+
+Do not overwrite unrelated functionality.
+
+Do not introduce unnecessary external dependencies.
+
+Do not introduce remote shader loading, telemetry services or unapproved external APIs.
+
+No production deployment, credential modification, destructive operation or external publication without explicit Founder authorization.
+
+6. EXECUTION AND ACCEPTANCE GATES
+
+Gate 1: Source inspection and architecture reconciliation.
+
+Gate 2: Runtime harness builds and obtains a genuine WebGL2 context.
+
+Gate 3: Actual committed shader compiles and links.
+
+Gate 4: Supplied scene texture is rendered through the actual shader.
+
+Gate 5: Every material parameter demonstrably affects output.
+
+Gate 6: Runtime evidence is captured and independently inspectable.
+
+Gate 7: Resilience, accessibility and performance tests execute.
+
+Gate 8: Independent acceptance package is reproducible.
+
+A gate cannot be marked passed using structural inspection, generated descriptions, simulated output or an agent’s unsupported assertion.
+
+7. REUSABLE ENGINEERING SKILL
+
+After completing and validating the workflow, package the successful process as a Manus Agent Skill.
+
+Suggested name:
+
+LIQUIDOS_WEBGL_RUNTIME_VERIFICATION
+
+Include:
+
+* SKILL.md.
+* Execution scripts.
+* Browser test instructions.
+* Evidence schemas.
+* Acceptance criteria.
+* Failure classification.
+* Reproduction procedure.
+
+Audit the skill and its scripts before reusing it.
+
+8. RECURRING QUALITY CONTROL
+
+Investigate available Manus Automations.
+
+Propose:
+
+* GitHub pull-request regression review.
+* Scheduled dependency and documentation checks.
+* Recurring shader compatibility verification.
+* Evidence-manifest consistency checks.
+
+Test each automation before enabling it. Require Founder approval for publishing, deployment or external changes.
+
+9. REQUIRED FINAL REPORT
+
+Return a structured engineering report:
+
+A. Executive disposition.
+
+B. Actual capabilities discovered and used.
+
+C. Baseline commit and source provenance.
+
+D. Architecture changes.
+
+E. Files created or modified.
+
+F. Actual commands executed.
+
+G. Test results and raw evidence locations.
+
+H. Browser and device coverage.
+
+I. GPU and performance measurements.
+
+J. Security and accessibility results.
+
+K. Independent reproduction instructions.
+
+L. Outstanding defects and limitations.
+
+M. Release-gate disposition.
+
+N. Recommended next engineering milestone.
+
+For every claim, identify whether it is:
+
+* VERIFIED — supported by execution evidence.
+* PARTIALLY VERIFIED — only some required conditions passed.
+* UNVERIFIED — not independently demonstrated.
+* FAILED — an executed test failed.
+* BLOCKED — required capability or authorization unavailable.
+
+FINAL INSTRUCTION
+
+Do not optimize for the appearance of completion.
+
+Optimize for independently reproducible execution, inspectable evidence, technical correctness and preservation of architectural authority.
+
+Begin with discovery and a proposed execution plan. Then proceed through the authorized implementation and testing stages.
+
+The Material Laboratory is not operational until the actual committed shader compiles and renders in a real browser, and the execution evidence is captured.
+
+Founder acceptance is the final release authority.

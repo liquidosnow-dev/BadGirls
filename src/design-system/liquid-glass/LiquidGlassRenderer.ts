@@ -59,7 +59,7 @@ export class LiquidGlassRenderer {
   private readonly vao: WebGLVertexArrayObject;
   private readonly buffer: WebGLBuffer;
   private readonly texture: WebGLTexture;
-  private readonly options: Required<LiquidGlassOptions>;
+  private options: Required<LiquidGlassOptions>;
   private readonly uniforms: Record<string, WebGLUniformLocation | null> = {};
   private width = 1;
   private height = 1;
@@ -123,6 +123,11 @@ export class LiquidGlassRenderer {
   setPointer(clientX: number, clientY: number, bounds: DOMRect): void {
     this.pointerX = Math.min(1, Math.max(0, (clientX - bounds.left) / Math.max(bounds.width, 1)));
     this.pointerY = 1 - Math.min(1, Math.max(0, (clientY - bounds.top) / Math.max(bounds.height, 1)));
+    if (!this.options.animate) this.draw();
+  }
+  updateOptions(patch: LiquidGlassOptions): void {
+    if (this.disposed) return;
+    this.options = { ...this.options, ...patch };
     if (!this.options.animate) this.draw();
   }
   setVisible(visible: boolean): void {

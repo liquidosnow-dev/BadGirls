@@ -1,0 +1,42 @@
+{
+  "recordedAt": "2026-11-30T20:28:04Z",
+  "permission": "local-browser-canvas",
+  "browser": "Chromium sandbox browser",
+  "environment": "Manus sandbox",
+  "route": "http://127.0.0.1:3000/?tab=material-lab&final=1",
+  "sourceCommit": "4c2b42dffaf915479208077cc4db29e99831e676",
+  "workingTree": "local uncommitted implementation; no push or publish",
+  "shaderSourceSha256": "7d6fe3cf4ff9066e0602e0029384a38b2fbef73b36f7ad36d9513e817e2c52f2",
+  "webgl2Available": true,
+  "renderer": "WebKit WebGL",
+  "shaderCompile": "passed",
+  "programLink": "passed",
+  "canvas": { "present": true, "width": 536, "height": 334 },
+  "sceneTexture": "generated locally and explicitly uploaded to the renderer",
+  "frameTimeMsObserved": 50.4,
+  "controls": {
+    "sliderCount": 6,
+    "iorBefore": 1.18,
+    "iorAfter": 1.9,
+    "displayedIorAfter": 1.9,
+    "pointerEventDispatched": true
+  },
+  "contextEvents": [],
+  "diagnostics": [],
+  "freshnessWindowSeconds": 60,
+  "tests": {
+    "typescriptLint": "passed",
+    "productionBuild": "passed",
+    "unitTests": { "passed": 33, "failed": 0 },
+    "crossRuntimeParity": "passed",
+    "pythonHardening": "passed",
+    "chaosScenarios": { "passed": 8, "failed": 0 }
+  },
+  "limitations": [
+    "This is desktop Chromium sandbox evidence only.",
+    "No physical mobile GPU, Android, iOS, Firefox, Safari, or WebKit device validation was performed.",
+    "No induced context-loss/restoration event was claimed as passed; the event history was empty during this run.",
+    "The browser probe observed the WebGL renderer string exposed by the sandbox; it is not a hardware identity claim.",
+    "The shader digest is an independently computed digest of the committed shader source file; it is not a repository signature."
+  ]
+}

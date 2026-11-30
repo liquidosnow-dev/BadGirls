@@ -1,0 +1,69 @@
+FOUNDER EXECUTION ORDER — PROTOCOL 600 / BAD GIRLS ENTERPRISE RELEASE
+
+Authority: Founder / Single Origin Authority
+Repository: liquidosnow-dev/BadGirls
+Branch: main (baseline reference only)
+Baseline: 4c2b42dffaf915479208077cc4db29e99831e676
+Operating mode: Enterprise hardening, parallel investigation, evidence-backed implementation.
+
+MISSION
+
+Execute a coordinated enterprise-readiness initiative using Protocol 600 as the architectural framework.
+
+First inspect the actual repository, working tree, branches, dependencies, existing tests, and available Manus capabilities. Preserve all source provenance. Do not assume the repository matches earlier archive descriptions.
+
+Deploy independent specialist agents for the seven workstreams below, where supported.
+
+SEVEN EXECUTION TASKS
+
+TASK 01 — ARCHITECTURE FORENSICS
+Map the complete repository. Identify application boundaries, Flutter/Dart and TypeScript integration, feature ownership, dependencies, duplicated implementations, architectural violations and release blockers. Produce a source-backed architecture map.
+
+TASK 02 — PROTOCOL 600 AUDIT
+Evaluate all six quantization cycles, four pillars, 600-node accounting, axiality, and execution contracts. Identify missing definitions, mathematical inconsistencies and unverifiable claims. Produce a machine-readable taxonomy schema and validation tests. Do not fabricate missing nodes.
+
+TASK 03 — SECURITY AND CRYPTOGRAPHY
+Audit JCS/RFC 8785, Ed25519, domain-separated Merkle construction, key lifecycle, audit logging, permissions and fail-closed transitions. Test interoperability and adversarial cases. Distinguish hashes, signatures and independently verified attestations.
+
+TASK 04 — OFFLINE MOBILE AND AI
+Inspect Drift persistence, encrypted storage, isolate execution, Dart FFI, GGUF/LiteRT-LM integration, streaming, memory safety and mobile resource constraints. Identify real-device requirements and implement only validated improvements.
+
+TASK 05 — WEBGL MATERIAL LAB
+Extend the verified Chromium implementation. Test shader compilation, actual rendering, context loss/recovery, cross-browser compatibility, optical controls, accessibility and sustained performance. Preserve runtime evidence and source hashes.
+
+TASK 06 — QUALITY AND RELEASE ENGINEERING
+Execute lint, production builds, unit tests, parity, chaos, Python hardening and physical-file audits. Add missing regression tests, CI coverage, reproducible build records and release packaging. Never convert skipped tests into passes.
+
+TASK 07 — INTEGRATION AND RELEASE CANDIDATE
+Consolidate accepted findings, eliminate confirmed blockers, prepare documentation, changelog, installation instructions, release manifest and rollback procedure. Produce a release candidate without publishing or deploying.
+
+EXECUTION RULES
+
+1. Discover and verify available Manus tools before dispatch.
+2. Run independent read-only investigations in parallel.
+3. Assign one integration owner for shared-file changes.
+4. Use isolated branches/worktrees for mutations.
+5. Never overwrite uncommitted Founder work.
+6. No secrets in prompts, logs or generated artifacts.
+7. No deployment, credential changes or external publication without explicit Founder approval.
+8. Preserve raw logs, command outputs, timestamps, commit IDs and SHA-256 artifact digests.
+9. Every task must return PASS, FAIL, BLOCKED or NOT RUN, with supporting evidence.
+10. No self-certification: independent verification is mandatory.
+
+REQUIRED DELIVERABLE
+
+Produce a unified enterprise release dossier containing:
+
+* Seven task reports.
+* Repository architecture map.
+* Protocol 600 machine-readable taxonomy.
+* Security and cryptographic audit.
+* Runtime and device compatibility matrix.
+* Test execution ledger.
+* Verified artifact manifest.
+* Outstanding risk register.
+* Release candidate recommendation.
+
+FINAL ACCEPTANCE RULE: A successful build is not a successful release. Release readiness requires reproducible execution, verified provenance, independent acceptance and no unresolved critical security defects.
+
+Begin with repository inspection and capability discovery. Then dispatch the seven workstreams. Return the consolidated evidence before requesting release authorization.

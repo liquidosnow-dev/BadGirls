@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "0.1.0",
+  "source": "recovery/attachments/Pasted_content_03.txt",
+  "provenance": "external-copied-summary; no node-level source records were attached",
+  "claimedTotalNodes": 600,
+  "observedNodeRecords": 0,
+  "axiality": "UNKNOWN",
+  "cycles": [
+    {"cycle": 1, "label": "Master System Thoughts", "claimedNodeCount": 100, "observedNodeCount": 0, "status": "UNKNOWN"},
+    {"cycle": 2, "label": "Sub-Agent Execution Tasks", "claimedNodeCount": 100, "observedNodeCount": 0, "status": "UNKNOWN"},
+    {"cycle": 3, "label": "Atomic Sub-Agent Invariants", "claimedNodeCount": 100, "observedNodeCount": 0, "status": "UNKNOWN"},
+    {"cycle": 4, "label": "Quantized-Agent Principles", "claimedNodeCount": 100, "observedNodeCount": 0, "status": "UNKNOWN"},
+    {"cycle": 5, "label": "Atomic Quantized Directives", "claimedNodeCount": 100, "observedNodeCount": 0, "status": "UNKNOWN"},
+    {"cycle": 6, "label": "Sub-Atomic Quantized Rules", "claimedNodeCount": 100, "observedNodeCount": 0, "status": "UNKNOWN"}
+  ],
+  "pillars": [
+    {"id": "P1", "label": "Monorepo Architecture & FFCA", "claimedNodesPerCycle": 25, "observedNodeRecords": 0},
+    {"id": "P2", "label": "Offline Data Persistence & State Isolation", "claimedNodesPerCycle": 25, "observedNodeRecords": 0},
+    {"id": "P3", "label": "On-Device LLM Inference & Native FFI Isolate Streaming", "claimedNodesPerCycle": 25, "observedNodeRecords": 0},
+    {"id": "P4", "label": "Zero-Trust Attestation, Agent Steering & Governance", "claimedNodesPerCycle": 25, "observedNodeRecords": 0}
+  ],
+  "formulas": {
+    "axiality": "UNKNOWN: formula rendering is incomplete in the attachment",
+    "byteCompactionRatio": "UNKNOWN: numeric inputs omitted",
+    "latencyDifferential": "UNKNOWN: symbolic fields omitted"
+  },
+  "requirements": [
+    {"id": "REQ-600-01", "text": "Do not fabricate missing nodes", "status": "accepted-as-audit-rule", "evidence": "Pasted_content_05.txt"},
+    {"id": "REQ-600-02", "text": "Mark missing nodes and axiality formulas UNKNOWN", "status": "implemented-in-this-schema", "evidence": "this file"}
+  ],
+  "missingSourceRegister": [
+    "node-level records",
+    "typed AST tuples",
+    "Firecrawl source and logs",
+    "benchmark input/output files",
+    "physical 24-file release set",
+    "public-key registry anchor"
+  ]
+}

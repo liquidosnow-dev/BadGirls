@@ -3,6 +3,7 @@ import { ArchitectureView } from './components/ArchitectureView';
 import { AttestationView } from './components/AttestationView';
 import { ChatbotView } from './components/ChatbotView';
 import { MultimodalLabView } from './components/MultimodalLabView';
+import { LiquidGlassLabView } from './components/LiquidGlassLabView';
 import { Sidebar } from './components/Sidebar';
 import { StoryEngineView } from './components/StoryEngineView';
 import { TopBar, type WorkspaceTab } from './components/TopBar';
@@ -29,6 +30,7 @@ function getInitialTab(): WorkspaceTab {
     tab === 'story-engine' ||
     tab === 'attestation' ||
     tab === 'multimodal-lab' ||
+    tab === 'material-lab' ||
     tab === 'assistant'
   ) {
     return tab;
@@ -292,6 +294,8 @@ export default function App() {
               onSendTranscriptToChat={handleSendTranscriptToChat}
             />
           )}
+
+          {activeTab === 'material-lab' && <LiquidGlassLabView />}
 
           {activeTab === 'assistant' && (
             <ChatbotView
