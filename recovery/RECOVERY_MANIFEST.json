@@ -10,9 +10,9 @@
       "any external DeepSeek project history not present in this task",
       "Protocol 600 source corpus beyond Pasted_content_03.txt"
     ],
-    "repair_commit": "503aa4c01ed0cf0d59f23ab6d78bfffd11d0ce6d",
+    "repair_commit": "ec18007dbff55cbba483aeab766299da07c57b4d",
     "package_commit": "10d08ce92c4245a2f5a4971f3100f8d68086e42f",
-    "evidence_status": "fresh repaired-branch evidence supersedes stale 4c2b42d runtime record"
+    "evidence_status": "Wave 4 committed WebGL resilience evidence supersedes prior NOT RUN resilience status for Chromium sandbox only"
   },
   "counts": {
     "checkout_files": 79,
@@ -24,8 +24,8 @@
     "configs": 6,
     "interfaces": 0,
     "dependencies_declared": 0,
-    "attachment_unique_paths": 6,
-    "attachment_occurrences": 6
+    "attachment_unique_paths": 7,
+    "attachment_occurrences": 7
   },
   "attachment_records": [
     {
@@ -81,6 +81,15 @@
       "status": "copied and content-audited; not imported into checkout",
       "size": 21138,
       "sha256": "aff1b28b4d23dc3c581c83f542b6237198c510ce6f454bb907826ebcbca12918"
+    },
+    {
+      "original_path": "/home/ubuntu/upload/Pasted_content_07.txt",
+      "packaged_reference": "attachments/Pasted_content_07.txt",
+      "occurrence_count": 1,
+      "provenance": "external copied",
+      "status": "Founder execution order copied and byte-hashed",
+      "size": 11028,
+      "sha256": "c94675ac6d05c88c391d640a6ba3d886a4f10abb6b6bb12947ea158919cd71a7"
     }
   ],
   "current_source_files": [
@@ -652,9 +661,11 @@
     "Supplied Dart artifact has a pubspec and seven embedded file sections but remains a pasted, unbuilt artifact with simulated/fallback paths and no lockfile, native build, or test output",
     "Wave 3 repair branch is committed locally but not yet pushed; main remains inspection-only",
     "Fresh browser record captures source commit and live controls, but extensions/capability limits remain unknown",
-    "Context-loss/restoration reconstruction and scene-texture re-upload remain NOT RUN and unproven",
     "Prior 4c2b42d runtime evidence is retained as superseded historical evidence",
-    "Hosted CI repair-branch run 46516517776 failed with zero jobs and unavailable logs; local CI pass is not hosted CI acceptance"
+    "Hosted CI repair-branch run 46516517776 failed with zero jobs and unavailable logs; local CI pass is not hosted CI acceptance",
+    "Wave 4 independent worker delegation is BLOCKED by session creditNotEnough; no worker reports or independent worker commits exist",
+    "WebGL resilience is PASS only for three Chromium sandbox cycles; cross-browser/device, memory-pressure, and mount/unmount cleanup remain unverified",
+    "Hosted CI workflow trigger repaired on the isolated branch but hosted execution after the repair remains pending"
   ],
-  "recovery_verdict": "partial-evidence-backed-recovery-not-complete-wave3-repair-verified-locally"
+  "recovery_verdict": "partial-evidence-backed-recovery-not-complete-wave4-webgl-resilience-verified-locally"
 }
