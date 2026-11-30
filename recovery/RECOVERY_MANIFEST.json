@@ -653,7 +653,8 @@
     "Wave 3 repair branch is committed locally but not yet pushed; main remains inspection-only",
     "Fresh browser record captures source commit and live controls, but extensions/capability limits remain unknown",
     "Context-loss/restoration reconstruction and scene-texture re-upload remain NOT RUN and unproven",
-    "Prior 4c2b42d runtime evidence is retained as superseded historical evidence"
+    "Prior 4c2b42d runtime evidence is retained as superseded historical evidence",
+    "Hosted CI repair-branch run 46516517776 failed with zero jobs and unavailable logs; local CI pass is not hosted CI acceptance"
   ],
   "recovery_verdict": "partial-evidence-backed-recovery-not-complete-wave3-repair-verified-locally"
 }
