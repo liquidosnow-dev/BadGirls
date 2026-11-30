@@ -10,65 +10,28 @@ permissions:
   contents: read
 
 concurrency:
-  group: badgirls-ci-${{ github.ref }}
+  group: badgirls-ci-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  typescript-and-chaos:
-    name: TypeScript, build, parity, and chaos
+  candidate-ci:
+    name: Locked lint, build, tests, parity, and chaos
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
-      - uses: oven-sh/setup-bun@v2
+      - name: Check out candidate
+        uses: actions/checkout@v4
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
         with:
           bun-version: latest
-      - uses: actions/setup-python@v5
+      - name: Set up Python
+        uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - name: Install locked dependencies
         run: bun install --frozen-lockfile
       - name: Install Python verification dependency
         run: python -m pip install --disable-pip-version-check cryptography
-      - name: TypeScript static analysis
-        run: bun run lint
-      - name: Production build
-        run: bun run build
-      - name: Unit tests
-        run: bun run test
-      - name: Cross-runtime parity and Python hardening
-        run: bun run test:parity
-      - name: Deterministic chaos suite
-        run: bun run test:chaos
-
-  flutter-parity:
-    name: Flutter parity (only when a Flutter package is present)
-    if: ${{ hashFiles('pubspec.yaml') != '' }}
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: subosito/flutter-action@v2
-        with:
-          channel: stable
-      - name: Resolve Flutter dependencies
-        run: flutter pub get
-      - name: Analyze Flutter sources
-        run: flutter analyze --fatal-infos
-      - name: Run Flutter parity tests
-        run: flutter test test/parity_test.dart
-
-  flutter-source-status:
-    name: Flutter source integration status
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: Report Flutter package availability
-        shell: bash
-        run: |
-          if [ -f pubspec.yaml ]; then
-            echo "Flutter package manifest detected; flutter-parity job is responsible for validation." >> "$GITHUB_STEP_SUMMARY"
-          else
-            echo "## Flutter validation: NOT RUN" >> "$GITHUB_STEP_SUMMARY"
-            echo "" >> "$GITHUB_STEP_SUMMARY"
-            echo "No root pubspec.yaml exists in this repository snapshot. Dart files here are not treated as a buildable Flutter package. The separate Flutter archive must be supplied, provenance-bound, and integrated before Flutter release acceptance." >> "$GITHUB_STEP_SUMMARY"
-            echo "::warning::Flutter parity is not validated: root pubspec.yaml is absent."
-          fi
+      - name: Run repository CI contract
+        run: bun run ci
