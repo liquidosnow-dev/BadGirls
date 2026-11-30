@@ -2,8 +2,9 @@ name: StoryCore Cross-Runtime Verification & Chaos CI
 
 on:
   push:
-    branches: [main, master]
+    branches: [main, master, 'wave3/**', 'wave4/**']
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
