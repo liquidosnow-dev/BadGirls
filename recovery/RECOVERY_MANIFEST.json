@@ -14,7 +14,7 @@
     "package_commit": "10d08ce92c4245a2f5a4971f3100f8d68086e42f",
     "evidence_status": "Wave 4 committed WebGL resilience evidence supersedes prior NOT RUN resilience status for Chromium sandbox only",
     "execution_commit": "ec18007dbff55cbba483aeab766299da07c57b4d",
-    "package_head": "documentation updates pending commit"
+    "package_head": "f962d31cf296a0693a3aae23103f61afdc251eb7"
   },
   "counts": {
     "checkout_files": 79,
