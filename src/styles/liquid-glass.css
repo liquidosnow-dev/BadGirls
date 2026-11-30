@@ -1,6 +1,6 @@
 /* LiquidOS Liquid Glass tokens and progressive CSS fallback. */
 @layer base {
-  :root {
+  .los-liquid-theme {
     color-scheme: dark;
     --los-obsidian-950: #050910;
     --los-obsidian-900: #08111d;
