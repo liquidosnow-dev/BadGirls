@@ -1,0 +1,25 @@
+{
+  "depends_on": [
+    "P600-N466",
+    "P600-N475"
+  ],
+  "fsm_stage": "S4",
+  "invariant_spec": {
+    "assertion": "Component mcp_egress_policy_proxy enforces deterministic state transition invariant 076 at stage S4",
+    "failure_action": "HALT_AND_ROLLBACK",
+    "rule_code": "P600-R4-076",
+    "target_component": "mcp_egress_policy_proxy"
+  },
+  "leaf_digest": "e107506629485ea2ed0fb8f4f777ea1e1233b4ceef1f59fc7ee77b5182669e91",
+  "node_id": "P600-N476",
+  "node_index": 476,
+  "plane_id": 4,
+  "plane_name": "MCP_ROUTER_AND_EGRESS_PROXY",
+  "schema_version": "1.0.0",
+  "title": "MCP_ROUTER_AND_EGRESS_PROXY Invariant Check #76",
+  "verification_vector": {
+    "expected_outcome": "ACK_INVARIANT_4_076",
+    "input_payload": "vec://mcp_router_and_egress_proxy/probe_076",
+    "max_latency_us": 1390
+  }
+}

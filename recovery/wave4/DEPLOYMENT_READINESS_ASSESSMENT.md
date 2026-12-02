@@ -30,7 +30,8 @@ A separate packaging defect was found and repaired during this review: the origi
 | Rust diagnostic executable | PASS, local only | Release run reached `Ready` and `Stopped` with 262144-byte arena |
 | WebGL runtime | PASS within prior evidence boundary | Chromium-only evidence; cross-browser/device/physical-GPU lanes absent |
 | Flutter/mobile/native operation | BLOCKED | No authoritative lockfile/toolchain/platform trees/native ABI/model artifacts/device runs |
-| Protocol 600 | BLOCKED | No authoritative 600-node corpus, schemas/formulas, benchmark inputs/logs, or physical release set |
+| Protocol 600 structural compiler gate | PASS, local only | Bootstrapper materialized 600 schema-conforming nodes and 1,139 DAG edges; Python/Rust Merkle parity and tamper rejection passed |
+| Protocol 600 enterprise lane | PARTIAL / BLOCKED | Generated corpus is not proven authoritative semantic source; benchmark inputs/logs, physical release set, registry anchor, and independent review remain absent |
 | Cryptographic production trust | PARTIAL / BLOCKED | Local primitive tests exist; independent trust anchor, custody proof, durable ledger, and release signature absent |
 | Supply-chain / enterprise security | INCOMPLETE | Full SBOM, license/vulnerability review, and independent red-team evidence absent |
 
@@ -42,6 +43,12 @@ The attached `Pasted_content_10.txt` reports a Flutter 3.50.1 / Dart 3.14.0 envi
 
 This improves the historical evidence record but does **not** change the Flutter/mobile/native verdict. The attachment contains narrative claims and reproduction paths, not the referenced `mobile/features/dialogue` source tree, raw command logs, lockfile, platform trees, device artifacts, or durable toolchain capture. A checkout inspection found `mobile/features/dialogue` absent; the current repository contains only the previously recovered external Flutter artifact under `recovery/external/flutter-native/bad_girls_chat/`. The attachment is therefore classified as **summary-only / claim-backed**, not as integrated or independently reproducible mobile source evidence.
 
+### Newly attached Protocol 600 bootstrapper — **LOCAL STRUCTURAL PASS / ENTERPRISE BLOCKED**
+
+The attached `Pasted_content_11.txt` was reconstructed into `protocol600_deploy_align.py` after repairing paste-collapsed Python separators/imports/constants and two malformed Rust-template escape sequences. In a disposable workspace, and again in this repository, it materialized 600 nodes (`P600-N000` through `P600-N599`), 1,139 causal DAG edges, schema and corpus manifests, standalone Python and Rust verifiers, a Cargo release guard, `VERIFICATION_RECORD.md`, and `HANDOFF_MANIFEST_V1.json`. The Python verifier, Rust verifier, S4→S5 FSM seal, Cargo release build, cross-runtime Merkle root parity, and isolated `P600-N342.json` tamper rejection all passed.
+
+This closes the previous **absence of a runnable structural compiler gate** but does **not** prove that the generated corpus is the historically authoritative Protocol 600 corpus or that its invariant text represents complete runtime semantics. The enterprise Protocol 600 lane therefore remains **PARTIAL / BLOCKED** pending source provenance, semantic review, benchmark inputs and raw logs, registry anchoring, physical release evidence, and independent verification.
+
 ## Release-lane verdicts
 
 ### 1. Web local-review candidate — **PASS WITH BOUNDARY**
@@ -52,7 +59,7 @@ Required before production promotion: hosted evidence for the exact release comm
 
 ### 2. Rust kernel local-verified candidate — **PASS WITH BOUNDARY**
 
-`liquidos-kernel/` has source, a generated `Cargo.lock`, deterministic codec/handshake/arena/ring/notification implementation, tests, and a native diagnostic executable. Local Rust verification passed. The crate is entirely untracked at this head, so it is not part of the synchronized release commit. Local execution also does not establish a production OS integration, ABI contract, hardware target matrix, IPC deployment, audit, or independent cryptographic review.
+`liquidos-kernel/` has source, a generated `Cargo.lock`, deterministic codec/handshake/arena/ring/notification implementation, tests, and a native diagnostic executable. Local Rust verification passed and the crate is included in the evidence release-candidate history. Local execution still does not establish a production OS integration, ABI contract, hardware target matrix, IPC deployment, audit, or independent cryptographic review.
 
 The implementation should be classified as **reconstructed/current-worktree and locally verified**, not as recovered production substrate.
 
@@ -60,9 +67,9 @@ The implementation should be classified as **reconstructed/current-worktree and 
 
 The available Dart/Flutter material is partial source recovery and documentation, not an operational mobile release. The following remain absent or unverified: authoritative dependency lockfile, exact Flutter/Dart toolchain, Android/iOS platform trees, Gradle/Pod/native build outputs, ABI/library artifacts, model bytes/manifests, Dart execution, and physical-device logs. Structural presence and Python checks do not substitute for Flutter compilation, FFI execution, or device acceptance.
 
-### 4. Protocol 600 lane — **BLOCKED**
+### 4. Protocol 600 lane — **PARTIAL / BLOCKED**
 
-The story fixtures and taxonomy references do not constitute the claimed 600-node protocol corpus. The authoritative node records, stable IDs, schemas, formulas, benchmark drivers and inputs, raw logs, Firecrawl/source inputs, registry anchor, and physical release set remain missing. No release banner or count may be accepted without those bytes and independently repeatable evidence.
+The repository now contains a locally generated and cross-runtime-verified 600-node structural corpus plus a fail-closed tamper audit. That is evidence for the compiler/verifier implementation, not proof of authoritative semantic recovery. The authoritative source provenance, benchmark drivers and inputs, raw logs, Firecrawl/source inputs, registry anchor, physical release set, and independent semantic review remain missing. No release banner or count may be accepted as production evidence without those inputs.
 
 ### 5. Enterprise/production release — **BLOCKED**
 

@@ -1,0 +1,25 @@
+{
+  "depends_on": [
+    "P600-N569",
+    "P600-N578"
+  ],
+  "fsm_stage": "S5",
+  "invariant_spec": {
+    "assertion": "Component dual_verifier_merkle_compactor enforces deterministic state transition invariant 079 at stage S5",
+    "failure_action": "QUARANTINE_SLOT",
+    "rule_code": "P600-R5-079",
+    "target_component": "dual_verifier_merkle_compactor"
+  },
+  "leaf_digest": "66c890f95e82cf5464f595c6e93d2a293aebed6c9cf529456d722c1be0faacf6",
+  "node_id": "P600-N579",
+  "node_index": 579,
+  "plane_id": 5,
+  "plane_name": "DUAL_VERIFIER_AND_COMPACTION",
+  "schema_version": "1.0.0",
+  "title": "DUAL_VERIFIER_AND_COMPACTION Invariant Check #79",
+  "verification_vector": {
+    "expected_outcome": "ACK_INVARIANT_5_079",
+    "input_payload": "vec://dual_verifier_and_compaction/probe_079",
+    "max_latency_us": 1435
+  }
+}

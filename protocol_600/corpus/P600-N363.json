@@ -1,0 +1,25 @@
+{
+  "depends_on": [
+    "P600-N353",
+    "P600-N362"
+  ],
+  "fsm_stage": "S3",
+  "invariant_spec": {
+    "assertion": "Component firecracker_jailer_snapshot enforces deterministic state transition invariant 063 at stage S3",
+    "failure_action": "QUARANTINE_SLOT",
+    "rule_code": "P600-R3-063",
+    "target_component": "firecracker_jailer_snapshot"
+  },
+  "leaf_digest": "744c824ecd143cac40608fd517acb9a2ea24a0bbdb76442f9bdae88da6516cad",
+  "node_id": "P600-N363",
+  "node_index": 363,
+  "plane_id": 3,
+  "plane_name": "A2A_STATE_SWAP_AND_MICROVM",
+  "schema_version": "1.0.0",
+  "title": "A2A_STATE_SWAP_AND_MICROVM Invariant Check #63",
+  "verification_vector": {
+    "expected_outcome": "ACK_INVARIANT_3_063",
+    "input_payload": "vec://a2a_state_swap_and_microvm/probe_063",
+    "max_latency_us": 1195
+  }
+}

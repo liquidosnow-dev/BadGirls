@@ -1,0 +1,25 @@
+{
+  "depends_on": [
+    "P600-N052",
+    "P600-N061"
+  ],
+  "fsm_stage": "S0",
+  "invariant_spec": {
+    "assertion": "Component io_uring_ring_buffer enforces deterministic state transition invariant 062 at stage S0",
+    "failure_action": "DENY_VDBE_STEP",
+    "rule_code": "P600-R0-062",
+    "target_component": "io_uring_ring_buffer"
+  },
+  "leaf_digest": "fe0f977a2c4dc9143bbe6bb2f46cbfe4eb96984d7934b3e71c1e76f6be71b5ac",
+  "node_id": "P600-N062",
+  "node_index": 62,
+  "plane_id": 0,
+  "plane_name": "KERNEL_SUBSTRATE_AND_IPC",
+  "schema_version": "1.0.0",
+  "title": "KERNEL_SUBSTRATE_AND_IPC Invariant Check #62",
+  "verification_vector": {
+    "expected_outcome": "ACK_INVARIANT_0_062",
+    "input_payload": "vec://kernel_substrate_and_ipc/probe_062",
+    "max_latency_us": 1180
+  }
+}
