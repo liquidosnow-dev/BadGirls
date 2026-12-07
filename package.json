@@ -14,6 +14,8 @@
     "test": "tsx --test src/domain/*.test.ts src/lib/*.test.ts src/tests/*.test.ts",
     "test:parity": "python3 tests/test_parity.py && python3 tests/test_python_hardening.py",
     "test:chaos": "tsx scripts/chaos_runner.ts --seed=42 --timeout-ms=8000 --max-cases=120",
+    "preaudit:protocol600": "python3 scripts/protocol600_pre_audit.py",
+    "test:protocol600-tamper": "python3 tamper_harness.py --repo . --source git",
     "ci": "npm run lint && npm run build && npm run test && npm run test:parity && npm run test:chaos"
   },
   "dependencies": {

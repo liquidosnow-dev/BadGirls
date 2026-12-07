@@ -14,8 +14,27 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  protocol600-pre-audit:
+    name: Protocol 600 evidence compliance
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out full candidate history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate Protocol 600 evidence contract
+        run: python3 scripts/protocol600_pre_audit.py
+      - name: Run committed-HEAD tamper rejection harness
+        run: python3 tamper_harness.py --repo . --source git
+
   candidate-ci:
     name: Locked lint, build, tests, parity, and chaos
+    needs: protocol600-pre-audit
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
