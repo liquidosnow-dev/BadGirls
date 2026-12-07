@@ -27,6 +27,8 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Set up Rust
+        uses: dtolnay/rust-toolchain@stable
       - name: Validate Protocol 600 evidence contract
         run: python3 scripts/protocol600_pre_audit.py
       - name: Run committed-HEAD tamper rejection harness

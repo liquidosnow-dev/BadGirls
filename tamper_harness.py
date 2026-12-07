@@ -12,7 +12,9 @@ material. Neither mode modifies the repository.
 from __future__ import annotations
 
 import argparse
+import errno
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -35,6 +37,31 @@ def print_result(label: str, proc: subprocess.CompletedProcess[str]) -> None:
         print(proc.stdout.rstrip())
     if proc.stderr:
         print(proc.stderr.rstrip(), file=sys.stderr)
+
+
+def run_rust_verifier(workspace: Path) -> subprocess.CompletedProcess[str]:
+    command = ["./bin/gate6_verifier", "--workspace", str(workspace)]
+    try:
+        return run(command, workspace)
+    except OSError as exc:
+        if exc.errno != errno.ENOEXEC:
+            raise
+        rustc = shutil.which("rustc")
+        if not rustc:
+            raise RuntimeError(
+                "prebuilt Rust verifier is not executable on this runner and rustc is unavailable"
+            ) from exc
+        rebuilt = workspace / "bin" / "gate6_verifier-ci"
+        print("Prebuilt verifier is incompatible with this runner; rebuilding rust/gate6_verifier.rs")
+        build = run(
+            [rustc, "--edition=2021", "rust/gate6_verifier.rs", "-O", "-o", str(rebuilt)],
+            workspace,
+        )
+        if build.returncode:
+            raise RuntimeError(
+                f"portable Rust verifier rebuild failed (rc={build.returncode}): {build.stderr.strip()}"
+            )
+        return run([str(rebuilt), "--workspace", str(workspace)], workspace)
 
 
 def materialize(repo: Path, source: str, destination: Path) -> None:
@@ -91,14 +118,14 @@ def main() -> int:
             py = run(
                 [sys.executable, "python/attestation_fsm.py"],
                 workspace,
-                {**__import__("os").environ, "P600_WORKSPACE": str(workspace)},
+                {**os.environ, "P600_WORKSPACE": str(workspace)},
             )
             print_result("Python FSM expected rejection", py)
             if py.returncode == 0:
                 print("ERROR: Python verifier accepted the tampered corpus", file=sys.stderr)
                 return 1
 
-            rust = run(["./bin/gate6_verifier", "--workspace", str(workspace)], workspace)
+            rust = run_rust_verifier(workspace)
             print_result("Rust verifier expected rejection", rust)
             if rust.returncode == 0:
                 print("ERROR: Rust verifier accepted the tampered corpus", file=sys.stderr)
