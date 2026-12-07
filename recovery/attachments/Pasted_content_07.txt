@@ -1,0 +1,310 @@
+FOUNDER EXECUTION ORDER
+
+BAD GIRLS / LIQUID OS — WAVE 4
+
+PRODUCTION READINESS ENGINEERING, REPAIR & RELEASE CANDIDATE
+
+Authority: Founder / Single Origin Authority
+Repository: liquidosnow-dev/BadGirls
+Baseline: 10d08ce92c4245a2f5a4971f3100f8d68086e42f
+Primary objective: Resolve the production-readiness blockers documented in the unified release dossier and deliver a reproducible, independently verifiable release candidate.
+
+1. EXECUTION AUTHORITY
+
+The Wave 3 read-only investigation phase is complete according to the supplied execution record.
+
+Transition to implementation.
+
+You are authorized to:
+
+* Create isolated repair branches and worktrees.
+* Delegate independent investigations, implementation and verification to your available subprocesses.
+* Modify source code on those branches.
+* Repair tests, workflows, documentation and build configurations.
+* Execute local and hosted CI.
+* Create pull requests containing completed work and evidence.
+* Prepare a production release candidate without publishing or deploying it.
+
+You are NOT authorized to:
+
+* Push directly to main.
+* Merge into production.
+* Publish or deploy a release.
+* Change credentials, secrets or key custody.
+* Perform destructive operations or irreversible migrations.
+* Declare production acceptance on the Founder’s behalf.
+
+2. SUBAGENT ORCHESTRATION
+
+First enumerate all available Manus subprocesses, agent types, execution limits and delegation capabilities.
+
+Launch at least eight independently accountable workstreams. Use parallel execution for independent work. Serialize shared-file mutations and require independent review.
+
+Every worker must return:
+
+* Assigned objective.
+* Files inspected.
+* Files changed.
+* Commands actually executed.
+* Test outputs.
+* Evidence locations and hashes.
+* Remaining blockers.
+* Commit or branch reference.
+
+Do not report a worker as activated unless its execution record exists.
+
+3. EIGHT MANDATORY WORKSTREAMS
+
+W4-01 — WEBGL CONTEXT-LOSS RESILIENCE
+
+Implement and verify actual renderer recovery.
+
+Requirements:
+
+* Induce controlled WebGL context loss using WEBGL_lose_context where supported.
+* Verify context-loss event handling.
+* Recreate programs, shaders, buffers, VAOs, textures and frame resources.
+* Recompile and relink shaders.
+* Re-upload the generated scene texture.
+* Restore optical controls and material state.
+* Resume rendering.
+* Test repeated loss/restoration cycles.
+* Verify cleanup and disposal.
+* Preserve failures and unsupported environments as separate results.
+
+Deliver:
+
+* Automated browser regression tests.
+* Reproducible test instructions.
+* Before/after evidence.
+* Resource reconstruction traces.
+* Explicit PASS/FAIL/NOT RUN results.
+
+Do not treat event-listener registration as proof of resilience.
+
+W4-02 — FLUTTER, MOBILE AND NATIVE RUNTIME
+
+Recover and establish the authoritative Flutter project boundary.
+
+Inspect the supplied Dart archive and existing repository sources before implementing.
+
+Requirements:
+
+* Recover or establish pubspec.yaml and a locked dependency graph.
+* Establish the authoritative Flutter directory structure.
+* Verify Drift schemas, migrations and DAOs.
+* Implement and test encrypted persistence.
+* Establish C++/llama.cpp or LiteRT-LM integration and FFI contracts.
+* Verify native library loading and ABI compatibility.
+* Recover or provision legitimate model artifacts with provenance.
+* Eliminate synthetic inference and prompt-word streaming masquerading as model execution.
+* Build Android and iOS artifacts where supported.
+* Run physical-device tests.
+
+If authoritative source material is unavailable, create a precise recovery requirement. Do not fabricate historical code or silently substitute a different implementation.
+
+W4-03 — PROTOCOL 600 RECOVERY AND OPERATIONALIZATION
+
+Recover the original Protocol 600 source corpus.
+
+Requirements:
+
+* Locate original six-cycle and four-pillar source material.
+* Recover attributable node-level records.
+* Recover typed AST/schema definitions.
+* Recover original formulas and numerical inputs.
+* Recover Firecrawl compaction inputs, outputs and execution logs.
+* Reconcile node identities and source lineage.
+* Preserve original bytes and SHA-256 hashes.
+* Validate the claimed 600-node structure against recovered records.
+* Build deterministic validation and integrity checks.
+
+The existing taxonomy records zero observed nodes. Do not populate it with invented records merely to reach 600.
+
+If recovery is incomplete, preserve the missing-source register and report the exact recoverable count.
+
+Protocol 600 must become an executable, inspectable specification—not a decorative count or a generated summary.
+
+W4-04 — CRYPTOGRAPHIC TRUST AND ATTESTATION
+
+Complete the production trust boundary.
+
+Requirements:
+
+* Establish an independently verifiable public-key trust anchor.
+* Define key custody, rotation, revocation and recovery.
+* Verify Ed25519 implementations against independent known-answer tests.
+* Verify canonical JCS serialization and cross-runtime parity.
+* Establish durable append-only ledger behavior.
+* Verify Merkle root construction and independent root validation.
+* Test tampering, replay, missing keys, expired evidence and signature substitution.
+* Ensure unsigned or unverifiable records cannot become L5_VERIFIED.
+* Produce release-signature verification procedures.
+
+Do not generate a fake trust anchor or certify a key whose custody and origin are unknown.
+
+W4-05 — HOSTED CI AND BUILD REPRODUCIBILITY
+
+Inspect the current GitHub Actions configuration and actual execution history.
+
+Requirements:
+
+* Diagnose failed run 46516517776 and any subsequent runs.
+* Identify whether zero-job failures are caused by workflow syntax, event configuration, branch filters or another condition.
+* Verify push and pull-request triggers.
+* Ensure required jobs execute rather than silently skip.
+* Test Bun installation, frozen-lockfile installation, lint, build, unit, parity and chaos suites.
+* Make Flutter validation explicit: PASS, BLOCKED or NOT RUN.
+* Retain actual job logs and check-run identifiers.
+* Establish branch-protection and required-check recommendations.
+
+Run the workflow on a dedicated repair branch through a pull request.
+
+A successful local test is not hosted CI acceptance.
+
+W4-06 — CROSS-BROWSER AND PERFORMANCE QUALIFICATION
+
+Expand runtime coverage beyond desktop Chromium.
+
+Test available environments:
+
+* Chromium.
+* Firefox.
+* Safari/WebKit.
+* Android Chrome.
+* iOS Safari.
+* Physical GPU devices where accessible.
+
+Capture:
+
+* WebGL version and extensions.
+* Shader precision and capability limits.
+* GPU/runtime information where legitimately exposed.
+* Frame-time distributions.
+* Memory/resource behavior.
+* Context-loss outcomes.
+* Reduced-motion and reduced-transparency behavior.
+* Graceful CSS fallback.
+
+Do not claim 120 FPS, mobile compatibility or hardware support without measured evidence.
+
+W4-07 — SECURITY, DEPENDENCIES AND ENTERPRISE HARDENING
+
+Perform a complete application security and supply-chain review.
+
+Requirements:
+
+* Inspect all dependency declarations and lockfiles.
+* Identify vulnerabilities, abandoned dependencies and license risks.
+* Scan for exposed credentials and secrets.
+* Review authentication, authorization and session boundaries.
+* Review network egress and offline behavior.
+* Review file access, input validation and unsafe rendering.
+* Generate an SBOM.
+* Bind build provenance to the exact source commit.
+* Add regression tests for identified security defects.
+* Verify that offline operation does not silently invoke external providers.
+
+Do not transmit credentials or secrets to external services.
+
+W4-08 — INDEPENDENT RELEASE RED TEAM
+
+This worker must not certify its own implementation.
+
+Independently inspect all seven workstreams.
+
+Requirements:
+
+* Reproduce critical build and test commands.
+* Inspect actual source diffs.
+* Challenge claimed test coverage.
+* Search for simulated success paths and hardcoded PASS results.
+* Verify artifact hashes.
+* Verify release signatures independently.
+* Confirm that the production UI cannot override cryptographic evidence state.
+* Reconcile the release dossier against actual commit history.
+* Identify unsupported claims and remaining failure modes.
+
+Issue a separate acceptance matrix.
+
+4. EXECUTION PROTOCOL
+
+Apply Protocol 600 governance and preserve the evidence hierarchy.
+
+Maximum three atomic execution steps per execution turn.
+
+At each checkpoint:
+
+1. Record current state and commit.
+2. Persist completed work and evidence.
+3. Record blockers and next actions.
+4. Hand off a compact, machine-readable continuation record.
+
+Use persistent task state rather than repeatedly reconstructing project context.
+
+Preserve source provenance and original bytes.
+
+Separate:
+
+* Implemented.
+* Executed.
+* Independently verified.
+* Not run.
+* Unknown.
+* Blocked.
+
+Never upgrade an evidence state without new evidence.
+
+5. REQUIRED PRODUCTION DELIVERABLES
+
+Create a versioned recovery/wave4/ evidence package containing:
+
+1. EXECUTION_LEDGER.md
+2. SUBAGENT_ROSTER.md
+3. PROTOCOL600_RECOVERY_REPORT.md
+4. WEBGL_RESILIENCE_ACCEPTANCE.md
+5. FLUTTER_NATIVE_ACCEPTANCE.md
+6. CRYPTO_TRUST_ACCEPTANCE.md
+7. HOSTED_CI_ACCEPTANCE.md
+8. BROWSER_DEVICE_MATRIX.md
+9. SECURITY_SUPPLY_CHAIN_REPORT.md
+10. INDEPENDENT_RED_TEAM_REPORT.md
+11. RELEASE_ACCEPTANCE_MATRIX.md
+12. FINAL_RELEASE_DOSSIER.md
+
+Include machine-readable JSON evidence and SHA-256 manifests where appropriate.
+
+Refresh all stale commit references and provenance metadata against the actual final candidate commit.
+
+6. RELEASE ACCEPTANCE GATES
+
+Production readiness requires:
+
+* WebGL context restoration independently verified.
+* Flutter/native scope either fully built and verified or formally excluded from the release.
+* Protocol 600 recovered and validated, or explicitly excluded from the release specification.
+* Cryptographic trust anchoring independently verified.
+* Hosted CI producing genuine jobs, logs and successful checks.
+* Security and dependency review completed.
+* Browser/device support claims supported by actual tests.
+* Reproducible build instructions.
+* Artifact manifest and provenance.
+* Rollback and incident-response procedures.
+* Independent red-team acceptance.
+* Founder review and explicit release authorization.
+
+A scope reduction must be documented, not silently used to bypass an acceptance gate.
+
+7. FINAL COMMAND
+
+EXECUTE THE REPAIRS.
+
+Do not return another proposal explaining how the repairs could be performed.
+
+Use your subprocesses. Inspect the existing source. Implement the fixes. Run the tests. Produce the evidence. Create isolated branches and pull requests.
+
+When a blocker depends on missing historical material or Founder-controlled authority, identify the exact dependency and continue all independent work.
+
+Return a release candidate with a truthful PASS/FAIL/BLOCKED/NOT RUN matrix.
+
+The target is a production-grade, reproducible, inspectable release candidate. The Founder retains final release authority.

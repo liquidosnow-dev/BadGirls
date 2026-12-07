@@ -1,5 +1,7 @@
 import { LIQUID_GLASS_FRAGMENT_SHADER, LIQUID_GLASS_VERTEX_SHADER } from './shaders';
 
+const SOURCE_COMMIT = import.meta.env?.VITE_SOURCE_COMMIT || 'unknown';
+
 export type RuntimeEvidenceState = 'verified' | 'active' | 'stale' | 'failed' | 'unverified' | 'unknown';
 
 export interface RuntimeEvidence {
@@ -36,7 +38,7 @@ const UNKNOWN_EVIDENCE: RuntimeEvidence = {
   frameTimeMs: null,
   contextEvents: [],
   diagnostics: [],
-  sourceCommit: '4c2b42dffaf915479208077cc4db29e99831e676',
+  sourceCommit: SOURCE_COMMIT,
   shaderDigest: null,
 };
 

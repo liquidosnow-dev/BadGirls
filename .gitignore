@@ -1,6 +1,10 @@
 node_modules/
 build/
 dist/
+server.js
+**/__pycache__/
+liquidos-kernel/target/
+crates/orchestrator/target/
 coverage/
 .DS_Store
 *.log

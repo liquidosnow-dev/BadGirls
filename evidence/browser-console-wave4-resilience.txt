@@ -1,0 +1,17 @@
+Wave 4 WebGL resilience browser verification
+Recorded: 2026-11-30T21:48:45Z–2026-11-30T21:49:04Z
+Route: http://127.0.0.1:3001/
+Execution commit displayed by runtime: ec18007dbff55cbba483aeab766299da07c57b4d
+
+Controlled browser test:
+- Browser: Chromium sandbox browser.
+- Canvas: live HTML canvas, 536 x 334.
+- Extension: WEBGL_lose_context available.
+- Three consecutive cycles executed.
+- Cycle 1: loss observed; resources reconstructed; active rendering; shader passed; link passed; waiting overlay absent.
+- Cycle 2: loss observed; resources reconstructed; active rendering; shader passed; link passed; waiting overlay absent.
+- Cycle 3: loss observed; resources reconstructed; active rendering; shader passed; link passed; waiting overlay absent.
+- Final UI: WebGL2 available, shader passed, link passed, renderer WebKit WebGL, source commit ec18007dbff5, diagnostic “WebGL context restored; resources reconstructed”.
+- Final frame telemetry: 50.4 ms observed.
+
+This is a desktop Chromium sandbox result. It does not establish mobile, physical-GPU, cross-browser, or production-release acceptance.

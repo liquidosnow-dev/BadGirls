@@ -1,0 +1,25 @@
+{
+  "depends_on": [
+    "P600-N246",
+    "P600-N255"
+  ],
+  "fsm_stage": "S2",
+  "invariant_spec": {
+    "assertion": "Component rfc8785_jcs_canonicalizer enforces deterministic state transition invariant 056 at stage S2",
+    "failure_action": "HALT_AND_ROLLBACK",
+    "rule_code": "P600-R2-056",
+    "target_component": "rfc8785_jcs_canonicalizer"
+  },
+  "leaf_digest": "75f82d6ba8408e68f8d5ccc417714e5a4f1bf3ea2fd6a098280fa46c9fd00906",
+  "node_id": "P600-N256",
+  "node_index": 256,
+  "plane_id": 2,
+  "plane_name": "CRYPTO_JCS_AND_ATTESTATION",
+  "schema_version": "1.0.0",
+  "title": "CRYPTO_JCS_AND_ATTESTATION Invariant Check #56",
+  "verification_vector": {
+    "expected_outcome": "ACK_INVARIANT_2_056",
+    "input_payload": "vec://crypto_jcs_and_attestation/probe_056",
+    "max_latency_us": 1090
+  }
+}

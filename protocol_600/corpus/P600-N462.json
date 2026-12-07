@@ -1,0 +1,25 @@
+{
+  "depends_on": [
+    "P600-N452",
+    "P600-N461"
+  ],
+  "fsm_stage": "S4",
+  "invariant_spec": {
+    "assertion": "Component mcp_egress_policy_proxy enforces deterministic state transition invariant 062 at stage S4",
+    "failure_action": "DENY_VDBE_STEP",
+    "rule_code": "P600-R4-062",
+    "target_component": "mcp_egress_policy_proxy"
+  },
+  "leaf_digest": "29fab9ec8adfc3addab46ceba4020422cd661104bc6f2fb800a1658d7e8e9d80",
+  "node_id": "P600-N462",
+  "node_index": 462,
+  "plane_id": 4,
+  "plane_name": "MCP_ROUTER_AND_EGRESS_PROXY",
+  "schema_version": "1.0.0",
+  "title": "MCP_ROUTER_AND_EGRESS_PROXY Invariant Check #62",
+  "verification_vector": {
+    "expected_outcome": "ACK_INVARIANT_4_062",
+    "input_payload": "vec://mcp_router_and_egress_proxy/probe_062",
+    "max_latency_us": 1180
+  }
+}

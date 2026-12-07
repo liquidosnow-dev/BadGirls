@@ -1,0 +1,13 @@
+[package]
+name = "orchestrator"
+version = "0.1.0"
+edition = "2021"
+build = "build.rs"
+
+[lib]
+name = "orchestrator"
+path = "src/lib.rs"
+
+[[bin]]
+name = "orchestrator_boot_guard"
+path = "src/main.rs"

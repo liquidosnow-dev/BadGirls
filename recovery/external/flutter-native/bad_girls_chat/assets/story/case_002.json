@@ -1,0 +1,172 @@
+{
+  "case": {
+    "id": "case_002",
+    "title": "The Glass Alibi",
+    "subtitle": "Case File 002",
+    "synopsis": "A memory broker swears she was on camera all night. The camera swears otherwise.",
+    "entryNodeId": "c2_n00",
+    "orderIndex": 2,
+    "isUnlocked": true
+  },
+  "clues": [
+    {
+      "id": "c2_k01",
+      "caseId": "case_002",
+      "title": "Timestamp Tear",
+      "body": "Three frames missing from the club camera. The gap is too clean to be an accident."
+    },
+    {
+      "id": "c2_k02",
+      "caseId": "case_002",
+      "title": "Broker's Knock Code",
+      "body": "The broker taps a rhythm on the table: two short, one long. Backdoor slang for 'I was paid to forget.'"
+    },
+    {
+      "id": "c2_k03",
+      "caseId": "case_002",
+      "title": "Vanity Mirror Shard",
+      "body": "A shard from a smart mirror, still caching a reflection from 02:14 AM."
+    }
+  ],
+  "nodes": [
+    {
+      "id": "c2_n00",
+      "caseId": "case_002",
+      "kind": "narrator",
+      "speaker": "NARRATOR",
+      "text": "The club is called MIRRORWORK. Its owner, ILYA, says the memory broker never left the VIP glass box. The camera agrees. Your gut does not.",
+      "choices": [
+        {
+          "id": "c2_e00a",
+          "text": "Inspect the club camera loop",
+          "targetNodeId": "c2_n01"
+        },
+        {
+          "id": "c2_e00b",
+          "text": "Interview Ilya first",
+          "targetNodeId": "c2_n02"
+        }
+      ]
+    },
+    {
+      "id": "c2_n01",
+      "caseId": "case_002",
+      "kind": "system",
+      "speaker": "SLATE",
+      "text": "FRAME AUDIT: the 02:12 to 02:13 loop splices at the millisecond layer. Someone paid for a very precise erasure.",
+      "grantsClueIds": [
+        "c2_k01"
+      ],
+      "choices": [
+        {
+          "id": "c2_e01a",
+          "text": "Confront Ilya with the timestamp tear",
+          "targetNodeId": "c2_n03",
+          "requiresClueIds": [
+            "c2_k01"
+          ]
+        },
+        {
+          "id": "c2_e01b",
+          "text": "Sweep the VIP glass box",
+          "targetNodeId": "c2_n04"
+        }
+      ]
+    },
+    {
+      "id": "c2_n02",
+      "caseId": "case_002",
+      "kind": "character",
+      "speaker": "ILYA",
+      "text": "Detective. Everyone in my club is on camera. Everyone. Especially the ones who pay extra not to be.",
+      "choices": [
+        {
+          "id": "c2_e02a",
+          "text": "Note the slip: 'pay extra'",
+          "targetNodeId": "c2_n03",
+          "trustDelta": 1
+        },
+        {
+          "id": "c2_e02b",
+          "text": "Audit the camera loop anyway",
+          "targetNodeId": "c2_n01"
+        }
+      ]
+    },
+    {
+      "id": "c2_n03",
+      "caseId": "case_002",
+      "kind": "character",
+      "speaker": "ILYA",
+      "text": "...Three frames. So the broker bought a hole in my own house. That is an insult with a price. Search the glass box. I will light it myself.",
+      "grantsClueIds": [
+        "c2_k02"
+      ],
+      "choices": [
+        {
+          "id": "c2_e03a",
+          "text": "Sweep the VIP glass box",
+          "targetNodeId": "c2_n04",
+          "requiresClueIds": [
+            "c2_k02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c2_n04",
+      "caseId": "case_002",
+      "kind": "narrator",
+      "speaker": "NARRATOR",
+      "text": "Under the VIP sofa: a shard of smart mirror, still warm, still dreaming. It caught a reflection the cameras never did.",
+      "grantsClueIds": [
+        "c2_k03"
+      ],
+      "choices": [
+        {
+          "id": "c2_e04a",
+          "text": "Replay the cached reflection",
+          "targetNodeId": "c2_n05",
+          "requiresClueIds": [
+            "c2_k03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c2_n05",
+      "caseId": "case_002",
+      "kind": "system",
+      "speaker": "SLATE",
+      "text": "REFLECTION RECOVERED: the broker left at 02:14 through the service mirror. Destination tag: HALLOWAY PIER.",
+      "choices": [
+        {
+          "id": "c2_e05a",
+          "text": "Close the file quietly",
+          "targetNodeId": "c2_end_a"
+        },
+        {
+          "id": "c2_e05b",
+          "text": "Cross-file with Case 001",
+          "targetNodeId": "c2_end_b"
+        }
+      ]
+    },
+    {
+      "id": "c2_end_a",
+      "caseId": "case_002",
+      "kind": "terminal",
+      "speaker": "NARRATOR",
+      "text": "ENDING A \u2014 PAID IN FULL. The broker's alibi dissolves. Ilya burns the mirror. The club keeps its music, and you keep your fee.",
+      "isTerminal": true
+    },
+    {
+      "id": "c2_end_b",
+      "caseId": "case_002",
+      "kind": "terminal",
+      "speaker": "NARRATOR",
+      "text": "ENDING B \u2014 THREADS CONVERGE. Halloway Pier again. Whoever erased three frames of a club camera is the same hand that buried the heron. The real case has just begun.",
+      "isTerminal": true
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "depends_on": [
+    "P600-N481",
+    "P600-N490"
+  ],
+  "fsm_stage": "S4",
+  "invariant_spec": {
+    "assertion": "Component mcp_egress_policy_proxy enforces deterministic state transition invariant 091 at stage S4",
+    "failure_action": "QUARANTINE_SLOT",
+    "rule_code": "P600-R4-091",
+    "target_component": "mcp_egress_policy_proxy"
+  },
+  "leaf_digest": "3d4eec47daa8a7e03734ece99ee512944ad8f0b6ba1d0c77a23ca2d8b5f17e58",
+  "node_id": "P600-N491",
+  "node_index": 491,
+  "plane_id": 4,
+  "plane_name": "MCP_ROUTER_AND_EGRESS_PROXY",
+  "schema_version": "1.0.0",
+  "title": "MCP_ROUTER_AND_EGRESS_PROXY Invariant Check #91",
+  "verification_vector": {
+    "expected_outcome": "ACK_INVARIANT_4_091",
+    "input_payload": "vec://mcp_router_and_egress_proxy/probe_091",
+    "max_latency_us": 1615
+  }
+}

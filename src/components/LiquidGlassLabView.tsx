@@ -86,12 +86,26 @@ export function LiquidGlassLabView() {
     };
     const onContextLost = (event: Event) => {
       event.preventDefault();
+      rendererRef.current?.stop();
       setEvidence((current) => ({ ...current, state: 'failed', contextEvents: [...current.contextEvents, 'lost'], diagnostics: [...current.diagnostics, 'WebGL context lost'] }));
       setRendering(false);
     };
     const onContextRestored = () => {
-      setEvidence((current) => ({ ...current, state: 'unknown', contextEvents: [...current.contextEvents, 'restored'], diagnostics: [...current.diagnostics, 'WebGL context restored; rerun required'] }));
-      setRendering(false);
+      const renderer = rendererRef.current;
+      try {
+        renderer?.restoreContext();
+        setEvidence((current) => ({ ...current, state: 'unknown', contextEvents: [...current.contextEvents, 'restored'], diagnostics: [...current.diagnostics, 'WebGL context restored; resources reconstructed'] }));
+        setRendering(Boolean(renderer));
+        void probeLiquidGlassRuntime(canvas).then((probe) => {
+          if (disposed) return;
+          setEvidence((current) => ({ ...probe, contextEvents: [...current.contextEvents, 'lost', 'restored'], diagnostics: [...probe.diagnostics, 'WebGL context restored; resources reconstructed'] }));
+          setRendering(probe.state === 'verified');
+          if (probe.state === 'verified') renderer?.start();
+        });
+      } catch (error) {
+        setEvidence((current) => ({ ...current, state: 'failed', contextEvents: [...current.contextEvents, 'restored'], diagnostics: [...current.diagnostics, error instanceof Error ? error.message : String(error)] }));
+        setRendering(false);
+      }
     };
     canvas.addEventListener('pointermove', onPointerMove);
     canvas.addEventListener('webglcontextlost', onContextLost);

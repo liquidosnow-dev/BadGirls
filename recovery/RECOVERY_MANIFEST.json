@@ -1,7 +1,7 @@
 {
   "scope": {
     "project": "liquidosnow-dev/BadGirls",
-    "checkout": "/tmp/BadGirls-independent",
+    "checkout": "/tmp/BadGirls-wave3-repair",
     "baseline_commit": "4c2b42dffaf915479208077cc4db29e99831e676",
     "accessible_attachment_count": 6,
     "pagination": "not available in this sandbox continuation; attachment and inherited summary scope only",
@@ -9,7 +9,12 @@
       "complete prior conversation history",
       "any external DeepSeek project history not present in this task",
       "Protocol 600 source corpus beyond Pasted_content_03.txt"
-    ]
+    ],
+    "repair_commit": "ec18007dbff55cbba483aeab766299da07c57b4d",
+    "package_commit": "10d08ce92c4245a2f5a4971f3100f8d68086e42f",
+    "evidence_status": "Wave 4 committed WebGL resilience evidence supersedes prior NOT RUN resilience status for Chromium sandbox only",
+    "execution_commit": "ec18007dbff55cbba483aeab766299da07c57b4d",
+    "package_head": "f962d31cf296a0693a3aae23103f61afdc251eb7"
   },
   "counts": {
     "checkout_files": 79,
@@ -21,8 +26,8 @@
     "configs": 6,
     "interfaces": 0,
     "dependencies_declared": 0,
-    "attachment_unique_paths": 6,
-    "attachment_occurrences": 6
+    "attachment_unique_paths": 7,
+    "attachment_occurrences": 7
   },
   "attachment_records": [
     {
@@ -78,6 +83,15 @@
       "status": "copied and content-audited; not imported into checkout",
       "size": 21138,
       "sha256": "aff1b28b4d23dc3c581c83f542b6237198c510ce6f454bb907826ebcbca12918"
+    },
+    {
+      "original_path": "/home/ubuntu/upload/Pasted_content_07.txt",
+      "packaged_reference": "attachments/Pasted_content_07.txt",
+      "occurrence_count": 1,
+      "provenance": "external copied",
+      "status": "Founder execution order copied and byte-hashed",
+      "size": 11028,
+      "sha256": "c94675ac6d05c88c391d640a6ba3d886a4f10abb6b6bb12947ea158919cd71a7"
     }
   ],
   "current_source_files": [
@@ -646,7 +660,14 @@
     "mobile/physical-device runtime evidence absent",
     "historical source bytes and CI artifacts not fully recoverable from this continuation",
     "Wave 2 seven-workstream reports and acceptance matrix were not present before this update; newly added reports classify their status without fabricating missing evidence",
-    "Supplied Dart artifact has a pubspec and seven embedded file sections but remains a pasted, unbuilt artifact with simulated/fallback paths and no lockfile, native build, or test output"
+    "Supplied Dart artifact has a pubspec and seven embedded file sections but remains a pasted, unbuilt artifact with simulated/fallback paths and no lockfile, native build, or test output",
+    "Wave 3 repair branch is committed locally but not yet pushed; main remains inspection-only",
+    "Fresh browser record captures source commit and live controls, but extensions/capability limits remain unknown",
+    "Prior 4c2b42d runtime evidence is retained as superseded historical evidence",
+    "Hosted CI repair-branch run 46516517776 failed with zero jobs and unavailable logs; local CI pass is not hosted CI acceptance",
+    "Wave 4 independent worker delegation is BLOCKED by session creditNotEnough; no worker reports or independent worker commits exist",
+    "WebGL resilience is PASS only for three Chromium sandbox cycles; cross-browser/device, memory-pressure, and mount/unmount cleanup remain unverified",
+    "Hosted CI run 46520759798 still failed with zero jobs after trigger repair; hosted acceptance remains FAIL"
   ],
-  "recovery_verdict": "partial-evidence-backed-recovery-not-complete"
+  "recovery_verdict": "partial-evidence-backed-recovery-not-complete-wave4-webgl-resilience-verified-locally"
 }

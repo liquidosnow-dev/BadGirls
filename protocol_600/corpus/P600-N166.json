@@ -1,0 +1,25 @@
+{
+  "depends_on": [
+    "P600-N156",
+    "P600-N165"
+  ],
+  "fsm_stage": "S1",
+  "invariant_spec": {
+    "assertion": "Component sqlite_vdbe_authorizer enforces deterministic state transition invariant 066 at stage S1",
+    "failure_action": "DENY_VDBE_STEP",
+    "rule_code": "P600-R1-066",
+    "target_component": "sqlite_vdbe_authorizer"
+  },
+  "leaf_digest": "8fe531333cbcecb6565479bf837a181e58cb3e27e26f784e293ae6980094aea5",
+  "node_id": "P600-N166",
+  "node_index": 166,
+  "plane_id": 1,
+  "plane_name": "MERCURY_VAULT_AND_VDBE",
+  "schema_version": "1.0.0",
+  "title": "MERCURY_VAULT_AND_VDBE Invariant Check #66",
+  "verification_vector": {
+    "expected_outcome": "ACK_INVARIANT_1_066",
+    "input_payload": "vec://mercury_vault_and_vdbe/probe_066",
+    "max_latency_us": 1240
+  }
+}

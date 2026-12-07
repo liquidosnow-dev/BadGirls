@@ -85,6 +85,7 @@ export default function App() {
       let signatureHex = leafHash;
       let publicKeyHex = 'local_offline_session';
       let signedMessage = leafHash;
+      let attested = false;
       try {
         const nonce =
           typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
@@ -101,6 +102,7 @@ export default function App() {
           signatureHex = data.signatureHex;
           publicKeyHex = data.publicKeyHex;
           signedMessage = data.signedMessage || leafHash;
+          attested = true;
         }
       } catch {
         // Offline fallback keeps local deterministic digest
@@ -117,7 +119,7 @@ export default function App() {
           signedMessage,
           signatureHex,
           publicKeyHex,
-          stage: 'L5_VERIFIED',
+          stage: attested ? 'L4_CRYPTO_ATTESTED' : 'L2_SANDBOX_MUTATED',
           timestampIso,
         };
         return [...prev, nextEntry];
@@ -154,6 +156,7 @@ export default function App() {
         let signatureHex = leafHash;
         let publicKeyHex = 'session_key';
         let signedMessage = leafHash;
+        let attested = false;
         try {
           const nonce =
             typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
@@ -170,6 +173,7 @@ export default function App() {
             signatureHex = d.signatureHex;
             publicKeyHex = d.publicKeyHex;
             signedMessage = d.signedMessage || leafHash;
+            attested = true;
           }
         } catch {
           // ignore if offline
@@ -184,7 +188,7 @@ export default function App() {
           signedMessage,
           signatureHex,
           publicKeyHex,
-          stage: 'L5_VERIFIED',
+          stage: attested ? 'L4_CRYPTO_ATTESTED' : 'L2_SANDBOX_MUTATED',
           timestampIso: new Date().toISOString(),
         });
       }
