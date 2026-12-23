@@ -7,7 +7,7 @@ import { GoogleGenAI, ThinkingLevel, Type } from '@google/genai';
 import { AttestationKeyRing, AttestationReplayGuard } from './src/domain/attestation';
 import { validateGenUIPayload, validateSafeUri } from './src/domain/genUiCatalog';
 import {
-  scrubSecrets as sharedScrubSecrets,
+  scrubSecrets,
   validateByokKeyFormat,
 } from './src/lib/byokVault';
 
@@ -70,10 +70,6 @@ type ByokRequest = express.Request & {
   byokOpenKey?: string;
   mercurysiBrainId?: string;
 };
-
-function scrubSecrets(text: string): string {
-  return sharedScrubSecrets(text);
-}
 
 function getAiClient(req?: express.Request): GoogleGenAI {
   const userKey = (req as ByokRequest | undefined)?.byokGeminiKey;
@@ -255,7 +251,7 @@ async function createApp() {
     next();
   };
 
-  app.use(express.json({ limit: '35mb' }));
+  // Validate BYOK headers before parsing any request body.
   app.use((req, res, next) => {
     const byokReq = req as ByokRequest;
     const gKey = req.header('x-byok-gemini-key');
@@ -292,9 +288,14 @@ async function createApp() {
     next();
   });
 
-  app.use('/api/attestation/', createRateLimiter(60_000, 120));
-  app.use('/api/gemini/', concurrencyGuard, createRateLimiter(60_000, 40));
-  app.use('/api/mercurysi/', concurrencyGuard, createRateLimiter(60_000, 40));
+  // Parse JSON only on API routes, with route-specific size caps.
+  const attestationJson = express.json({ limit: '16kb' });
+  const geminiJson = express.json({ limit: '35mb' });
+  const teardownJson = express.json({ limit: '1mb' });
+
+  app.use('/api/attestation/', createRateLimiter(60_000, 120), attestationJson);
+  app.use('/api/gemini/', concurrencyGuard, createRateLimiter(60_000, 40), geminiJson);
+  app.use('/api/mercurysi/', concurrencyGuard, createRateLimiter(60_000, 40), teardownJson);
 
   app.get('/api/health', (req, res) => {
     const byokReq = req as ByokRequest;

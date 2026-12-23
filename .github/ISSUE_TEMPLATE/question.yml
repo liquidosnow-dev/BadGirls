@@ -1,0 +1,37 @@
+name: Question
+description: Ask about setup, usage, or behavior.
+title: "[Question]: "
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not include API keys, credentials, or personal data.
+        For security vulnerabilities, use the private report link on the previous page instead.
+  - type: textarea
+    id: question
+    attributes:
+      label: Question
+      description: What are you trying to do, and where are you stuck?
+    validations:
+      required: true
+  - type: textarea
+    id: tried
+    attributes:
+      label: What Have You Tried?
+      description: Commands, docs, or settings you already checked.
+  - type: input
+    id: runtime
+    attributes:
+      label: Runtime
+      description: Bun, Node.js, Python, browser, and OS versions.
+      placeholder: "Bun 1.5.0, Node.js 22, Python 3.12, Chromium, Ubuntu 24.04"
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I searched existing issues and docs and did not find an answer.
+          required: true
+        - label: I removed secrets, API keys, and private data from this question.
+          required: true

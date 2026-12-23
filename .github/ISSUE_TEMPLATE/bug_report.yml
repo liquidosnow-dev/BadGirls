@@ -1,0 +1,66 @@
+name: Bug Report
+description: Report a bug so it can be reproduced and fixed.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug. Do not include API keys, credentials, or personal data.
+        For security vulnerabilities, use the private report link on the previous page instead.
+  - type: textarea
+    id: description
+    attributes:
+      label: Bug Description
+      description: What went wrong, and what did you expect instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      placeholder: |
+        1. Run `bun run dev`
+        2. Open ...
+        3. See error
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Story Engine and Blueprint
+        - Attestation and Cryptography
+        - Multimodal Lab
+        - Liquid Glass Material Lab
+        - Chatbot and Brain Router
+        - Server and API
+        - CI and Tooling
+        - Documentation
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: runtime
+    attributes:
+      label: Runtime
+      description: Bun, Node.js, Python, browser, and OS versions.
+      placeholder: "Bun 1.5.0, Node.js 22, Python 3.12, Chromium, Ubuntu 24.04"
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or Screenshots
+      description: Remove secrets and API keys before posting.
+      render: shell
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I searched existing issues and did not find a duplicate.
+          required: true
+        - label: I removed secrets, API keys, and private data from this report.
+          required: true
