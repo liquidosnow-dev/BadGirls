@@ -12,7 +12,7 @@ Agent instructions for `BadGirls` (StoryCore Studio). Humans should start with
 
 - Use Bun 1.5 or newer. Bun 1.3 cannot parse `bun.lock` (lockfile version 2).
 - Install with `bun install --frozen-lockfile` and `python3 -m pip install -r requirements-dev.txt`.
-- Run `bun run ci` before you finish. It covers type check, build, 36 unit tests, parity, and
+- Run `bun run ci` before you finish. It covers type check, build, 40 unit tests, parity, and
   the 8-scenario chaos suite. Use `bun run audit` for the dependency audit.
 - Keep shared behavior in one owner. For example, `scrubSecrets` lives in `src/lib/byokVault.ts`.
 - Do not add `dangerouslySetInnerHTML`, `innerHTML`, `eval`, or `new Function`.
