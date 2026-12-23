@@ -1,0 +1,18 @@
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.gif binary
+*.gguf binary
+
+# Keep repository-only material out of release archives.
+.github/** export-ignore
+.agents/** export-ignore
+.claude/** export-ignore
+tests/** export-ignore
+scripts/** export-ignore
+skills-lock.json export-ignore
+*.test.ts export-ignore
+.gitattributes export-ignore

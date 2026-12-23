@@ -1,0 +1,2 @@
+# Python dependency for the cross-runtime parity and hardening tests.
+cryptography==51.0.1

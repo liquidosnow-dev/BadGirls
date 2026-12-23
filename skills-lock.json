@@ -1,0 +1,26 @@
+{
+  "skills": {
+    "github-repo": {
+      "commit": "106fc68014b6275300b8206ad94b8facc1549577",
+      "computedHash": "ea29502ba691eb0cab218a874fee23ea26f438d15bdb5e7e063984a0229d66e1",
+      "skillPath": "github-repo/SKILL.md",
+      "source": "jdevalk/skills",
+      "sourceType": "github"
+    },
+    "metadata-check": {
+      "commit": "106fc68014b6275300b8206ad94b8facc1549577",
+      "computedHash": "ff118d939f2a9d39c1a2968f5382a30b2edaa858963810f1928fb34f16346a84",
+      "skillPath": "metadata-check/SKILL.md",
+      "source": "jdevalk/skills",
+      "sourceType": "github"
+    },
+    "readability-check": {
+      "commit": "106fc68014b6275300b8206ad94b8facc1549577",
+      "computedHash": "5f597859474f09f14fc0a5d15f2583df1a62eaab1bee910f5f3b94a9871f911c",
+      "skillPath": "readability-check/SKILL.md",
+      "source": "jdevalk/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
