@@ -1,7 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
 import { Activity, AlertTriangle, CheckCircle2, Gauge, RefreshCw, ShieldQuestion, SlidersHorizontal } from 'lucide-react';
 import { LiquidGlassRenderer, type LiquidGlassOptions } from '../design-system/liquid-glass/LiquidGlassRenderer';
-import { probeLiquidGlassRuntime, unknownRuntimeEvidence, type RuntimeEvidence } from '../design-system/liquid-glass/runtimeEvidence';
+import {
+  applyRestoredProbe,
+  probeLiquidGlassRuntime,
+  recordContextLost,
+  recordContextRestored,
+  unknownRuntimeEvidence,
+  type RuntimeEvidence,
+} from '../design-system/liquid-glass/runtimeEvidence';
 
 type NumericKey = 'ior' | 'thickness' | 'roughness' | 'dispersion' | 'specular' | 'pointerStrength';
 const DEFAULT_OPTIONS: Required<Pick<LiquidGlassOptions, NumericKey>> = {
@@ -86,12 +93,33 @@ export function LiquidGlassLabView() {
     };
     const onContextLost = (event: Event) => {
       event.preventDefault();
-      setEvidence((current) => ({ ...current, state: 'failed', contextEvents: [...current.contextEvents, 'lost'], diagnostics: [...current.diagnostics, 'WebGL context lost'] }));
+      rendererRef.current?.stop();
+      setEvidence((current) => recordContextLost(current));
       setRendering(false);
     };
     const onContextRestored = () => {
-      setEvidence((current) => ({ ...current, state: 'unknown', contextEvents: [...current.contextEvents, 'restored'], diagnostics: [...current.diagnostics, 'WebGL context restored; rerun required'] }));
-      setRendering(false);
+      const renderer = rendererRef.current;
+      setEvidence((current) => recordContextRestored(current));
+      try {
+        renderer?.restoreContext();
+        setRendering(Boolean(renderer));
+        void probeLiquidGlassRuntime(canvas)
+          .then((probe) => {
+            if (disposed) return;
+            setEvidence((current) => applyRestoredProbe(current, probe));
+            const verified = probe.state === 'verified' && Boolean(renderer);
+            setRendering(verified);
+            if (verified) renderer?.start();
+          })
+          .catch((error: unknown) => {
+            if (disposed) return;
+            setEvidence((current) => ({ ...current, state: 'failed', diagnostics: [...current.diagnostics, error instanceof Error ? error.message : String(error)] }));
+            setRendering(false);
+          });
+      } catch (error) {
+        setEvidence((current) => ({ ...current, state: 'failed', diagnostics: [...current.diagnostics, error instanceof Error ? error.message : String(error)] }));
+        setRendering(false);
+      }
     };
     canvas.addEventListener('pointermove', onPointerMove);
     canvas.addEventListener('webglcontextlost', onContextLost);
