@@ -13,6 +13,7 @@ import {
   canonicalizeJson,
   hashLeaf,
 } from './domain/attestation';
+import { auditStageForAttestation, requestAttestationSignature } from './domain/attestationSign';
 import { STORY_CASES } from './domain/blueprintData';
 import {
   DialogueCubit,
@@ -85,25 +86,19 @@ export default function App() {
       let signatureHex = leafHash;
       let publicKeyHex = 'local_offline_session';
       let signedMessage = leafHash;
-      try {
-        const nonce =
-          typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
-            ? crypto.randomUUID()
-            : `nonce_${Date.now()}`;
-        const timestampMs = Date.now();
-        const res = await fetch('/api/attestation/sign', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ payloadHash: leafHash, nonce, timestampMs }),
-        });
-        if (res.ok) {
-          const data = await res.json();
-          signatureHex = data.signatureHex;
-          publicKeyHex = data.publicKeyHex;
-          signedMessage = data.signedMessage || leafHash;
-        }
-      } catch {
-        // Offline fallback keeps local deterministic digest
+      const nonce =
+        typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
+          ? crypto.randomUUID()
+          : `nonce_${Date.now()}`;
+      const signed = await requestAttestationSignature({
+        payloadHash: leafHash,
+        nonce,
+        timestampMs: Date.now(),
+      });
+      if (signed) {
+        signatureHex = signed.signatureHex;
+        publicKeyHex = signed.publicKeyHex;
+        signedMessage = signed.signedMessage;
       }
 
       setAuditEntries((prev) => {
@@ -117,7 +112,7 @@ export default function App() {
           signedMessage,
           signatureHex,
           publicKeyHex,
-          stage: 'L5_VERIFIED',
+          stage: auditStageForAttestation(signed !== null),
           timestampIso,
         };
         return [...prev, nextEntry];
@@ -154,25 +149,19 @@ export default function App() {
         let signatureHex = leafHash;
         let publicKeyHex = 'session_key';
         let signedMessage = leafHash;
-        try {
-          const nonce =
-            typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
-              ? crypto.randomUUID()
-              : `seed_${i}_${Date.now()}`;
-          const timestampMs = Date.now();
-          const res = await fetch('/api/attestation/sign', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ payloadHash: leafHash, nonce, timestampMs }),
-          });
-          if (res.ok) {
-            const d = await res.json();
-            signatureHex = d.signatureHex;
-            publicKeyHex = d.publicKeyHex;
-            signedMessage = d.signedMessage || leafHash;
-          }
-        } catch {
-          // ignore if offline
+        const nonce =
+          typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
+            ? crypto.randomUUID()
+            : `seed_${i}_${Date.now()}`;
+        const signed = await requestAttestationSignature({
+          payloadHash: leafHash,
+          nonce,
+          timestampMs: Date.now(),
+        });
+        if (signed) {
+          signatureHex = signed.signatureHex;
+          publicKeyHex = signed.publicKeyHex;
+          signedMessage = signed.signedMessage;
         }
         built.push({
           sequence: i + 1,
@@ -184,7 +173,7 @@ export default function App() {
           signedMessage,
           signatureHex,
           publicKeyHex,
-          stage: 'L5_VERIFIED',
+          stage: auditStageForAttestation(signed !== null),
           timestampIso: new Date().toISOString(),
         });
       }

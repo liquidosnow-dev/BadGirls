@@ -24,6 +24,8 @@ export interface RuntimeEvidence {
   shaderDigest: string | null;
 }
 
+export const CONTEXT_RESTORED_NOTE = 'WebGL context restored; resources reconstructed';
+
 const UNKNOWN_EVIDENCE: RuntimeEvidence = {
   state: 'unknown',
   permission: 'local-browser-canvas',
@@ -99,4 +101,33 @@ export async function probeLiquidGlassRuntime(canvas: HTMLCanvasElement): Promis
 
 export function unknownRuntimeEvidence(): RuntimeEvidence {
   return { ...UNKNOWN_EVIDENCE, extensions: [], limits: {}, diagnostics: [] };
+}
+
+/** Record one WebGL context-loss transition and fail the current evidence. */
+export function recordContextLost(evidence: RuntimeEvidence): RuntimeEvidence {
+  return {
+    ...evidence,
+    state: 'failed',
+    contextEvents: [...evidence.contextEvents, 'lost'],
+    diagnostics: [...evidence.diagnostics, 'WebGL context lost'],
+  };
+}
+
+/** Record one WebGL context-restored transition before the runtime is probed again. */
+export function recordContextRestored(evidence: RuntimeEvidence): RuntimeEvidence {
+  return {
+    ...evidence,
+    state: 'unknown',
+    contextEvents: [...evidence.contextEvents, 'restored'],
+    diagnostics: [...evidence.diagnostics, CONTEXT_RESTORED_NOTE],
+  };
+}
+
+/** Overlay a fresh runtime probe without appending duplicate context events. */
+export function applyRestoredProbe(evidence: RuntimeEvidence, probe: RuntimeEvidence): RuntimeEvidence {
+  return {
+    ...probe,
+    contextEvents: [...evidence.contextEvents],
+    diagnostics: [...probe.diagnostics, CONTEXT_RESTORED_NOTE],
+  };
 }
