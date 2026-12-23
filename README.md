@@ -71,7 +71,7 @@ python3 -m pip install -r requirements-dev.txt
 bun run ci
 ```
 
-`bun run ci` runs five checks in order: type check, production build, unit tests (33 tests), Python
+`bun run ci` runs five checks in order: type check, production build, unit tests (34 tests), Python
 parity and hardening tests, and the seeded chaos suite (8 scenarios). Run the dependency audit
 separately:
 
