@@ -297,6 +297,15 @@ async function createApp() {
   app.use('/api/gemini/', concurrencyGuard, createRateLimiter(60_000, 40), geminiJson);
   app.use('/api/mercurysi/', concurrencyGuard, createRateLimiter(60_000, 40), teardownJson);
 
+  // Express 5 leaves req.body undefined when no body was parsed. Default it to an empty
+  // object so handlers keep returning 400 for missing fields instead of throwing.
+  app.use((req, _res, next) => {
+    if (req.body === undefined) {
+      req.body = {};
+    }
+    next();
+  });
+
   app.get('/api/health', (req, res) => {
     const byokReq = req as ByokRequest;
     const hasGeminiByok = Boolean(byokReq.byokGeminiKey);
@@ -1073,7 +1082,8 @@ async function createApp() {
   if (IS_PROD) {
     const distDir = path.resolve(__dirname, 'dist');
     app.use(express.static(distDir));
-    app.get('*', (_req, res) => {
+    // A RegExp catch-all works in Express 4 and 5. Express 5 rejects the "*" string path.
+    app.get(/.*/, (_req, res) => {
       res.sendFile(path.join(distDir, 'index.html'));
     });
   } else {
