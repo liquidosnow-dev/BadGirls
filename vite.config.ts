@@ -3,9 +3,13 @@ import react from '@vitejs/plugin-react';
 import fs from 'fs';
 import path from 'path';
 import {defineConfig} from 'vite';
+import {resolveSourceCommit} from './scripts/sourceCommit';
 
 export default defineConfig(() => {
   return {
+    define: {
+      'import.meta.env.VITE_SOURCE_COMMIT': JSON.stringify(resolveSourceCommit()),
+    },
     plugins: [
       react(),
       tailwindcss(),
