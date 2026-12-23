@@ -1,7 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
 import { Activity, AlertTriangle, CheckCircle2, Gauge, RefreshCw, ShieldQuestion, SlidersHorizontal } from 'lucide-react';
 import { LiquidGlassRenderer, type LiquidGlassOptions } from '../design-system/liquid-glass/LiquidGlassRenderer';
-import { probeLiquidGlassRuntime, unknownRuntimeEvidence, type RuntimeEvidence } from '../design-system/liquid-glass/runtimeEvidence';
+import {
+  applyRestoredProbe,
+  probeLiquidGlassRuntime,
+  recordContextLost,
+  recordContextRestored,
+  unknownRuntimeEvidence,
+  type RuntimeEvidence,
+} from '../design-system/liquid-glass/runtimeEvidence';
 
 type NumericKey = 'ior' | 'thickness' | 'roughness' | 'dispersion' | 'specular' | 'pointerStrength';
 const DEFAULT_OPTIONS: Required<Pick<LiquidGlassOptions, NumericKey>> = {
@@ -56,7 +63,28 @@ export function LiquidGlassLabView() {
     let disposed = false;
     let frameStart = performance.now();
     let frameHandle = 0;
+    let measuring = false;
     const scene = makeScene();
+    const stopMeasuring = () => {
+      measuring = false;
+      if (frameHandle) {
+        cancelAnimationFrame(frameHandle);
+        frameHandle = 0;
+      }
+    };
+    const startMeasuring = () => {
+      if (measuring || disposed) return;
+      measuring = true;
+      frameStart = performance.now();
+      const measure = (now: number) => {
+        if (disposed || !measuring) return;
+        const delta = now - frameStart;
+        frameStart = now;
+        setEvidence((current) => ({ ...current, frameTimeMs: Number(delta.toFixed(2)), state: 'active' }));
+        frameHandle = requestAnimationFrame(measure);
+      };
+      frameHandle = requestAnimationFrame(measure);
+    };
     const run = async () => {
       const probe = await probeLiquidGlassRuntime(canvas);
       if (disposed) return;
@@ -68,14 +96,7 @@ export function LiquidGlassLabView() {
         renderer.setScene(scene);
         renderer.start();
         setRendering(true);
-        const measure = (now: number) => {
-          if (disposed) return;
-          const delta = now - frameStart;
-          frameStart = now;
-          setEvidence((current) => ({ ...current, frameTimeMs: Number(delta.toFixed(2)), state: 'active' }));
-          frameHandle = requestAnimationFrame(measure);
-        };
-        frameHandle = requestAnimationFrame(measure);
+        startMeasuring();
       } catch (error) {
         setEvidence((current) => ({ ...current, state: 'failed', diagnostics: [...current.diagnostics, error instanceof Error ? error.message : String(error)] }));
       }
@@ -86,12 +107,37 @@ export function LiquidGlassLabView() {
     };
     const onContextLost = (event: Event) => {
       event.preventDefault();
-      setEvidence((current) => ({ ...current, state: 'failed', contextEvents: [...current.contextEvents, 'lost'], diagnostics: [...current.diagnostics, 'WebGL context lost'] }));
+      rendererRef.current?.stop();
+      stopMeasuring();
+      setEvidence((current) => recordContextLost(current));
       setRendering(false);
     };
     const onContextRestored = () => {
-      setEvidence((current) => ({ ...current, state: 'unknown', contextEvents: [...current.contextEvents, 'restored'], diagnostics: [...current.diagnostics, 'WebGL context restored; rerun required'] }));
-      setRendering(false);
+      const renderer = rendererRef.current;
+      setEvidence((current) => recordContextRestored(current));
+      try {
+        renderer?.restoreContext();
+        setRendering(Boolean(renderer));
+        void probeLiquidGlassRuntime(canvas)
+          .then((probe) => {
+            if (disposed) return;
+            setEvidence((current) => applyRestoredProbe(current, probe));
+            const verified = probe.state === 'verified' && Boolean(renderer);
+            setRendering(verified);
+            if (verified) {
+              renderer?.start();
+              startMeasuring();
+            }
+          })
+          .catch((error: unknown) => {
+            if (disposed) return;
+            setEvidence((current) => ({ ...current, state: 'failed', diagnostics: [...current.diagnostics, error instanceof Error ? error.message : String(error)] }));
+            setRendering(false);
+          });
+      } catch (error) {
+        setEvidence((current) => ({ ...current, state: 'failed', diagnostics: [...current.diagnostics, error instanceof Error ? error.message : String(error)] }));
+        setRendering(false);
+      }
     };
     canvas.addEventListener('pointermove', onPointerMove);
     canvas.addEventListener('webglcontextlost', onContextLost);
@@ -99,7 +145,7 @@ export function LiquidGlassLabView() {
     void run();
     return () => {
       disposed = true;
-      cancelAnimationFrame(frameHandle);
+      stopMeasuring();
       canvas.removeEventListener('pointermove', onPointerMove);
       canvas.removeEventListener('webglcontextlost', onContextLost);
       canvas.removeEventListener('webglcontextrestored', onContextRestored);

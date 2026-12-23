@@ -40,7 +40,7 @@ bun run ci
 bun run audit
 ```
 
-`bun run ci` runs the type check, production build, 34 unit tests, Python parity and hardening
+`bun run ci` runs the type check, production build, 36 unit tests, Python parity and hardening
 tests, and the 8-scenario chaos suite. Individual commands:
 
 ```bash

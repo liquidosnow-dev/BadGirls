@@ -55,12 +55,12 @@ function createProgram(gl: WebGL2RenderingContext): WebGLProgram {
 
 export class LiquidGlassRenderer {
   private readonly gl: WebGL2RenderingContext;
-  private readonly program: WebGLProgram;
-  private readonly vao: WebGLVertexArrayObject;
-  private readonly buffer: WebGLBuffer;
-  private readonly texture: WebGLTexture;
+  private program!: WebGLProgram;
+  private vao!: WebGLVertexArrayObject;
+  private buffer!: WebGLBuffer;
+  private texture!: WebGLTexture;
   private options: Required<LiquidGlassOptions>;
-  private readonly uniforms: Record<string, WebGLUniformLocation | null> = {};
+  private uniforms: Record<string, WebGLUniformLocation | null> = {};
   private width = 1;
   private height = 1;
   private startTime = performance.now();
@@ -70,6 +70,7 @@ export class LiquidGlassRenderer {
   private pointerX = 0.5;
   private pointerY = 0.5;
   private sceneReady = false;
+  private sceneSource: LiquidGlassSceneSource | null = null;
 
   constructor(private readonly canvas: HTMLCanvasElement, options: LiquidGlassOptions = {}) {
     this.options = { ...DEFAULTS, ...options };
@@ -78,6 +79,12 @@ export class LiquidGlassRenderer {
     });
     if (!gl) throw new Error('WebGL2 unavailable; use the CSS Liquid Glass fallback');
     this.gl = gl;
+    this.createResources();
+    this.resize();
+  }
+
+  private createResources(): void {
+    const gl = this.gl;
     this.program = createProgram(gl);
     const vao = gl.createVertexArray();
     const buffer = gl.createBuffer();
@@ -103,20 +110,42 @@ export class LiquidGlassRenderer {
     gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, 1);
 
     const names = ['u_scene','u_resolution','u_pointer','u_time','u_radius','u_thickness','u_ior','u_roughness','u_dispersion','u_tint','u_edgeColor','u_opacity','u_specular','u_pointerStrength'];
+    this.uniforms = {};
     for (const name of names) this.uniforms[name] = gl.getUniformLocation(this.program, name);
     gl.useProgram(this.program);
     gl.uniform1i(this.uniforms.u_scene!, 0);
-    this.resize();
+    this.resizeViewportOnly();
+    if (this.sceneSource) this.uploadScene(this.sceneSource);
   }
 
-  /** Upload an explicitly supplied scene. This renderer does not capture DOM. */
-  setScene(source: LiquidGlassSceneSource): void {
-    if (this.disposed) return;
+  private resizeViewportOnly(): void {
+    this.gl.viewport(0, 0, this.width, this.height);
+  }
+
+  private uploadScene(source: LiquidGlassSceneSource): void {
     const gl = this.gl;
     gl.bindTexture(gl.TEXTURE_2D, this.texture);
     gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, 1);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, source);
     this.sceneReady = true;
+  }
+
+  /** Recreate all context-owned resources and re-upload the last supplied scene. */
+  restoreContext(): void {
+    if (this.disposed) return;
+    this.stop();
+    this.createResources();
+    this.startTime = performance.now();
+    this.resize();
+    if (this.options.animate && this.visible) this.start();
+    else this.draw();
+  }
+
+  /** Upload an explicitly supplied scene. This renderer does not capture DOM. */
+  setScene(source: LiquidGlassSceneSource): void {
+    if (this.disposed) return;
+    this.sceneSource = source;
+    this.uploadScene(source);
     this.draw();
   }
 
@@ -143,7 +172,7 @@ export class LiquidGlassRenderer {
     this.width = Math.max(1, Math.round(rect.width * dpr));
     this.height = Math.max(1, Math.round(rect.height * dpr));
     this.canvas.width = this.width; this.canvas.height = this.height;
-    this.gl.viewport(0, 0, this.width, this.height);
+    this.resizeViewportOnly();
     this.draw();
   }
   start(): void {
