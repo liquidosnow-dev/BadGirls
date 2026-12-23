@@ -222,4 +222,5 @@ vulnerability.
 ## License
 
 This repository is licensed under the [Apache License 2.0](LICENSE). See [NOTICE](NOTICE) for
-attribution. Recovered LiquidOS source files in `recovery/attachments/` are marked Apache-2.0.
+attribution. The archive `recovery/attachments/liquid_os_dart_flutter_codebase.txt` includes
+files marked Apache-2.0.
