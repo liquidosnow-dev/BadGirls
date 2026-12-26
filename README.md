@@ -36,6 +36,10 @@ shows as unknown or failed. It never shows as a pass.
 - **Chatbot** — switch between Gemini models, an OpenAI-compatible endpoint, and a zero-network
   local archive. Enter keys in the BYOK Vault. They stay in `sessionStorage` and go only to
   same-origin `/api/gemini/*` and `/api/mercurysi/*` requests.
+- **Skill Registry** — ingest user-authorized Markdown skill files and CSV spreadsheets into a
+  SQLite registry. It extracts metadata and procedure steps, keeps immutable SHA-256 artifacts,
+  routes issues to a review queue, and supports filtered JSON/CSV exports. Skill content is
+  parsed as data only and is never executed or followed.
 
 ## Quick start
 
@@ -71,7 +75,7 @@ python3 -m pip install -r requirements-dev.txt
 bun run ci
 ```
 
-`bun run ci` runs five checks in order: type check, production build, unit tests (44 tests), Python
+`bun run ci` runs five checks in order: type check, production build, unit tests (60 tests), Python
 parity and hardening tests, and the seeded chaos suite (8 scenarios). Run the dependency audit
 separately:
 
@@ -109,15 +113,17 @@ Copy `.env.example` to `.env` and set only the values you need. Never commit `.e
 | `ATTESTATION_ADMIN_TOKEN` | In production, to rotate keys | Expected value of the `x-attestation-admin` header for `POST /api/attestation/rotate` |
 | `UNCENSORED_API_BASE_URL` | For the `uncensored_api` chat backend | HTTPS base URL of an OpenAI-compatible endpoint |
 | `UNCENSORED_API_KEY` | No | Server-side fallback key for that endpoint; a BYOK key takes priority |
+| `SKILL_REGISTRY_DB_PATH` | No | SQLite path for the Skill Registry (default `data/skill-registry.db`; use `:memory:` for ephemeral storage) |
 
 ## Architecture
 
 ```text
 src/
-  components/        React workspace views (sidebar, story engine, attestation, labs, chatbot)
-  domain/            Pure TypeScript logic and unit tests (attestation, story engine, bridges, catalog)
+  components/        React workspace views (sidebar, story engine, attestation, labs, skills, chatbot)
+  domain/            Pure TypeScript logic and unit tests (attestation, story engine, bridges, catalog, skill registry)
   design-system/     LiquidOS Liquid Glass renderer, GLSL shaders, runtime evidence model
   lib/               BYOK vault and same-origin fetch interceptor
+  server/            Skill Registry SQLite store and Express routes
   styles/            Opt-in Liquid Glass CSS tokens and fallbacks
 server.ts            Express API, rate limits, concurrency guard, BYOK header checks
 mercurysi_core.py    Python reference for JCS, Merkle, Ed25519, and SQLite WAL storage
@@ -146,6 +152,14 @@ release/             Wave release notes
 | `POST` | `/api/gemini/generate-image` | Generate an image with an allowed aspect ratio |
 | `POST` | `/api/gemini/generate-video` | Generate a video through the Interactions API |
 | `POST` | `/api/gemini/genui-card` | Generate a validated GenUI case summary card |
+| `GET` | `/api/skills` | Query Skill Registry records with name, trigger, tag, source, version, and status filters |
+| `POST` | `/api/skills/ingest` | Ingest user-authorized Markdown skill files or CSV spreadsheets |
+| `GET` | `/api/skills/export` | Export registry records as JSON or CSV, projected to requested fields |
+| `GET` | `/api/skills/sources` | List registered Skill Registry sources |
+| `PATCH` | `/api/skills/sources/:sourceId` | Enable or disable ingestion for a source |
+| `GET` | `/api/skills/review` | List open, resolved, or all review queue entries |
+| `GET` | `/api/skills/:skillId` | Return one Skill Registry record |
+| `GET` | `/api/skills/:skillId/artifacts` | Return immutable artifact history for a skill |
 
 ### Safety and security boundaries
 
@@ -159,6 +173,9 @@ release/             Wave release notes
   `/api/mercurysi/*` allow 40 per minute per IP and share a 24-request in-flight limit.
 - MIME types, aspect ratios, models, GenUI widgets, and URI schemes use allowlists on the
   server and in the domain layer.
+- Skill Registry ingestion is parse-only. It never executes skill text, follows links, or fetches
+  repositories. The MVP accepts user-provided files and CSV rows, stores source snapshots, and
+  rejects `repository_connector` sources. See [docs/SKILL_REGISTRY_MVP.md](docs/SKILL_REGISTRY_MVP.md).
 
 Read [SECURITY.md](SECURITY.md) for the reporting process. This summary is not a security
 certification. See [SKILL.md](SKILL.md) and the evidence records for the tested scope.
@@ -182,6 +199,7 @@ mind:
 | Document | Contents |
 | --- | --- |
 | [SKILL.md](SKILL.md) | Operational contract, security boundaries, and regression test matrix |
+| [docs/SKILL_REGISTRY_MVP.md](docs/SKILL_REGISTRY_MVP.md) | Skill Registry MVP decisions, data model, API, export rules, and limits |
 | [docs/design/LiquidOS_LIQUID_GLASS_SHADER_ARCHITECTURE.md](docs/design/LiquidOS_LIQUID_GLASS_SHADER_ARCHITECTURE.md) | Liquid Glass material model, evidence-to-UI rules, validation plan |
 | [docs/engineering/ENTERPRISE_HARDENING_BASELINE.md](docs/engineering/ENTERPRISE_HARDENING_BASELINE.md) | Hardening baseline, CI correction, release gates |
 | [evidence/ACCEPTANCE_REPORT.md](evidence/ACCEPTANCE_REPORT.md) | Local Chromium runtime acceptance report |

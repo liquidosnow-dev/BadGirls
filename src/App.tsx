@@ -4,6 +4,7 @@ import { AttestationView } from './components/AttestationView';
 import { ChatbotView } from './components/ChatbotView';
 import { MultimodalLabView } from './components/MultimodalLabView';
 import { LiquidGlassLabView } from './components/LiquidGlassLabView';
+import { SkillRegistryView } from './components/SkillRegistryView';
 import { Sidebar } from './components/Sidebar';
 import { StoryEngineView } from './components/StoryEngineView';
 import { TopBar, type WorkspaceTab } from './components/TopBar';
@@ -32,6 +33,7 @@ function getInitialTab(): WorkspaceTab {
     tab === 'attestation' ||
     tab === 'multimodal-lab' ||
     tab === 'material-lab' ||
+    tab === 'skill-registry' ||
     tab === 'assistant'
   ) {
     return tab;
@@ -285,6 +287,8 @@ export default function App() {
           )}
 
           {activeTab === 'material-lab' && <LiquidGlassLabView />}
+
+          {activeTab === 'skill-registry' && <SkillRegistryView />}
 
           {activeTab === 'assistant' && (
             <ChatbotView

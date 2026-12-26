@@ -14,6 +14,7 @@ export type WorkspaceTab =
   | 'attestation'
   | 'multimodal-lab'
   | 'material-lab'
+  | 'skill-registry'
   | 'assistant';
 
 interface TopBarProps {
@@ -30,6 +31,7 @@ const NAV_ITEMS: { id: WorkspaceTab; label: string }[] = [
   { id: 'attestation', label: 'Attestation' },
   { id: 'multimodal-lab', label: 'Multimodal Lab' },
   { id: 'material-lab', label: 'Material Lab' },
+  { id: 'skill-registry', label: 'Skills' },
   { id: 'assistant', label: 'Chatbot' },
 ];
 
@@ -93,7 +95,7 @@ export function TopBar({
           </a>
         </div>
 
-        <nav aria-label="Primary workspace navigation" className="hidden lg:flex items-center gap-6">
+        <nav aria-label="Primary workspace navigation" className="hidden lg:flex items-center gap-3 xl:gap-5">
           {NAV_ITEMS.map((item) => {
             const active = activeTab === item.id;
             return (

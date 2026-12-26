@@ -1,4 +1,5 @@
 import {
+  BookOpen,
   Bot,
   Database,
   Layers,
@@ -34,7 +35,8 @@ const WORKSPACE_LINKS: {
   { id: 'story-engine', index: '02', label: 'Story Engine', icon: MessageSquare },
   { id: 'attestation', index: '03', label: 'Attestation & SPSC', icon: ShieldCheck },
   { id: 'multimodal-lab', index: '04', label: 'Multimodal Lab', icon: Sparkles },
-  { id: 'assistant', index: '05', label: 'Gemini Chatbot', icon: Bot },
+  { id: 'skill-registry', index: '05', label: 'Skill Registry', icon: BookOpen },
+  { id: 'assistant', index: '06', label: 'Gemini Chatbot', icon: Bot },
 ];
 
 export function Sidebar({

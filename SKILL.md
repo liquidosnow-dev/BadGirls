@@ -28,3 +28,22 @@ npm run test
 npm run test:parity
 npm run test:chaos -- --seed=42 --timeout-ms=8000 --max-cases=120
 ```
+
+## 4. Skill Intelligence Database (Skill Registry)
+- **Boundary**: `POST /api/skills/ingest` accepts only user-provided Markdown skill files and CSV
+  spreadsheets. Skill text is parsed and stored as data; it is never executed and links are never
+  followed. `repository_connector` sources are rejected in the MVP. See
+  [docs/SKILL_REGISTRY_MVP.md](docs/SKILL_REGISTRY_MVP.md).
+- **Storage**: SQLite (`node:sqlite` on Node.js, `bun:sqlite` on Bun) via
+  `SKILL_REGISTRY_DB_PATH` (default `data/skill-registry.db`). Tables: `skill_sources`,
+  `skills_registry`, `skill_artifacts`, plus `skill_source_snapshots` and `skill_review_queue`.
+- **Integrity**: SHA-256 digest is computed over the normalized instruction body. Unchanged
+  current content returns `duplicate_skipped` with no new artifact. New content appends an
+  immutable artifact; reverting to an older digest reuses that artifact. Unique key:
+  `(skill_id, content_sha256)`.
+- **Review**: Malformed YAML, missing name/body, missing provenance, ambiguous names, and
+  unreadable spreadsheets are retained with validation notes and open review queue entries.
+- **Limits**: 200 ingest items, 512 KB per item, 5 MB total content, 500 CSV rows per file.
+  Registry routes share the 120 requests/minute limiter; JSON body cap is 6 MB.
+- **Regression tests**: `src/domain/skillRegistry.test.ts`, `src/tests/skillRegistryStore.test.ts`,
+  `src/tests/skillRegistryApi.test.ts`.

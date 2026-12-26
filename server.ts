@@ -6,6 +6,8 @@ import express from 'express';
 import { GoogleGenAI, ThinkingLevel, Type } from '@google/genai';
 import { AttestationKeyRing, AttestationReplayGuard } from './src/domain/attestation';
 import { validateGenUIPayload, validateSafeUri } from './src/domain/genUiCatalog';
+import { registerSkillRegistryRoutes } from './src/server/skillRegistryRoutes';
+import { SkillRegistryStore } from './src/server/skillRegistryStore';
 import {
   scrubSecrets,
   validateByokKeyFormat,
@@ -216,6 +218,10 @@ function normalizeMime(mime: unknown): string {
 }
 
 async function createApp() {
+  const skillRegistryDbPath =
+    process.env.SKILL_REGISTRY_DB_PATH?.trim() ||
+    path.resolve(__dirname, 'data', 'skill-registry.db');
+  const skillRegistry = await SkillRegistryStore.open(skillRegistryDbPath);
   const app = express();
   app.disable('x-powered-by');
   app.use((_req, res, next) => {
@@ -292,10 +298,12 @@ async function createApp() {
   const attestationJson = express.json({ limit: '16kb' });
   const geminiJson = express.json({ limit: '35mb' });
   const teardownJson = express.json({ limit: '1mb' });
+  const skillRegistryJson = express.json({ limit: '6mb' });
 
   app.use('/api/attestation/', createRateLimiter(60_000, 120), attestationJson);
   app.use('/api/gemini/', concurrencyGuard, createRateLimiter(60_000, 40), geminiJson);
   app.use('/api/mercurysi/', concurrencyGuard, createRateLimiter(60_000, 40), teardownJson);
+  app.use('/api/skills', createRateLimiter(60_000, 120), skillRegistryJson);
 
   // Express 5 leaves req.body undefined when no body was parsed. Default it to an empty
   // object so handlers keep returning 400 for missing fields instead of throwing.
@@ -1079,6 +1087,8 @@ async function createApp() {
     }
   });
 
+  registerSkillRegistryRoutes(app, skillRegistry);
+
   if (IS_PROD) {
     const distDir = path.resolve(__dirname, 'dist');
     app.use(express.static(distDir));
@@ -1102,6 +1112,11 @@ async function createApp() {
   const gracefulShutdown = (signal: string) => {
     console.log(`Received ${signal}, closing HTTP server cleanly...`);
     server.close((closeErr) => {
+      try {
+        skillRegistry.close();
+      } catch (closeRegistryErr) {
+        console.error('Error closing skill registry database:', closeRegistryErr);
+      }
       if (closeErr) {
         console.error('Error during HTTP shutdown:', closeErr);
         process.exit(1);
